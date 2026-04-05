@@ -58,20 +58,21 @@ export const About: React.FC = () => {
               <span className="font-semibold">Mi historia como desarrolladora</span>
             </div>
 
-            <div className="text-base  space-y-5 text-gray-800 dark:text-gray-300 leading-relaxed">
+            <div className="text-base  space-y-3 text-gray-800 dark:text-gray-300 leading-relaxed">
               <p>
-                Cada reto que enfrento es una nueva oportunidad para aprender, contribuir y construir algo significativo.
-                Esta mentalidad me ha llevado a convertirme en desarrolladora de software y una apasionada de la tecnología.
+                Creo en las ideas que quieren crecer… y en hacer que pasen de ser solo una idea a algo real.
               </p>
               <p>
-                Me centré en lenguajes orientados a objetos y fuertemente tipados porque me desafían y me permiten
-                crear aplicaciones robustas y bien estructuradas. Esto ha mejorado mi forma de pensar como desarrolladora,
-                ayudándome a escribir código más limpio y a seguir las mejores prácticas.
+                Soy desarrolladora web y trabajo con emprendimientos que están listos para dar el siguiente paso: tener una presencia digital que no solo se vea bien, sino que conecte, funcione y genere resultados.
               </p>
               <p>
-                También encuentro fuertes conexiones entre lo que hago y quién soy. Cantar ha despertado en mí una creatividad
-                que aplico incluso al resolver problemas técnicos, y el deporte me ha enseñado a ser dinámica, constante
-                y a trabajar en equipo.
+                No hago solo páginas. Creo experiencias pensadas para atraer, facilitar y escalar. Me involucro en cada proyecto para entenderlo de verdad y construir algo que tenga sentido, que se sienta auténtico y que marque la diferencia.
+              </p>
+              <p>
+                Me gusta cuidar cada detalle, combinar lógica con creatividad y encontrar soluciones que se adapten a lo que cada marca necesita.
+              </p>
+              <p>
+                Si tienes una idea y quieres llevarla a otro nivel, estoy aquí para ayudarte a construirla.
               </p>
             </div>
 
@@ -92,7 +93,7 @@ export const About: React.FC = () => {
               <img
                 src="aboutme.jpeg"
                 alt="Danna Alvarez"
-                className="w-full h-[500px] object-cover" />
+                className="w-full h-[550px] object-cover" />
             </div>
           </div>
           {/* <div className="relative">

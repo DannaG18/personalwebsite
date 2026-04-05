@@ -105,7 +105,7 @@ const Card: React.FC<CardProps> = ({
 
             {/* Footer - Precio y botón */}
             <div className="flex-shrink-0 space-y-3 mt-auto pt-1">
-              <div className="p-2 sm:p-3 bg-gray-50 dark:bg-navy-800 rounded-xl">
+              <div className="border-2 border-indigo-300 p-2 sm:p-3 bg-gray-50 dark:bg-navy-800 rounded-xl">
                 <div className="flex items-center justify-between">
                   <span className="text-xs mr-4 sm:text-sm text-gray-500 dark:text-gray-400">Desde:</span>
                   <span className="text-xl sm:text-xl md:text-xl font-bold text-gray-900 dark:text-white">

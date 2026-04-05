@@ -50,46 +50,8 @@ export const PersonalBrandServices: React.FC = () => {
         "Optimización SEO básica",
         "Carga rápida y navegación intuitiva"
       ],
-      price: "Desde $600,000 COP",
+      price: "Desde $999.990 COP",
       ctaText: "Solicitar CV Digital"
-    },
-    {
-      id: 2,
-      icon: <Briefcase className="w-12 h-12" />,
-      title: "Portafolio Visual con Proyectos",
-      shortDescription: "Muestra tu trabajo de forma impactante con galerías y descripciones detalladas.",
-      longDescription: "Una plataforma visual completa que demuestra tu expertise a través de casos de estudio detallados. Ideal para creativos, desarrolladores, diseñadores y consultores que necesitan mostrar resultados tangibles y atraer clientes de mayor valor.",
-      image: "https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=800",
-      benefits: [
-        {
-          icon: <Award className="w-6 h-6" />,
-          title: "Demuestra tu Expertise",
-          description: "Casos de estudio que prueban tu capacidad y resultados obtenidos"
-        },
-        {
-          icon: <TrendingUp className="w-6 h-6" />,
-          title: "Atrae Mejores Proyectos",
-          description: "Clientes premium que valoran la calidad y pagan mejor"
-        },
-        {
-          icon: <Users className="w-6 h-6" />,
-          title: "Genera Confianza",
-          description: "Testimonios reales que validan tu trabajo y profesionalismo"
-        }
-      ],
-      features: [
-        "Galería de proyectos con filtros por categoría",
-        "Casos de estudio detallados con resultados",
-        "Testimonios y reseñas de clientes",
-        "Blog integrado para compartir conocimiento",
-        "Sistema de contacto para nuevos proyectos",
-        "Integración con redes sociales profesionales",
-        "Optimización SEO avanzada",
-        "Analytics para medir el impacto"
-      ],
-      price: "Desde $1,800,000 COP",
-      ctaText: "Solicitar Portafolio Profesional",
-      featured: true
     },
     {
       id: 3,
@@ -125,9 +87,47 @@ export const PersonalBrandServices: React.FC = () => {
         "Llamadas a la acción estratégicas",
         "Tracking de conversiones"
       ],
-      price: "Desde $1,400,000 COP",
+      price: "Desde $1,499,990 COP",
       ctaText: "Solicitar Landing de Servicios"
-    }
+    },
+    {
+      id: 2,
+      icon: <Briefcase className="w-12 h-12" />,
+      title: "Portafolio Visual con Proyectos",
+      shortDescription: "Muestra tu trabajo de forma impactante con galerías y descripciones detalladas.",
+      longDescription: "Una plataforma visual completa que demuestra tu expertise a través de casos de estudio detallados. Ideal para creativos, desarrolladores, diseñadores y consultores que necesitan mostrar resultados tangibles y atraer clientes de mayor valor.",
+      image: "https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=800",
+      benefits: [
+        {
+          icon: <Award className="w-6 h-6" />,
+          title: "Demuestra tu Expertise",
+          description: "Casos de estudio que prueban tu capacidad y resultados obtenidos"
+        },
+        {
+          icon: <TrendingUp className="w-6 h-6" />,
+          title: "Atrae Mejores Proyectos",
+          description: "Clientes premium que valoran la calidad y pagan mejor"
+        },
+        {
+          icon: <Users className="w-6 h-6" />,
+          title: "Genera Confianza",
+          description: "Testimonios reales que validan tu trabajo y profesionalismo"
+        }
+      ],
+      features: [
+        "Galería de proyectos con filtros por categoría",
+        "Casos de estudio detallados con resultados",
+        "Testimonios y reseñas de clientes",
+        "Blog integrado para compartir conocimiento",
+        "Sistema de contacto para nuevos proyectos",
+        "Integración con redes sociales profesionales",
+        "Optimización SEO avanzada",
+        "Analytics para medir el impacto"
+      ],
+      price: "Desde $1,799,990 COP",
+      ctaText: "Solicitar Portafolio Profesional",
+      featured: true
+    },
   ];
 
   const whyChooseUs = [
@@ -234,8 +234,8 @@ export const PersonalBrandServices: React.FC = () => {
                           {service.title}
                         </h2>
                         {service.featured && (
-                          <span className="px-3 py-1 bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-xs font-bold rounded-full">
-                            <Star className="w-3 h-3 inline mr-1" />
+                          <span className="flex px-3 py-3 bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-sm font-bold rounded-full">
+                            <Star className="w-4 h-5 inline mr-1.5" />
                             Recomendado
                           </span>
                         )}

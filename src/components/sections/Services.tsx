@@ -13,7 +13,7 @@ export const Services: React.FC = () => {
       linkTo: "/services/restaurants",
       gradient: "from-blue-600 to-indigo-600",
       callToActionText: "Ver soluciones gastronómicas",
-      priceRange: "$800K - $2.2M COP",
+      priceRange: "$1.200.000 COP",
       features: [
         "Menú digital interactivo",
         "Sistema de pedidos WhatsApp",
@@ -30,7 +30,7 @@ export const Services: React.FC = () => {
       linkTo: "/services/clothing",
       gradient: "from-indigo-600 to-purple-600",
       callToActionText: "Explorar tienda online",
-      priceRange: "$900K - $3.5M COP",
+      priceRange: "$ COP",
       features: [
         "Catálogo de productos completo",
         "Carrito de compras optimizado",
@@ -47,7 +47,7 @@ export const Services: React.FC = () => {
       linkTo: "/services/medical",
       gradient: "from-purple-600 to-blue-600",
       callToActionText: "Ver soluciones médicas",
-      priceRange: "$1.1M - $2.8M COP",
+      priceRange: "$ COP",
       features: [
         "Sistema de citas online",
         "Perfiles médicos profesionales",
@@ -64,7 +64,7 @@ export const Services: React.FC = () => {
       linkTo: "/services/personal-brand",
       gradient: "from-blue-700 to-indigo-700",
       callToActionText: "Construir mi marca",
-      priceRange: "$600K - $1.8M COP",
+      priceRange: "$ COP",
       features: [
         "Portafolio visual impactante",
         "CV descargable profesional",
@@ -81,7 +81,7 @@ export const Services: React.FC = () => {
       linkTo: "/services/web-brand",
       gradient: "from-indigo-700 to-purple-700",
       callToActionText: "Crear mi identidad",
-      priceRange: "$1.8M - $2.5M COP",
+      priceRange: "$ COP",
       features: [
         "Logo profesional único",
         "Paleta de colores estratégica",
@@ -98,7 +98,7 @@ export const Services: React.FC = () => {
       linkTo: "/services/weddings",
       gradient: "from-pink-600 to-rose-600",
       callToActionText: "Ver soluciones para bodas",
-      priceRange: "$700K - $2.0M COP",
+      priceRange: "$ COP",
       features: [
         "Invitaciones digitales elegantes",
         "Sistema de confirmación RSVP",
