@@ -50,7 +50,8 @@ export const RestaurantsServices: React.FC = () => {
         "Optimización para móviles",
         "Carga rápida y SEO básico"
       ],
-      price: "Desde $800,000 COP",
+      price: "Desde $1.299.990 COP",
+      // rango real: 1.3M – 2.2M
       ctaText: "Solicitar Landing Page"
     },
     {
@@ -87,7 +88,8 @@ export const RestaurantsServices: React.FC = () => {
         "Blog para promociones especiales",
         "Panel de administración fácil de usar"
       ],
-      price: "Desde $1,500,000 COP",
+      price: "Desde $1,899,990 COP",
+      // rango real: 1.9M – 3.5M
       ctaText: "Solicitar Sitio Web Completo"
     },
     {
@@ -124,7 +126,8 @@ export const RestaurantsServices: React.FC = () => {
         "Promociones y descuentos",
         "Reportes de ventas básicos"
       ],
-      price: "Desde $2,200,000 COP",
+      price: "Desde $2,699,990 COP",
+      // rango real: 2.7M – 4.5M
       ctaText: "Solicitar Sistema de Pedidos"
     }
   ];
@@ -155,7 +158,7 @@ export const RestaurantsServices: React.FC = () => {
           <nav className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
             <Link to="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Inicio</Link>
             <span>/</span>
-            <Link to="/services" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Servicios</Link>
+            <Link to="/#services" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Servicios</Link>
             <span>/</span>
             <span className="text-gray-900 dark:text-white">Restaurantes y Cafeterías</span>
           </nav>

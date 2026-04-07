@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, Code, Heart, Sparkles } from 'lucide-react';
+import { ArrowBigRight, ArrowBigRightDash, ArrowRight, ChevronDown, Code, Heart, Sparkles } from 'lucide-react';
 
 export const Hero: React.FC = () => {
   return (
@@ -14,7 +14,7 @@ export const Hero: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
-          <div className="space-y-8 text-center lg:text-left">
+          <div className="space-y-5 text-center lg:text-left">
             <div className="space-y-4">
               <div className="flex items-center justify-center lg:justify-start gap-2 text-purple-700 dark:text-purple-400">
                 <Sparkles className="w-5 h-5" />
@@ -25,10 +25,15 @@ export const Hero: React.FC = () => {
                 <span className="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 bg-clip-text text-transparent"> EMPRESA </span>
                 con sitios web que venden
               </h1>
-              <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto lg:mx-0">
-                Soy Danna Alvarez y creo sitios web que convierten visitantes en clientes.
-                Ayudo a emprendedores como tú a multiplicar sus ventas online
+              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto lg:mx-0">
+                Soy Danna Alvarez. Ayudo a emprendedores y negocios a aumentar sus ventas con páginas web estratégicas, optimizadas para conversión y crecimiento online.
               </p>
+              <div className='flex align-center gap-2'>
+              <ArrowRight className="w-5 h-5 text-blue-600" />
+              <p className="text-md font-bold italic text-blue-600 dark:text-gray-300">
+                Diseño enfocado en resultados reales, no solo en estética.
+              </p>
+              </div>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
@@ -96,7 +101,7 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
         <a href="#about" className="flex flex-col items-center text-gray-600 dark:text-gray-400 hover:text-blue-700 dark:hover:text-blue-400 transition-colors duration-200">
           <span className="text-sm mb-2">Conoce mi historia</span>
           <ChevronDown className="w-6 h-6 animate-bounce" />

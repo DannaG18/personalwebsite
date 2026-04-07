@@ -214,7 +214,7 @@ export const Contact: React.FC = () => {
                     }}
                   >
                     <div className="relative">
-                      <Listbox.Button className="bg-gradient-to-r from-blue-300 to-indigo-300 dark:from-blue-500 dark:to-indigo-500 flex justify-between w-full px-4 py-3 border border-gray-300 rounded-lg bg-white dark:bg-navy-800 text-gray-800 dark:text-white">
+                      <Listbox.Button className="bg-gradient-to-r from-blue-300 to-indigo-300 dark:from-blue-500 dark:to-indigo-500 flex justify-between w-full px-4 py-3 border border-gray-300 rounded-lg bg-white dark:bg-navy-800 text-white dark:text-white">
                         {selectedService
                           ? selectedService.title
                           : "Selecciona un servicio"}
@@ -273,7 +273,7 @@ export const Contact: React.FC = () => {
                     }}
                   >
                     <div className="relative">
-                      <Listbox.Button className="bg-gradient-to-r from-blue-300 to-indigo-300 dark:from-blue-500 dark:to-indigo-500 flex justify-between w-full px-4 py-3 border border-gray-300 rounded-lg bg-white dark:bg-navy-800 text-gray-800 dark:text-white">
+                      <Listbox.Button className="bg-gradient-to-r from-blue-300 to-indigo-300 dark:from-blue-500 dark:to-indigo-500 flex justify-between w-full px-4 py-3 border border-gray-300 rounded-lg bg-white dark:bg-navy-800 text-white dark:text-white">
                         {selectedBudget || "Selecciona un rango"}
                         <ChevronDown />
                       </Listbox.Button>

@@ -163,7 +163,7 @@ export const PersonalBrandServices: React.FC = () => {
           <nav className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
             <Link to="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Inicio</Link>
             <span>/</span>
-            <Link to="/services" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Servicios</Link>
+            <Link to="/#services" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Servicios</Link>
             <span>/</span>
             <span className="text-gray-900 dark:text-white">Marca Personal y Portafolios</span>
           </nav>

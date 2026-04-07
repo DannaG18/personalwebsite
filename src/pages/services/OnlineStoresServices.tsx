@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ShoppingBag, 
-  MessageCircle, 
-  Sparkles, 
-  CheckCircle, 
-  TrendingUp, 
-  Clock, 
-  Users, 
+import {
+  ShoppingBag,
+  MessageCircle,
+  Sparkles,
+  CheckCircle,
+  TrendingUp,
+  Clock,
+  Users,
   Star,
   ArrowRight,
   CreditCard,
@@ -19,43 +19,41 @@ export const OnlineStoresServices: React.FC = () => {
   const services = [
     {
       id: 1,
-      icon: <ShoppingBag className="w-12 h-12" />,
-      title: "Tienda Online Completa",
-      shortDescription: "E-commerce profesional con pasarela de pagos para vender tus productos las 24 horas.",
-      longDescription: "Una solución e-commerce completa que transforma tu negocio en una máquina de ventas 24/7. Incluye catálogo profesional, carrito de compras optimizado, pasarela de pagos segura y panel de administración intuitivo para gestionar tu inventario y pedidos desde cualquier lugar.",
-      image: "https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=800",
+      icon: <Sparkles className="w-12 h-12" />,
+      title: "Landing Page de Producto",
+      shortDescription: "Página especializada para promocionar una colección específica o producto estrella.",
+      longDescription: "Una landing page de alta conversión diseñada para promocionar un producto o colección específica. Perfecta para lanzamientos, ofertas especiales o productos premium que necesitan una presentación dedicada para maximizar las ventas.",
+      image: "https://images.pexels.com/photos/1884581/pexels-photo-1884581.jpeg?auto=compress&cs=tinysrgb&w=800",
       benefits: [
         {
+          icon: <Star className="w-6 h-6" />,
+          title: "Conversión Optimizada",
+          description: "Diseño enfocado 100% en vender tu producto estrella"
+        },
+        {
+          icon: <Users className="w-6 h-6" />,
+          title: "Genera Expectativa",
+          description: "Perfecto para pre-lanzamientos y campañas especiales"
+        },
+        {
           icon: <TrendingUp className="w-6 h-6" />,
-          title: "Ventas Sin Límites",
-          description: "Vende 24/7 a clientes de cualquier parte del mundo, multiplicando tu alcance"
-        },
-        {
-          icon: <CreditCard className="w-6 h-6" />,
-          title: "Pagos Seguros",
-          description: "Acepta tarjetas, PSE y otros métodos de pago con total seguridad"
-        },
-        {
-          icon: <BarChart3 className="w-6 h-6" />,
-          title: "Control Total",
-          description: "Gestiona inventario, pedidos y clientes desde un panel intuitivo"
+          title: "ROI Medible",
+          description: "Trackea exactamente qué tan efectiva es tu campaña"
         }
       ],
       features: [
-        "Catálogo de productos ilimitado con fotos HD",
-        "Carrito de compras optimizado para conversión",
-        "Pasarela de pagos segura (Wompi, PayU, Stripe)",
-        "Gestión automática de inventario",
-        "Panel de administración completo",
-        "Reportes de ventas y analytics",
-        "Integración con redes sociales",
-        "SEO optimizado para Google",
-        "Diseño responsive para móviles",
-        "Sistema de cupones y descuentos"
+        "Diseño enfocado en conversión",
+        "Galería de fotos profesional",
+        "Video de producto integrado",
+        "Testimonios y reseñas de clientes",
+        "Contador de urgencia y escasez",
+        "Formulario de pre-orden",
+        "Integración con pixel de Facebook",
+        "A/B testing para optimización"
       ],
-      price: "Desde $3,500,000 COP",
-      ctaText: "Solicitar Tienda Online Completa",
-      popular: true
+      price: "Desde $1.199.990 COP",
+      // rango real: 1.2M – 3M
+      ctaText: "Solicitar Landing de Producto"
     },
     {
       id: 2,
@@ -91,46 +89,51 @@ export const OnlineStoresServices: React.FC = () => {
         "Integración con Instagram y Facebook",
         "Sistema de favoritos para clientes"
       ],
-      price: "Desde $1,200,000 COP",
+      price: "Desde $1.499.990 COP",
+      // rango real: 1.5M – 3M
       ctaText: "Solicitar Catálogo WhatsApp"
     },
     {
       id: 3,
-      icon: <Sparkles className="w-12 h-12" />,
-      title: "Landing Page de Producto",
-      shortDescription: "Página especializada para promocionar una colección específica o producto estrella.",
-      longDescription: "Una landing page de alta conversión diseñada para promocionar un producto o colección específica. Perfecta para lanzamientos, ofertas especiales o productos premium que necesitan una presentación dedicada para maximizar las ventas.",
-      image: "https://images.pexels.com/photos/1884581/pexels-photo-1884581.jpeg?auto=compress&cs=tinysrgb&w=800",
+      icon: <ShoppingBag className="w-12 h-12" />,
+      title: "Tienda Online Completa",
+      shortDescription: "E-commerce profesional con pasarela de pagos para vender tus productos las 24 horas.",
+      longDescription: "Una solución e-commerce completa que transforma tu negocio en una máquina de ventas 24/7. Incluye catálogo profesional, carrito de compras optimizado, pasarela de pagos segura y panel de administración intuitivo para gestionar tu inventario y pedidos desde cualquier lugar.",
+      image: "https://images.pexels.com/photos/230544/pexels-photo-230544.jpeg?auto=compress&cs=tinysrgb&w=800",
       benefits: [
         {
-          icon: <Star className="w-6 h-6" />,
-          title: "Conversión Optimizada",
-          description: "Diseño enfocado 100% en vender tu producto estrella"
-        },
-        {
-          icon: <Users className="w-6 h-6" />,
-          title: "Genera Expectativa",
-          description: "Perfecto para pre-lanzamientos y campañas especiales"
-        },
-        {
           icon: <TrendingUp className="w-6 h-6" />,
-          title: "ROI Medible",
-          description: "Trackea exactamente qué tan efectiva es tu campaña"
+          title: "Ventas Sin Límites",
+          description: "Vende 24/7 a clientes de cualquier parte del mundo, multiplicando tu alcance"
+        },
+        {
+          icon: <CreditCard className="w-6 h-6" />,
+          title: "Pagos Seguros",
+          description: "Acepta tarjetas, PSE y otros métodos de pago con total seguridad"
+        },
+        {
+          icon: <BarChart3 className="w-6 h-6" />,
+          title: "Control Total",
+          description: "Gestiona inventario, pedidos y clientes desde un panel intuitivo"
         }
       ],
       features: [
-        "Diseño enfocado en conversión",
-        "Galería de fotos profesional",
-        "Video de producto integrado",
-        "Testimonios y reseñas de clientes",
-        "Contador de urgencia y escasez",
-        "Formulario de pre-orden",
-        "Integración con pixel de Facebook",
-        "A/B testing para optimización"
+        "Catálogo de productos ilimitado con fotos HD",
+        "Carrito de compras optimizado para conversión",
+        "Pasarela de pagos segura (Wompi, PayU, Stripe)",
+        "Gestión automática de inventario",
+        "Panel de administración completo",
+        "Reportes de ventas y analytics",
+        "Integración con redes sociales",
+        "SEO optimizado para Google",
+        "Diseño responsive para móviles",
+        "Sistema de cupones y descuentos"
       ],
-      price: "Desde $900,000 COP",
-      ctaText: "Solicitar Landing de Producto"
-    }
+      price: "Desde $3.499.990 COP",
+      // rango real: 3.5M – 8M+
+      ctaText: "Solicitar Tienda Online Completa",
+      popular: true
+    },
   ];
 
   const whyChooseUs = [
@@ -166,7 +169,7 @@ export const OnlineStoresServices: React.FC = () => {
           <nav className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
             <Link to="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Inicio</Link>
             <span>/</span>
-            <Link to="/services" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Servicios</Link>
+            <Link to="/#services" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Servicios</Link>
             <span>/</span>
             <span className="text-gray-900 dark:text-white">Tienda Online</span>
           </nav>
@@ -179,14 +182,14 @@ export const OnlineStoresServices: React.FC = () => {
             <span className="text-indigo-700 dark:text-indigo-300 font-medium">Especialistas en E-commerce</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-            Convierte tu negocio en una 
+            Convierte tu negocio en una
             <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent"> máquina de ventas 24/7</span>
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
-            Desde catálogos simples hasta tiendas online completas. Ayudamos a cualquier negocio a vender más 
+            Desde catálogos simples hasta tiendas online completas. Ayudamos a cualquier negocio a vender más
             con soluciones e-commerce que realmente funcionan en el mercado colombiano.
           </p>
-          
+
           {/* Success Metrics */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8 max-w-4xl mx-auto">
             {successMetrics.map((metric, index) => (
@@ -222,9 +225,8 @@ export const OnlineStoresServices: React.FC = () => {
           {services.map((service, index) => (
             <div key={service.id} className="relative">
               {/* Service Section */}
-              <div className={`grid lg:grid-cols-2 gap-12 items-center ${
-                index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''
-              }`}>
+              <div className={`grid lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''
+                }`}>
                 {/* Content */}
                 <div className={index % 2 === 1 ? 'lg:col-start-2' : ''}>
                   <div className="flex items-center gap-3 mb-6">
@@ -359,13 +361,13 @@ export const OnlineStoresServices: React.FC = () => {
             {/* Background decoration */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-32 translate-x-32"></div>
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-24 -translate-x-24"></div>
-            
+
             <div className="relative z-10">
               <h3 className="text-3xl font-bold mb-4">
                 ¿Listo para multiplicar tus ventas online?
               </h3>
               <p className="text-indigo-100 mb-8 max-w-2xl mx-auto text-lg">
-                No importa si vendes ropa, productos digitales, artesanías o servicios. 
+                No importa si vendes ropa, productos digitales, artesanías o servicios.
                 Tenemos la solución e-commerce perfecta para hacer crecer tu negocio.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

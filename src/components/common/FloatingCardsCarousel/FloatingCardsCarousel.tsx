@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Pause, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Play, Pause, ChevronLeft, ChevronRight, Heart } from 'lucide-react';
 import Card from './Card';
 import { FloatingCardsCarouselProps } from './types';
 import { useCarouselAnimation } from './hooks/useCarouselAnimation';
@@ -88,8 +88,7 @@ const FloatingCardsCarousel: React.FC<FloatingCardsCarouselProps> = ({
             ¿Qué tipo de web necesitas?
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto px-4">
-            Selecciona el servicio que más se adapte a tu empresa y así juntos podremos
-            transformar tu negocio y multiplicar tus ventas
+            Selecciona tu industria para ver las soluciones web específicas que pueden transformar tu negocio y multiplicar tus ventas.
           </p>
         </div>
 
@@ -113,10 +112,10 @@ const FloatingCardsCarousel: React.FC<FloatingCardsCarouselProps> = ({
                   totalCards={cards.length}
                   currentRotation={currentRotation}
                   radius={adjustedRadius}
-                  cardWidth={cardWidth * 0.8  }
+                  cardWidth={cardWidth * 0.8}
                   cardHeight={cardHeight * 0.8}
                   isActive={false}
-                  onClick={() => {}}
+                  onClick={() => { }}
                   displayMode="carousel"
                 />
               ))}
@@ -221,42 +220,42 @@ const FloatingCardsCarousel: React.FC<FloatingCardsCarouselProps> = ({
                 key={index}
                 onClick={() => handleGoToCard(index)}
                 className={`w-2 h-2 rounded-full transition-all duration-300 ${index === activeIndex
-                    ? 'bg-cyan-400 shadow-lg shadow-cyan-400/50 scale-125'
-                    : 'bg-gray-400 dark:bg-white/30 hover:bg-gray-600 dark:hover:bg-white/50'
+                  ? 'bg-cyan-400 shadow-lg shadow-cyan-400/50 scale-125'
+                  : 'bg-gray-400 dark:bg-white/30 hover:bg-gray-600 dark:hover:bg-white/50'
                   }`}
                 aria-label={`Go to card ${index + 1}`}
                 type="button"
               />
             ))}
           </div>
-        {/* Process Section */}
+          {/* Process Section */}
           <div className="bg-indigo-50 dark:bg-slate-800 shadow-xl backdrop-blur-sm rounded-2xl p-8 lg:p-8 border border-white/10 mt-10">
             <div className="text-center space-y-12">
               <h3 className="text-2xl lg:text-3xl font-bold text-black dark:text-white">
                 Mi Proceso de Trabajo
               </h3>
-              
+
               <div className="grid md:grid-cols-4 gap-2">
                 {[
-                  { 
-                    step: '01', 
-                    title: 'Descubrimiento', 
-                    description: 'Entendemos tu visión, objetivos y necesidades específicas' 
+                  {
+                    step: '01',
+                    title: 'Descubrimiento',
+                    description: 'Entendemos tu visión, objetivos y necesidades específicas'
                   },
-                  { 
-                    step: '02', 
-                    title: 'Planificación', 
-                    description: 'Diseñamos la arquitectura y definimos el roadmap del proyecto' 
+                  {
+                    step: '02',
+                    title: 'Planificación',
+                    description: 'Diseñamos la arquitectura y definimos el roadmap del proyecto'
                   },
-                  { 
-                    step: '03', 
-                    title: 'Desarrollo', 
-                    description: 'Construimos con código limpio, siguiendo las mejores prácticas' 
+                  {
+                    step: '03',
+                    title: 'Desarrollo',
+                    description: 'Construimos con código limpio, siguiendo las mejores prácticas'
                   },
-                  { 
-                    step: '04', 
-                    title: 'Entrega', 
-                    description: 'Lanzamos tu proyecto con soporte y documentación completa' 
+                  {
+                    step: '04',
+                    title: 'Entrega',
+                    description: 'Lanzamos tu proyecto con soporte y documentación completa'
                   }
                 ].map((phase) => (
                   <div key={phase.step} className="text-center space-y-4">
@@ -270,6 +269,15 @@ const FloatingCardsCarousel: React.FC<FloatingCardsCarouselProps> = ({
               </div>
             </div>
           </div>
+        </div>
+        <div className="text-center mt-12">
+          <a
+            href="#contact"
+            className="transition duration-300 ease-out text-white hover:scale-105 inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 dark:bg-navy-800 text-gray-900 dark:text-white border-2 border-gray-300 dark:border-navy-600 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-all duration-200 text-lg font-medium"
+          >
+            <Heart className="w-5 h-5" />
+            ¿Listo para transformar tu negocio?
+          </a>
         </div>
       </div>
     </section>

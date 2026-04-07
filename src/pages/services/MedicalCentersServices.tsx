@@ -18,6 +18,44 @@ export const MedicalCentersServices: React.FC = () => {
   const services = [
     {
       id: 1,
+      icon: <Heart className="w-12 h-12" />,
+      title: "Landing Page de Tratamiento Específico",
+      shortDescription: "Página especializada para promocionar un tratamiento estético específico y generar citas calificadas.",
+      longDescription: "Una landing page de alta conversión diseñada para promocionar tratamientos estéticos específicos como blanqueamiento dental, botox, rellenos, lifting facial, implantes dentales o cualquier procedimiento premium. Perfecta para campañas de Google Ads y redes sociales dirigidas a pacientes interesados en tratamientos de alto valor.",
+      image: "https://images.pexels.com/photos/3845457/pexels-photo-3845457.jpeg?auto=compress&cs=tinysrgb&w=800",
+      benefits: [
+        {
+          icon: <UserCheck className="w-6 h-6" />,
+          title: "Pacientes Interesados en el Tratamiento",
+          description: "Atrae personas específicamente interesadas en el procedimiento que promocionas"
+        },
+        {
+          icon: <Star className="w-6 h-6" />,
+          title: "Posiciónate como Experto",
+          description: "Demuestra tu especialización en el tratamiento específico que ofreces"
+        },
+        {
+          icon: <TrendingUp className="w-6 h-6" />,
+          title: "Más Consultas Premium",
+          description: "Diseño optimizado para convertir visitantes en citas para tratamientos de alto valor"
+        }
+      ],
+      features: [
+        "Enfoque específico en un tratamiento estético",
+        "Casos de éxito con fotos de antes y después",
+        "Galería de resultados reales del tratamiento",
+        "Información detallada del procedimiento y beneficios",
+        "Formulario de consulta para el tratamiento específico",
+        "Integración con campañas de Google Ads",
+        "Certificaciones y experiencia del especialista",
+        "Preguntas frecuentes sobre el tratamiento"
+      ],
+      price: "Desde $1.799.990 COP",
+      // rango real: 1.8M – 3M
+      ctaText: "Solicitar Landing de Tratamiento"
+    },
+    {
+      id: 2,
       icon: <Stethoscope className="w-12 h-12" />,
       title: "Web Premium con Galería de Resultados",
       shortDescription: "Sitio web elegante que muestre tus mejores casos y permita agendar tratamientos estéticos online.",
@@ -52,53 +90,17 @@ export const MedicalCentersServices: React.FC = () => {
         "Diseño responsive para móviles",
         "Diseño premium que transmite confianza"
       ],
-      price: "Desde $2,800,000 COP",
+      price: "Desde $2.799.990 COP",
+      // rango real: 2.8M – 4.5M
       ctaText: "Solicitar Web Premium",
       featured: true
-    },
-    {
-      id: 2,
-      icon: <Heart className="w-12 h-12" />,
-      title: "Landing Page de Tratamiento Específico",
-      shortDescription: "Página especializada para promocionar un tratamiento estético específico y generar citas calificadas.",
-      longDescription: "Una landing page de alta conversión diseñada para promocionar tratamientos estéticos específicos como blanqueamiento dental, botox, rellenos, lifting facial, implantes dentales o cualquier procedimiento premium. Perfecta para campañas de Google Ads y redes sociales dirigidas a pacientes interesados en tratamientos de alto valor.",
-      image: "https://images.pexels.com/photos/3845457/pexels-photo-3845457.jpeg?auto=compress&cs=tinysrgb&w=800",
-      benefits: [
-        {
-          icon: <UserCheck className="w-6 h-6" />,
-          title: "Pacientes Interesados en el Tratamiento",
-          description: "Atrae personas específicamente interesadas en el procedimiento que promocionas"
-        },
-        {
-          icon: <Star className="w-6 h-6" />,
-          title: "Posiciónate como Experto",
-          description: "Demuestra tu especialización en el tratamiento específico que ofreces"
-        },
-        {
-          icon: <TrendingUp className="w-6 h-6" />,
-          title: "Más Consultas Premium",
-          description: "Diseño optimizado para convertir visitantes en citas para tratamientos de alto valor"
-        }
-      ],
-      features: [
-        "Enfoque específico en un tratamiento estético",
-        "Casos de éxito con fotos de antes y después",
-        "Galería de resultados reales del tratamiento",
-        "Información detallada del procedimiento y beneficios",
-        "Formulario de consulta para el tratamiento específico",
-        "Integración con campañas de Google Ads",
-        "Certificaciones y experiencia del especialista",
-        "Preguntas frecuentes sobre el tratamiento"
-      ],
-      price: "Desde $1,100,000 COP",
-      ctaText: "Solicitar Landing de Tratamiento"
     },
     {
       id: 3,
       icon: <Users className="w-12 h-12" />,
       title: "Perfiles de Especialistas Estéticos",
       shortDescription: "Sección dedicada a mostrar la experiencia y especialización de tu equipo en tratamientos estéticos.",
-      longDescription: "Una plataforma digital que destaca la experiencia, formación especializada y casos de éxito de tu equipo en tratamientos estéticos y odontología cosmética. Incluye perfiles profesionales con certificaciones internacionales, especialidades específicas y galería de resultados, generando confianza en pacientes que buscan tratamientos premium.",
+      longDescription: "Una plataforma digital que destaca la experiencia, formación especializada y casos de éxito de tu equipo en tratamientos estéticos y odontología cosmética. Incluye perfiles profesionales con certificaciones destacadas, especialidades específicas y galería de resultados, generando confianza en pacientes que buscan tratamientos premium.",
       image: "https://images.pexels.com/photos/6812540/pexels-photo-6812540.jpeg?auto=compress&cs=tinysrgb&w=800",
       benefits: [
         {
@@ -127,7 +129,8 @@ export const MedicalCentersServices: React.FC = () => {
         "Reconocimientos y formación internacional",
         "Integración con sistema de citas"
       ],
-      price: "Desde $1,500,000 COP",
+      price: "Desde $2.199.990 COP",
+      // rango real: 2.2M – 3.5M
       ctaText: "Solicitar Perfiles de Especialistas"
     }
   ];
@@ -165,7 +168,7 @@ export const MedicalCentersServices: React.FC = () => {
           <nav className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
             <Link to="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Inicio</Link>
             <span>/</span>
-            <Link to="/services" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Servicios</Link>
+            <Link to="/#services" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Servicios</Link>
             <span>/</span>
             <span className="text-gray-900 dark:text-white">Centros Médicos y Odontologías</span>
           </nav>

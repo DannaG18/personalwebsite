@@ -11,7 +11,7 @@ export const sampleCards: CardData[] = [
     linkTo: "/services/personal-brand",
     gradient: "from-blue-700 to-indigo-700",
     callToActionText: "Construir mi marca",
-    priceRange: "$1.000.000 COP",
+    priceRange: "$999.990 COP",
     // rango real: 1M – 2.5M
     features: [
       "Portafolio visual impactante",
@@ -30,7 +30,7 @@ export const sampleCards: CardData[] = [
     linkTo: "/services/web-brand",
     gradient: "from-indigo-700 to-purple-700",
     callToActionText: "Crear mi identidad",
-    priceRange: "$2.200.000 COP",
+    priceRange: "$2.199.990 COP",
     // rango real: 2.2M – 4.5M
     features: [
       "Logo profesional único",
@@ -49,7 +49,7 @@ export const sampleCards: CardData[] = [
     linkTo: "/services/stores",
     gradient: "from-indigo-600 to-purple-600",
     callToActionText: "Explorar tienda online",
-    priceRange: "$3.000.000 COP",
+    priceRange: "$2.999.990 COP",
     // rango real: 3M – 8M+
     features: [
       "Catálogo de productos completo",
@@ -68,7 +68,7 @@ export const sampleCards: CardData[] = [
     linkTo: "/services/restaurants",
     gradient: "from-blue-600 to-indigo-600",
     callToActionText: "Ver soluciones gastronómicas",
-    priceRange: "$1.300.000 COP",
+    priceRange: "$1.299.990 COP",
     // rango real: 1.3M – 3.5M
     features: [
       "Menú digital interactivo",
@@ -87,7 +87,7 @@ export const sampleCards: CardData[] = [
     linkTo: "/services/medical",
     gradient: "from-purple-600 to-blue-600",
     callToActionText: "Ver soluciones médicas",
-    priceRange: "$1.800.000 COP",
+    priceRange: "$1.799.990 COP",
     // rango real: 1.8M – 4.5M
     features: [
       "Sistema de citas online",
@@ -106,7 +106,7 @@ export const sampleCards: CardData[] = [
     linkTo: "/services/wedding",
     gradient: "from-pink-600 to-rose-600",
     callToActionText: "Ver soluciones para bodas",
-    priceRange: "$1.000.000 COP",
+    priceRange: "$999.990 COP",
     // rango real: 1M – 2.8M
     features: [
       "Invitaciones digitales elegantes",
@@ -125,7 +125,7 @@ export const sampleCards: CardData[] = [
     linkTo: "/services/landing",
     gradient: "from-yellow-600 to-orange-600",
     callToActionText: "Ver soluciones de conversión",
-    priceRange: "$1.200.000 COP",
+    priceRange: "$1.199.990 COP",
     // rango real: 1.2M – 3M+
     features: [
       "Diseño optimizado para conversión",

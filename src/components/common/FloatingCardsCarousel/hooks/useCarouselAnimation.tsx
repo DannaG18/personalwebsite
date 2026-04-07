@@ -54,12 +54,12 @@ export const useCarouselAnimation = ({
   }, [totalCards]);
 
   const nextCard = useCallback(() => {
-    const nextIndex = (activeIndex + 1) % totalCards;
+    const nextIndex = (activeIndex + 3) % totalCards;
     goToCard(nextIndex);
   }, [activeIndex, totalCards, goToCard]);
 
   const prevCard = useCallback(() => {
-    const prevIndex = (activeIndex - 1 + totalCards) % totalCards;
+    const prevIndex = (activeIndex - 3 + totalCards) % totalCards;
     goToCard(prevIndex);
   }, [activeIndex, totalCards, goToCard]);
 

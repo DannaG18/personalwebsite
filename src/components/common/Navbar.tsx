@@ -18,9 +18,9 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const navItems = [
-    { href: '/', label: 'Inicio', isRoute: true },
+    { href: '/#home', label: 'Inicio', isRoute: false },
     { href: '/#about', label: 'Sobre mí', isRoute: false },
-    { href: '/services', label: 'Servicios', isRoute: true },
+    { href: '/#services', label: 'Servicios', isRoute: false },
     { href: '/#projects', label: 'Proyectos', isRoute: false },
     { href: '/#style', label: 'Estilo', isRoute: false },
     // { href: '/#blog', label: 'Blog', isRoute: false },
@@ -76,17 +76,17 @@ export const Navbar: React.FC = () => {
           <div className="hidden md:flex items-center space-x-4">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg bg-gray-100 dark:bg-navy-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-navy-700 transition-colors duration-200"
+              className="p-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 dark:bg-navy-800 text-white dark:text-white hover:bg-gray-200 dark:hover:bg-navy-700 transition-colors duration-200"
             >
               {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
-            <button
+            {/* <button
               onClick={handleDownloadCV}
               className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl"
             >
               <Download className="w-4 h-4" />
               <span>CV</span>
-            </button>
+            </button> */}
           </div>
 
           {/* Mobile menu button */}
@@ -132,13 +132,13 @@ export const Navbar: React.FC = () => {
                 </a>
               )
             ))}
-            <button
+            {/* <button
               onClick={handleDownloadCV}
               className="w-full mt-4 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-200"
             >
               <Download className="w-4 h-4" />
               <span>Descargar CV</span>
-            </button>
+            </button> */}
           </div>
         </div>
       )}

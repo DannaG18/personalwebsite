@@ -18,6 +18,7 @@ import { WebBrandDesignServices } from './pages/services/WebBrandDesignServices.
 import { PersonalBrandServices } from './pages/services/PersonalBrandServices.tsx';
 import { WeddingServices } from './pages/services/WeddingServices.tsx';
 import { LandingPagesServices } from './pages/services/LandingPagesServices.tsx';
+import { FloatingCardsCarouselProps } from './components/common/FloatingCardsCarousel/types.ts'; 
 
 function App() {
   // const { width } = useWindowSize();
@@ -68,7 +69,7 @@ function App() {
               <About />
               <FloatingCardsCarousel
                 cards={sampleCards}
-                autoRotate={true}
+                // autoRotate={true}
                 // rotationSpeed={rotationSpeed}
                 // radius={radius}
                 // cardWidth={cardWidth}
@@ -82,7 +83,7 @@ function App() {
             </>
           } />
           {/* Página principal de servicios */}
-          <Route path="/services" element={<Services />} />
+          <Route path="/services" element={<FloatingCardsCarousel cards={sampleCards} />} />
           {/* Páginas detalladas de servicios */}
           <Route path="/services/restaurants" element={<RestaurantsServices />} />
           <Route path="/services/stores" element={<OnlineStoresServices />} />

@@ -56,7 +56,8 @@ export const LandingPagesServices: React.FC = () => {
         "Analytics para medir conversiones",
         "Sección de colaboraciones y partnerships"
       ],
-      price: "Desde $1,200,000 COP",
+      price: "Desde $1,299,990 COP",
+      // rango real: 1.3M – 2.2M
       ctaText: "Solicitar Landing para Influencer"
     },
     {
@@ -97,7 +98,8 @@ export const LandingPagesServices: React.FC = () => {
         "Optimización para campañas de ads",
         "A/B testing de elementos clave"
       ],
-      price: "Desde $1,800,000 COP",
+      price: "Desde $1,799,990 COP",
+      // rango real: 1.8M – 3M+
       ctaText: "Solicitar Landing de Producto",
       featured: true
     },
@@ -139,7 +141,8 @@ export const LandingPagesServices: React.FC = () => {
         "Reportes de performance detallados",
         "Pruebas A/B de formularios"
       ],
-      price: "Desde $1,000,000 COP",
+      price: "Desde $1,399,990 COP",
+      // rango real: 1.4M – 2.5M
       ctaText: "Solicitar Landing de Leads"
     },
     {
@@ -180,7 +183,8 @@ export const LandingPagesServices: React.FC = () => {
         "Seguimiento post-evento",
         "Opción de replay o grabación"
       ],
-      price: "Desde $1,400,000 COP",
+      price: "Desde $1,499,990 COP",
+      // rango real: 1.5M – 2.5M
       ctaText: "Solicitar Landing de Evento"
     }
   ];
@@ -222,7 +226,7 @@ export const LandingPagesServices: React.FC = () => {
           <nav className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
             <Link to="/" className="hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Inicio</Link>
             <span>/</span>
-            <Link to="/services" className="hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Servicios</Link>
+            <Link to="/#services" className="hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors">Servicios</Link>
             <span>/</span>
             <span className="text-gray-900 dark:text-white">Landing Pages de Alto Impacto</span>
           </nav>
@@ -274,7 +278,7 @@ export const LandingPagesServices: React.FC = () => {
         </div>
 
         {/* Services Detailed Sections */}
-        <div id="servicios" className="space-y-24">
+        <div id="servicios" className="space-y-24 mt-10">
           {services.map((service, index) => (
             <div key={service.id} className="relative">
               {/* Service Section */}

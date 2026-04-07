@@ -54,49 +54,12 @@ export const WebBrandDesignServices: React.FC = () => {
         "Mockups de aplicación en productos",
         "Archivos fuente editables"
       ],
-      price: "Desde $1,800,000 COP",
+      price: "Desde $2.199.990 COP",
+      // rango real: 2.2M – 4M
       ctaText: "Solicitar Identidad Visual"
     },
     {
       id: 2,
-      icon: <FileText className="w-12 h-12" />,
-      title: "Manual de Marca + Landing Page",
-      shortDescription: "Guía completa de uso de marca más landing page inicial para establecer tu presencia digital.",
-      longDescription: "La solución completa para establecer tu marca digitalmente. Incluye un manual de marca profesional con todas las guías de uso, aplicaciones y especificaciones técnicas, más una landing page inicial que refleje perfectamente tu nueva identidad visual y comience a generar resultados desde el primer día.",
-      image: "https://images.pexels.com/photos/196645/pexels-photo-196645.jpeg?auto=compress&cs=tinysrgb&w=800",
-      benefits: [
-        {
-          icon: <Award className="w-6 h-6" />,
-          title: "Consistencia Profesional",
-          description: "Manual detallado que asegura el uso correcto de tu marca en todos los medios"
-        },
-        {
-          icon: <Zap className="w-6 h-6" />,
-          title: "Presencia Digital Inmediata",
-          description: "Landing page que pone tu marca en acción desde el primer día"
-        },
-        {
-          icon: <Target className="w-6 h-6" />,
-          title: "Estrategia Integral",
-          description: "Combinación perfecta de identidad visual y presencia digital efectiva"
-        }
-      ],
-      features: [
-        "Manual de identidad visual completo",
-        "Guías de uso y aplicación detalladas",
-        "Especificaciones técnicas para impresión",
-        "Landing page profesional responsive",
-        "Integración perfecta de la identidad visual",
-        "Optimización SEO básica",
-        "Formulario de contacto integrado",
-        "Hosting y dominio incluido por 1 año"
-      ],
-      price: "Desde $2,500,000 COP",
-      ctaText: "Solicitar Paquete Completo",
-      featured: true
-    },
-    {
-      id: 3,
       icon: <Sparkles className="w-12 h-12" />,
       title: "Rediseño de Marca Existente",
       shortDescription: "Modernización y mejora de tu identidad visual actual para mayor impacto y relevancia.",
@@ -129,9 +92,49 @@ export const WebBrandDesignServices: React.FC = () => {
         "Aplicaciones en nuevos formatos",
         "Soporte durante la implementación"
       ],
-      price: "Desde $2,200,000 COP",
+      price: "Desde $2.499.990 COP",
+      // rango real: 2.5M – 4.5M
       ctaText: "Solicitar Rediseño de Marca"
-    }
+    },
+    {
+      id: 3,
+      icon: <FileText className="w-12 h-12" />,
+      title: "Manual de Marca + Landing Page",
+      shortDescription: "Guía completa de uso de marca más landing page inicial para establecer tu presencia digital.",
+      longDescription: "La solución completa para establecer tu marca digitalmente. Incluye un manual de marca profesional con todas las guías de uso, aplicaciones y especificaciones técnicas, más una landing page inicial que refleje perfectamente tu nueva identidad visual y comience a generar resultados desde el primer día.",
+      image: "https://images.pexels.com/photos/196645/pexels-photo-196645.jpeg?auto=compress&cs=tinysrgb&w=800",
+      benefits: [
+        {
+          icon: <Award className="w-6 h-6" />,
+          title: "Consistencia Profesional",
+          description: "Manual detallado que asegura el uso correcto de tu marca en todos los medios"
+        },
+        {
+          icon: <Zap className="w-6 h-6" />,
+          title: "Presencia Digital Inmediata",
+          description: "Landing page que pone tu marca en acción desde el primer día"
+        },
+        {
+          icon: <Target className="w-6 h-6" />,
+          title: "Estrategia Integral",
+          description: "Combinación perfecta de identidad visual y presencia digital efectiva"
+        }
+      ],
+      features: [
+        "Manual de identidad visual completo",
+        "Guías de uso y aplicación detalladas",
+        "Especificaciones técnicas para impresión",
+        "Landing page profesional responsive",
+        "Integración perfecta de la identidad visual",
+        "Optimización SEO básica",
+        "Formulario de contacto integrado",
+        "Hosting y dominio incluido por 1 año"
+      ],
+      price: "Desde $3.199.990 COP",
+      // rango real: 3.2M – 6M+
+      ctaText: "Solicitar Paquete Completo",
+      featured: true
+    },
   ];
 
   const whyChooseUs = [
@@ -167,7 +170,7 @@ export const WebBrandDesignServices: React.FC = () => {
           <nav className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
             <Link to="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Inicio</Link>
             <span>/</span>
-            <Link to="/services" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Servicios</Link>
+            <Link to="/#services" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Servicios</Link>
             <span>/</span>
             <span className="text-gray-900 dark:text-white">Diseño de Marca Web</span>
           </nav>

@@ -53,7 +53,8 @@ export const WeddingServices: React.FC = () => {
         "Información de dress code y recomendaciones",
         "Optimizada para compartir en redes sociales"
       ],
-      price: "Desde $700,000 COP",
+      price: "Desde $999.990 COP",
+      // rango real: 1M – 1.8M
       ctaText: "Solicitar Invitación Digital"
     },
     {
@@ -92,7 +93,8 @@ export const WeddingServices: React.FC = () => {
         "Mapa con todas las ubicaciones importantes",
         "Blog de preparativos de boda"
       ],
-      price: "Desde $1,500,000 COP",
+      price: "Desde $1,799,990 COP",
+      // rango real: 1.8M – 2.8M
       ctaText: "Solicitar Web Completa de Boda",
       featured: true
     },
@@ -131,6 +133,7 @@ export const WeddingServices: React.FC = () => {
         "Optimizada para visualización en móviles"
       ],
       price: "Desde $1,200,000 COP",
+      // rango real: 1.2M – 2M
       ctaText: "Solicitar Galería Post-Boda"
     }
   ];
@@ -173,7 +176,7 @@ export const WeddingServices: React.FC = () => {
           <nav className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
             <Link to="/" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Inicio</Link>
             <span>/</span>
-            <Link to="/services" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Servicios</Link>
+            <Link to="/#services" className="hover:text-pink-600 dark:hover:text-pink-400 transition-colors">Servicios</Link>
             <span>/</span>
             <span className="text-gray-900 dark:text-white">Páginas Web para Bodas</span>
           </nav>
