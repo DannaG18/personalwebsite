@@ -33,7 +33,10 @@ export const Contact: React.FC = () => {
     { id: string; title: string } | null
   >(null);
 
-  const [selectedBudget, setSelectedBudget] = useState<string | null>(null);
+    const [selectedBudget, setSelectedBudget] = useState<{
+    value: string;
+    label: string;
+  } | null>(null);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -84,6 +87,29 @@ export const Contact: React.FC = () => {
       setStatus("error");
     }
   };
+
+  const priceRanges = [
+    {
+      value: "under-2m",
+      label: "Menos de $2M COP"
+    },
+    {
+      value: "2m-4m",
+      label: "$2M – $4M COP"
+    },
+    {
+      value: "4m-8m",
+      label: "$4M – $8M COP"
+    },
+    {
+      value: "8m-plus",
+      label: "$8M+ COP"
+    },
+    {
+      value: "not-sure",
+      label: "No estoy seguro aún"
+    }
+  ];
 
   const socialLinks = [
     {
@@ -137,7 +163,7 @@ export const Contact: React.FC = () => {
           className="w-full h-full "
         />
       </div> */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 inset-0 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 inset-0 relative">
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold text-white dark:text-white mb-4">
             Impulsa tu negocio hoy mismo
@@ -262,29 +288,34 @@ export const Contact: React.FC = () => {
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     ¿Qué presupuesto tienes?
                   </label>
+
                   <Listbox
                     value={selectedBudget}
                     onChange={(value) => {
                       setSelectedBudget(value);
+
                       setFormData({
                         ...formData,
-                        budget: value || "",
+                        budget: value?.label || "",
                       });
                     }}
                   >
                     <div className="relative">
-                      <Listbox.Button className="bg-gradient-to-r from-blue-300 to-indigo-300 dark:from-blue-500 dark:to-indigo-500 flex justify-between w-full px-4 py-3 border border-gray-300 rounded-lg bg-white dark:bg-navy-800 text-white dark:text-white">
-                        {selectedBudget || "Selecciona un rango"}
-                        <ChevronDown />
+                      <Listbox.Button className="bg-gradient-to-r from-blue-300 to-indigo-300 dark:from-blue-500 dark:to-indigo-500 flex items-center justify-between w-full px-4 py-3 rounded-lg border border-gray-300 text-white">
+                        <span>
+                          {selectedBudget?.label || "Selecciona un rango"}
+                        </span>
+
+                        <ChevronDown className="h-5 w-5" />
                       </Listbox.Button>
 
-                      <Listbox.Options className="absolute mt-1 w-full rounded-md bg-white shadow-lg border border-gray-200 z-10">
-                        {sampleCards.map((service) => (
+                      <Listbox.Options className="absolute mt-1 w-full overflow-hidden rounded-lg bg-white shadow-lg border border-gray-200 z-10">
+                        {priceRanges.map((range) => (
                           <Listbox.Option
-                            key={service.id}
-                            value={service.priceRange}
+                            key={range.value}
+                            value={range}
                             className={({ active, selected }) =>
-                              `cursor-pointer px-4 py-2 ${active
+                              `cursor-pointer px-4 py-3 transition-colors ${active
                                 ? "bg-[#5049E4] text-white"
                                 : selected
                                   ? "bg-[#0E0C63] text-white"
@@ -292,14 +323,17 @@ export const Contact: React.FC = () => {
                               }`
                             }
                           >
-                            {service.priceRange}
+                            {range.label}
                           </Listbox.Option>
                         ))}
+
                         <Listbox.Option
-                          key="otro-budget"
-                          value="Otro"
+                          value={{
+                            value: "other",
+                            label: "Otro",
+                          }}
                           className={({ active, selected }) =>
-                            `cursor-pointer px-4 py-2 ${active
+                            `cursor-pointer px-4 py-3 ${active
                               ? "bg-[#4239CB] text-white"
                               : selected
                                 ? "bg-[#0E0C63] text-white"
@@ -313,54 +347,54 @@ export const Contact: React.FC = () => {
                     </div>
                   </Listbox>
                 </div>
-              </div>
 
-              {/* Otros campos */}
-              <div>
-                <label
-                  htmlFor="subject"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                {/* Otros campos */}
+                <div>
+                  <label
+                    htmlFor="subject"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                  >
+                    Objetivo principal
+                  </label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    required
+                    placeholder="Ej: Aumentar ventas online"
+                    className="bg-gradient-to-r from-blue-300 to-indigo-300 dark:from-blue-500 dark:to-indigo-500 placeholder:text-gray-100 w-full px-4 py-3 border border-gray-300 rounded-lg bg-white dark:bg-navy-800 text-gray-900 dark:text-white"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                  >
+                    Cuéntame sobre tu negocio
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                    rows={6}
+                    placeholder="Describe tu empresa y tus objetivos..."
+                    className="bg-gradient-to-r from-blue-300 to-indigo-300 dark:from-blue-500 dark:to-indigo-500 placeholder:text-gray-100 w-full px-4 py-3 border border-gray-300 rounded-lg bg-white dark:bg-navy-800 text-gray-900 dark:text-white resize-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl font-medium"
                 >
-                  Objetivo principal
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  placeholder="Ej: Aumentar ventas online"
-                  className="bg-gradient-to-r from-blue-300 to-indigo-300 dark:from-blue-500 dark:to-indigo-500 placeholder:text-gray-100 w-full px-4 py-3 border border-gray-300 rounded-lg bg-white dark:bg-navy-800 text-gray-900 dark:text-white"
-                />
+                  <Send className="w-5 h-5" />
+                  Solicitar consulta gratuita
+                </button>
               </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-                >
-                  Cuéntame sobre tu negocio
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={6}
-                  placeholder="Describe tu empresa y tus objetivos..."
-                  className="bg-gradient-to-r from-blue-300 to-indigo-300 dark:from-blue-500 dark:to-indigo-500 placeholder:text-gray-100 w-full px-4 py-3 border border-gray-300 rounded-lg bg-white dark:bg-navy-800 text-gray-900 dark:text-white resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl font-medium"
-              >
-                <Send className="w-5 h-5" />
-                Solicitar consulta gratuita
-              </button>
             </form>
           </div>
 
