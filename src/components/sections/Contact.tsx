@@ -15,6 +15,7 @@ import { ContactFormData } from "../../types";
 import { Listbox } from "@headlessui/react";
 import { extraPackages, packages } from "../../data/digital";
 import { useScrollAnimations } from "../../lib/useScrollAnimations";
+import { takeChosenPackage } from "../../lib/choosePackage";
 
 const optionClass = ({ active, selected }: { active: boolean; selected: boolean }) =>
   `flex cursor-pointer items-center justify-between px-4 py-2.5 ${
@@ -62,12 +63,17 @@ export const Contact: React.FC = () => {
 
   // Preseleccionar el paquete elegido en la sección de paquetes
   useEffect(() => {
-    const onChoose = (e: Event) => {
-      const title = (e as CustomEvent<string>).detail;
+    const select = (title: string | null) => {
       const option = serviceOptions.find((o) => o.title === title);
       if (!option) return;
       setSelectedService(option);
       setFormData((prev) => ({ ...prev, service: option.title }));
+    };
+    // Si viene de otra página con un paquete elegido
+    select(takeChosenPackage());
+    const onChoose = (e: Event) => {
+      select((e as CustomEvent<string>).detail);
+      takeChosenPackage();
     };
     window.addEventListener("choose-package", onChoose);
     return () => window.removeEventListener("choose-package", onChoose);

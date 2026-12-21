@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { IndustryPage } from './pages/IndustryPage';
 import { Loader } from './components/motion/Loader';
 import { Cursor } from './components/motion/Cursor';
 import { PageTransition } from './components/motion/PageTransition';
@@ -18,13 +19,7 @@ import { Projects } from './components/sections/Projects';
 import { StyleBrand } from './components/sections/StyleBrand';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/common/Footer.tsx';
-import { RestaurantsServices } from './pages/services/RestaurantsServices.tsx';
-import { OnlineStoresServices } from './pages/services/OnlineStoresServices.tsx';
-import { MedicalCentersServices } from './pages/services/MedicalCentersServices.tsx';
-import { WebBrandDesignServices } from './pages/services/WebBrandDesignServices.tsx';
-import { PersonalBrandServices } from './pages/services/PersonalBrandServices.tsx';
 import { WeddingServices } from './pages/services/WeddingServices.tsx';
-import { LandingPagesServices } from './pages/services/LandingPagesServices.tsx';
 
 function App() {
   return (
@@ -69,14 +64,17 @@ function App() {
                 </div>
               }
             />
-            {/* Páginas detalladas de servicios */}
-            <Route path="/services/restaurants" element={<RestaurantsServices />} />
-            <Route path="/services/stores" element={<OnlineStoresServices />} />
-            <Route path="/services/medical" element={<MedicalCentersServices />} />
-            <Route path="/services/personal-brand" element={<PersonalBrandServices />} />
-            <Route path="/services/web-brand" element={<WebBrandDesignServices />} />
+            {/* Ejemplos por tipo de negocio */}
+            <Route path="/negocios/:id" element={<IndustryPage />} />
+            {/* Eventos (público distinto, con su propia página) */}
             <Route path="/services/wedding" element={<WeddingServices />} />
-            <Route path="/services/landing" element={<LandingPagesServices />} />
+            {/* Direcciones anteriores: redirigen a las nuevas */}
+            <Route path="/services/restaurants" element={<Navigate to="/negocios/restaurantes" replace />} />
+            <Route path="/services/stores" element={<Navigate to="/negocios/tiendas" replace />} />
+            <Route path="/services/medical" element={<Navigate to="/negocios/salud" replace />} />
+            <Route path="/services/personal-brand" element={<Navigate to="/negocios/profesionales" replace />} />
+            <Route path="/services/web-brand" element={<Navigate to="/#services" replace />} />
+            <Route path="/services/landing" element={<Navigate to="/#packages" replace />} />
           </Routes>
         </main>
         <Footer />

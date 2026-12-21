@@ -75,7 +75,7 @@ export const industries = [
       'Confirmación y aviso de pedido listo, automáticos',
       'Reporte diario de ventas',
     ],
-    link: '/services/restaurants',
+    link: '/negocios/restaurantes',
   },
   {
     id: 'tiendas',
@@ -89,7 +89,7 @@ export const industries = [
       'Aviso automático de pago recibido y envío',
       'Inventario siempre actualizado',
     ],
-    link: '/services/stores',
+    link: '/negocios/tiendas',
   },
   {
     id: 'salud',
@@ -103,7 +103,7 @@ export const industries = [
       'Recordatorios de cita automáticos',
       'Pacientes y citas organizados en un panel',
     ],
-    link: '/services/medical',
+    link: '/negocios/salud',
   },
   {
     id: 'profesionales',
@@ -117,7 +117,7 @@ export const industries = [
       'Agenda de citas automática',
       'Seguimiento de clientes',
     ],
-    link: '/services/personal-brand',
+    link: '/negocios/profesionales',
   },
 ];
 
@@ -243,3 +243,90 @@ export const marqueeItems = [
 export const BOTPRESS_SCRIPTS: string[] = [];
 
 export const demoIcon = <Bot className="h-6 w-6" />;
+
+/* Páginas de ejemplo por tipo de negocio (sin precios propios: remiten a los paquetes) */
+export const industryPages: Record<
+  string,
+  {
+    title: string;
+    intro: string;
+    pains: string[];
+    solutions: Record<string, string>;
+    recommended: string;
+    why: string;
+    alternative: string;
+  }
+> = {
+  restaurantes: {
+    title: 'Tu restaurante recibiendo pedidos y reservas sin perder mensajes',
+    intro: 'Menú digital, pedidos por WhatsApp y confirmaciones automáticas para que tu equipo se enfoque en cocinar y atender.',
+    pains: [
+      'En hora pico se acumulan los mensajes y se pierden pedidos.',
+      'Envías el menú y los precios a cada persona que pregunta.',
+      'Las reservas quedan en notas, chats o en la memoria de alguien.',
+    ],
+    solutions: {
+      presencia: 'Menú digital y página con ubicación, horarios y reservas',
+      whatsapp: 'Catálogo en WhatsApp y chatbot que toma el pedido',
+      automatiza: 'Confirmación del pedido y aviso cuando está listo',
+      organiza: 'Reporte diario de ventas y de los platos más pedidos',
+    },
+    recommended: 'crecimiento',
+    why: 'Combina página, atención por WhatsApp con chatbot y automatizaciones: lo que necesita un restaurante con domicilios para no perder pedidos.',
+    alternative: '¿Estás empezando? El paquete Arranque te pone en Google y con un WhatsApp profesional.',
+  },
+  tiendas: {
+    title: 'Tu tienda vendiendo también cuando no estás conectado',
+    intro: 'Tienda online, respuestas automáticas y avisos de pago y envío para vender más sin responder uno por uno.',
+    pains: [
+      'Respondes precio, talla y disponibilidad a cada persona.',
+      'Confirmar pagos y coordinar envíos te toma horas.',
+      'No sabes con certeza qué tienes en inventario.',
+    ],
+    solutions: {
+      presencia: 'Tienda online con pagos en línea',
+      whatsapp: 'Catálogo de WhatsApp y respuestas automáticas a preguntas frecuentes',
+      automatiza: 'Aviso automático de pago recibido y del envío',
+      organiza: 'Inventario y ventas en un solo panel',
+    },
+    recommended: 'crecimiento',
+    why: 'Te da la tienda, el catálogo y las automatizaciones básicas para dejar de responder y confirmar todo a mano.',
+    alternative: 'Si vendes mucho por WhatsApp y quieres un chatbot con inteligencia artificial, mira Digitalización completa.',
+  },
+  salud: {
+    title: 'Tu consultorio con la agenda llena y menos inasistencias',
+    intro: 'Página profesional, un chatbot que resuelve dudas y agenda, y recordatorios automáticos por WhatsApp.',
+    pains: [
+      'Tu recepción pasa el día confirmando citas.',
+      'Los pacientes faltan porque olvidan la cita.',
+      'Las mismas preguntas sobre precios y tratamientos llegan todos los días.',
+    ],
+    solutions: {
+      presencia: 'Página con servicios, especialistas y ubicación',
+      whatsapp: 'Chatbot que responde dudas frecuentes y agenda citas',
+      automatiza: 'Recordatorios de cita automáticos por WhatsApp',
+      organiza: 'Pacientes y citas organizados en un panel',
+    },
+    recommended: 'completa',
+    why: 'La API oficial de WhatsApp permite enviar recordatorios automáticos y conectar el chatbot con tu agenda.',
+    alternative: 'Si por ahora solo necesitas página y chatbot básico, el paquete Crecimiento es un buen comienzo.',
+  },
+  profesionales: {
+    title: 'Tu trabajo presentado con la seriedad que merece',
+    intro: 'Portafolio o página de marca personal, WhatsApp profesional y una agenda que se llena sola.',
+    pains: [
+      'Te recomiendan, pero no tienes dónde mostrar tu trabajo.',
+      'Coordinar citas por chat te quita tiempo.',
+      'Tu perfil en internet no refleja lo que sabes hacer.',
+    ],
+    solutions: {
+      presencia: 'Portafolio o página de marca personal',
+      whatsapp: 'WhatsApp profesional con respuestas rápidas',
+      automatiza: 'Agenda de citas automática',
+      organiza: 'Seguimiento de clientes y oportunidades',
+    },
+    recommended: 'profesional',
+    why: 'Pensado para coaches, consultores, abogados, profesionales de la salud independientes y creadores.',
+    alternative: 'Si además vendes productos o cursos, el paquete Crecimiento suma tienda y automatizaciones.',
+  },
+};

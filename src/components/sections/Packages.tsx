@@ -3,11 +3,8 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { extraPackages, packageNote, packages } from '../../data/digital';
 import { GlowCard } from '../ui/GlowCard';
 import { useScrollAnimations } from '../../lib/useScrollAnimations';
+import { choosePackage } from '../../lib/choosePackage';
 
-/** Avisa al formulario de contacto qué paquete eligió la persona */
-const choosePackage = (name: string) => {
-  window.dispatchEvent(new CustomEvent('choose-package', { detail: name }));
-};
 
 export const Packages: React.FC = () => {
   const ref = useRef<HTMLElement>(null);

@@ -18,12 +18,10 @@ export const Footer: React.FC = () => {
       { name: 'Contacto', href: '/#contact' },
     ],
     servicios: [
-      { name: 'Restaurantes y cafeterías', href: '/services/restaurants' },
-      { name: 'Tiendas online', href: '/services/stores' },
-      { name: 'Clínicas y consultorios', href: '/services/medical' },
-      { name: 'Profesionales y marca personal', href: '/services/personal-brand' },
-      { name: 'Landing pages', href: '/services/landing' },
-      { name: 'Diseño de marca', href: '/services/web-brand' },
+      { name: 'Restaurantes y cafeterías', href: '/negocios/restaurantes' },
+      { name: 'Tiendas y comercio', href: '/negocios/tiendas' },
+      { name: 'Clínicas y consultorios', href: '/negocios/salud' },
+      { name: 'Profesionales independientes', href: '/negocios/profesionales' },
       { name: 'Eventos y bodas', href: '/services/wedding' },
     ],
   };
