@@ -1,0 +1,87 @@
+import React, { useLayoutEffect, useRef } from 'react';
+import { Check } from 'lucide-react';
+import { areas } from '../../data/digital';
+import { GlowCard } from '../ui/GlowCard';
+import { useScrollAnimations } from '../../lib/useScrollAnimations';
+import { gsap, prefersReducedMotion } from '../../lib/motion';
+
+export const Areas: React.FC = () => {
+  const section = useRef<HTMLElement>(null);
+  const pin = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
+  useScrollAnimations(section);
+
+  // Escritorio: la sección se fija y las áreas avanzan en horizontal
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return;
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
+      const el = track.current!;
+      const distance = () => Math.max(0, el.scrollWidth - window.innerWidth + 96);
+      gsap.to(el, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: pin.current,
+          start: 'top top',
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => gsap.set(progress.current, { scaleX: self.progress }),
+        },
+      });
+    });
+    return () => mm.revert();
+  }, []);
+
+  return (
+    <section ref={section} id="services" className="relative">
+      <div ref={pin} className="relative overflow-hidden py-28 sm:py-32 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:py-0">
+        <div className="pointer-events-none absolute -right-40 top-1/4 h-[40rem] w-[40rem] rounded-full bg-electric-600/20 blur-[140px]" aria-hidden="true" />
+        <div className="wrap flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <h2 className="t-h2 max-w-3xl" data-split>Lo que hacemos</h2>
+          <p className="t-lead max-w-md" data-fade>
+            Cuatro áreas que puedes contratar por separado o combinar en un paquete.
+          </p>
+        </div>
+
+        <div
+          ref={track}
+          className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 sm:px-8 lg:mt-10 lg:w-max lg:snap-none lg:overflow-visible lg:px-12"
+        >
+          {areas.map((area) => (
+            <GlowCard
+              as="article"
+              key={area.id}
+              className="w-[85vw] max-w-[30rem] shrink-0 snap-start p-8 sm:w-[30rem] sm:p-10 lg:h-[min(34rem,68vh)]"
+            >
+              <div className="flex h-full flex-col">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-electric-500 text-white shadow-[0_0_30px_-6px_rgba(74,116,255,0.8)]">
+                  {area.icon}
+                </span>
+                <h3 className="mt-10 text-[2rem] font-medium leading-tight tracking-tight sm:text-[2.4rem]">{area.title}</h3>
+                <p className="mt-3 font-serif text-xl italic text-electric-300 sm:text-2xl">{area.promise}</p>
+                <ul className="mt-auto space-y-2.5 border-t border-line pt-6">
+                  {area.includes.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-ice/85">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-electric-400" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </GlowCard>
+          ))}
+        </div>
+
+        <div className="wrap mt-8 hidden lg:block">
+          <div className="h-px w-full bg-line">
+            <div ref={progress} className="h-px origin-left scale-x-0 bg-electric-400" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

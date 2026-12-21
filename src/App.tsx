@@ -3,6 +3,14 @@ import { Loader } from './components/motion/Loader';
 import { Cursor } from './components/motion/Cursor';
 import { PageTransition } from './components/motion/PageTransition';
 import { Marquee } from './components/motion/Marquee';
+import { Problems } from './components/sections/Problems';
+import { Areas } from './components/sections/Areas';
+import { Industries } from './components/sections/Industries';
+import { Packages } from './components/sections/Packages';
+import { Demos } from './components/sections/Demos';
+import { Process } from './components/sections/Process';
+import { Faq } from './components/sections/Faq';
+import { marqueeItems } from './data/digital';
 import { Navbar } from './components/common/Navbar.tsx';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
@@ -10,8 +18,6 @@ import { Projects } from './components/sections/Projects';
 import { StyleBrand } from './components/sections/StyleBrand';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/common/Footer.tsx';
-import FloatingCardsCarousel from './components/common/FloatingCardsCarousel/FloatingCardsCarousel.tsx';
-import { sampleCards } from './components/common/FloatingCardsCarousel/data/sampleCards.tsx';
 import { RestaurantsServices } from './pages/services/RestaurantsServices.tsx';
 import { OnlineStoresServices } from './pages/services/OnlineStoresServices.tsx';
 import { MedicalCentersServices } from './pages/services/MedicalCentersServices.tsx';
@@ -36,17 +42,33 @@ function App() {
               element={
                 <>
                   <Hero />
-                  <Marquee items={sampleCards.map((card) => card.title)} className="border-y border-line py-8" />
-                  <About />
-                  <FloatingCardsCarousel cards={sampleCards} />
+                  <Marquee items={marqueeItems} className="border-y border-line py-8" />
+                  <Problems />
+                  <Areas />
+                  <Industries />
+                  <Packages />
+                  <Demos />
+                  <Process />
                   <Projects />
+                  <About />
                   <StyleBrand />
+                  <Faq />
                   <Contact />
                 </>
               }
             />
             {/* Página principal de servicios */}
-            <Route path="/services" element={<div className="pt-24"><FloatingCardsCarousel cards={sampleCards} /></div>} />
+            <Route
+              path="/services"
+              element={
+                <div className="pt-24">
+                  <Areas />
+                  <Industries />
+                  <Packages />
+                  <Contact />
+                </div>
+              }
+            />
             {/* Páginas detalladas de servicios */}
             <Route path="/services/restaurants" element={<RestaurantsServices />} />
             <Route path="/services/stores" element={<OnlineStoresServices />} />

@@ -117,10 +117,9 @@ export const StyleBrand: React.FC = () => {
     <section ref={ref} id="style" className="section overflow-hidden">
       <div className="wrap">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <h2 className="t-h2 lg:col-span-7" data-split>Mi filosofía personal y profesional</h2>
+          <h2 className="t-h2 lg:col-span-7" data-split>Más allá del código</h2>
           <p className="t-lead lg:col-span-5" data-fade>
-            Donde la pasión por la tecnología se encuentra con la creatividad personal.
-            Mi enfoque combina habilidades técnicas con valores humanos para crear soluciones significativas.
+            Lo que nos inspira dentro y fuera del trabajo: la creatividad, la constancia y las ganas de aprender.
           </p>
         </div>
 
@@ -132,34 +131,6 @@ export const StyleBrand: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-32 grid items-center gap-16 sm:mt-40 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h3 className="t-h3" data-split>Mi enfoque como desarrolladora</h3>
-            <div className="mt-8 max-w-[62ch] space-y-5 text-lg leading-relaxed text-ice/80" data-stagger>
-              <p>
-                No solo me interesa la programación, sino también comprender cómo la tecnología puede transformar
-                la vida de las personas y los negocios. Cada línea de código que escribo tiene un propósito.
-              </p>
-              <p>
-                Mi resiliencia ha sido clave para convertirme en quien soy hoy: una persona que no se rinde
-                fácilmente y que siempre se esfuerza por generar un impacto real a través de su trabajo.
-              </p>
-              <p>
-                Mi objetivo es seguir creciendo tanto profesional como personalmente, convertirme en la mejor
-                versión de mí misma y demostrar que con propósito, determinación y pasión, cualquier meta es alcanzable.
-              </p>
-            </div>
-          </div>
-
-          <div className="relative lg:col-span-4 lg:col-start-9" data-fade>
-            <div className="absolute inset-0 -z-10 rounded-full bg-electric-500/40 blur-[90px]" aria-hidden="true" />
-            <div className="glass flex aspect-square flex-col items-center justify-center rounded-full p-10 text-center">
-              <Sparkles className="h-10 w-10 text-electric-300" aria-hidden="true" />
-              <h4 className="mt-6 font-serif text-4xl italic sm:text-5xl">Pasión + Tecnología</h4>
-              <p className="mt-4 max-w-[16rem] text-mute">La combinación perfecta para crear soluciones innovadoras</p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

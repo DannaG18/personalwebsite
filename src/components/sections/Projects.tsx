@@ -29,6 +29,7 @@ export const Projects: React.FC = () => {
       liveUrl: "https://gabriela-go.netlify.app/",
       githubUrl: "https://github.com/DannaG18/go_website",
       featured: true,
+      tipo: "Cliente",
     }, 
     {
       id: 2,
@@ -112,6 +113,10 @@ export const Projects: React.FC = () => {
     },
   ];
 
+  // Tipo de proyecto: Cliente, Emprendimiento o Proyecto propio
+  const projectType = (project: (typeof projects)[number]) =>
+    ('tipo' in project && project.tipo) || 'Proyecto propio';
+
   // Destacado primero; con filtro, solo los de esa categoría
   const visible = (activeCategory === 'todos'
     ? [...projects].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
@@ -143,10 +148,9 @@ export const Projects: React.FC = () => {
     <section ref={ref} id="projects" className="section">
       <div className="wrap">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <h2 className="t-h2 lg:col-span-7" data-split>Casos de éxito empresarial</h2>
+          <h2 className="t-h2 lg:col-span-7" data-split>Nuestro trabajo</h2>
           <p className="t-lead lg:col-span-5" data-fade>
-            Empresas reales que han transformado su presencia digital y multiplicado sus ventas.
-            Conoce cómo puedo ayudar a tu negocio a lograr resultados similares.
+            Proyectos para clientes y desarrollos propios que muestran cómo trabajamos. Cada uno indica de qué tipo es.
           </p>
         </div>
 
@@ -195,11 +199,13 @@ export const Projects: React.FC = () => {
                       className="aspect-[16/10] h-full w-full object-cover object-left-top transition-transform duration-[1.2s] ease-out group-hover:scale-105 lg:absolute lg:inset-0 lg:aspect-auto"
                       loading="lazy"
                     />
-                    {project.featured && (
-                      <span className="absolute left-5 top-5 rounded-full bg-white px-4 py-1.5 text-sm font-medium text-night-900">
-                        Caso de éxito destacado
-                      </span>
-                    )}
+                    <span
+                      className={`absolute left-5 top-5 rounded-full px-4 py-1.5 text-sm font-medium ${
+                        projectType(project) === 'Cliente' ? 'bg-white text-night-900' : 'bg-night-900/80 text-white backdrop-blur'
+                      }`}
+                    >
+                      {projectType(project)}
+                    </span>
                   </a>
 
                   <div className="flex flex-col p-7 sm:p-10 lg:col-span-5">
@@ -213,7 +219,7 @@ export const Projects: React.FC = () => {
                         <dd className="mt-0.5 text-white">{project.role}</dd>
                       </div>
                       <div>
-                        <dt className="text-mute">{project.featured ? 'Resultados obtenidos:' : 'Resultados:'}</dt>
+                        <dt className="text-mute">Resultado:</dt>
                         <dd className="mt-0.5 text-white">{project.results}</dd>
                       </div>
                     </dl>
@@ -226,7 +232,7 @@ export const Projects: React.FC = () => {
 
                     <div className="mt-auto flex flex-wrap gap-3 pt-8">
                       <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-white px-6 py-3" data-magnetic="0.25">
-                        {project.featured ? 'Ver caso de éxito' : 'Ver'}
+                        Ver proyecto
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </a>
                       <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost px-6 py-3">
@@ -248,7 +254,7 @@ export const Projects: React.FC = () => {
         <div className="mt-16 flex justify-center" data-fade>
           <a href="#contact" className="btn-ghost px-8 py-5 text-base" data-magnetic="0.3">
             <Heart className="h-5 w-5" aria-hidden="true" />
-            ¿Listo para transformar tu negocio?
+            Pide tu diagnóstico gratuito
           </a>
         </div>
       </div>

@@ -64,7 +64,7 @@ export const Loader: React.FC = () => {
   return (
     <div ref={root} className="fixed inset-0 z-80 flex flex-col justify-between bg-night-900 p-6 sm:p-10" aria-hidden="true">
       <div className="flex justify-between text-sm text-mute">
-        <span>Desarrollo Web para PyMEs</span>
+        <span>Digitalización para negocios</span>
         <span>Colombia</span>
       </div>
       <div ref={name} className="flex overflow-hidden text-[clamp(2.5rem,9vw,8rem)] font-semibold uppercase leading-none tracking-tightest text-white">

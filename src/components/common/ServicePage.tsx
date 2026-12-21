@@ -1,10 +1,9 @@
-import React, { useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Check, MessageCircle, Star } from 'lucide-react';
 import { SilkBackground } from '../motion/SilkBackground';
-import { GlowCard } from '../ui/GlowCard';
 import { useScrollAnimations } from '../../lib/useScrollAnimations';
-import { gsap, prefersReducedMotion } from '../../lib/motion';
+import { gsap, prefersReducedMotion, ScrollTrigger } from '../../lib/motion';
 
 export interface ServiceBenefit {
   icon: React.ReactNode;
@@ -57,6 +56,37 @@ export interface ServicePageProps {
   whatsappText: string;
 }
 
+/** Muestra las primeras características y deja ver el resto con un clic */
+const FeatureList: React.FC<{ features: string[] }> = ({ features }) => {
+  const [expanded, setExpanded] = useState(false);
+  const visible = expanded ? features : features.slice(0, 4);
+  return (
+    <>
+      <ul className="mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+        {visible.map((feature) => (
+          <li key={feature} className="flex items-start gap-2.5 text-[0.95rem] text-ice/80">
+            <Check className="mt-1 h-4 w-4 shrink-0 text-electric-400" aria-hidden="true" />
+            {feature}
+          </li>
+        ))}
+      </ul>
+      {features.length > 4 && (
+        <button
+          type="button"
+          onClick={() => {
+            setExpanded(!expanded);
+            requestAnimationFrame(() => ScrollTrigger.refresh());
+          }}
+          className="mt-3 block text-sm font-medium text-electric-300 underline-offset-4 hover:underline"
+          aria-expanded={expanded}
+        >
+          {expanded ? 'Ver menos' : `Ver todo lo que incluye (${features.length})`}
+        </button>
+      )}
+    </>
+  );
+};
+
 export const ServicePage: React.FC<ServicePageProps> = ({
   pageTitle,
   breadcrumb,
@@ -64,13 +94,10 @@ export const ServicePage: React.FC<ServicePageProps> = ({
   badgeText,
   title,
   intro,
-  metrics,
   primaryCtaText,
   services,
   featuredLabel = 'Recomendado',
   benefitsHeading,
-  whyHeading,
-  whyChooseUs,
   finalTitle,
   finalText,
   whatsappText,
@@ -138,7 +165,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
           </h1>
 
           <div className="mt-12 grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6" data-fade="intro" data-delay="0.3">
+            <div className="lg:col-span-7" data-fade="intro" data-delay="0.3">
               <p className="text-lg leading-relaxed text-ice/80 sm:text-xl">{intro}</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a href="#servicios" className="btn-primary" data-magnetic="0.25">{primaryCtaText}</a>
@@ -146,19 +173,6 @@ export const ServicePage: React.FC<ServicePageProps> = ({
               </div>
             </div>
 
-            {metrics && metrics.length > 0 && (
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-8 self-end lg:col-span-5 lg:col-start-8" data-fade="intro" data-delay="0.45">
-                {metrics.map((metric) => (
-                  <div key={metric.label} className="border-t border-line pt-4">
-                    <dt className="sr-only">{metric.label}</dt>
-                    <dd className="text-4xl font-medium tracking-tightest text-white sm:text-5xl" data-count={metric.number} data-count-intro>
-                      {metric.number}
-                    </dd>
-                    <dd className="mt-1 text-sm text-mute">{metric.label}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
           </div>
         </div>
       </section>
@@ -210,14 +224,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                     </ul>
 
                     <h3 className="mt-9 text-sm font-medium text-electric-300">Lo que incluye:</h3>
-                    <ul className="mt-4 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-                      {service.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-2.5 text-[0.95rem] text-ice/80">
-                          <Check className="mt-1 h-4 w-4 shrink-0 text-electric-400" aria-hidden="true" />
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
+                    <FeatureList features={service.features} />
 
                     <Link to="/#contact" className="btn-white mt-10" data-magnetic="0.25">
                       {service.ctaText}
@@ -231,21 +238,21 @@ export const ServicePage: React.FC<ServicePageProps> = ({
         </div>
       </section>
 
-      {/* Por qué elegir */}
-      <section className="section">
+      {/* Paquetes */}
+      <section className="pb-24">
         <div className="wrap">
-          <h2 className="t-h2 max-w-4xl" data-split>{whyHeading}</h2>
-          <ul className="mt-16 grid gap-4 md:grid-cols-3" data-stagger>
-            {whyChooseUs.map((reason) => (
-              <GlowCard as="li" key={reason.title} className="p-8 sm:p-10">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-electric-500/15 text-electric-300 ring-1 ring-electric-400/30 [&_svg]:h-7 [&_svg]:w-7" aria-hidden="true">
-                  {reason.icon}
-                </span>
-                <h3 className="mt-12 text-2xl font-medium tracking-tight">{reason.title}</h3>
-                <p className="mt-3 text-mute">{reason.description}</p>
-              </GlowCard>
-            ))}
-          </ul>
+          <div className="flex flex-col items-start justify-between gap-6 rounded-5xl border border-line p-8 sm:p-12 lg:flex-row lg:items-center" data-fade>
+            <div>
+              <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">¿Quieres sumar WhatsApp y automatizaciones?</h2>
+              <p className="mt-3 max-w-2xl text-lg text-mute">
+                Estas soluciones también vienen en paquetes que combinan web, atención por WhatsApp y procesos automáticos.
+              </p>
+            </div>
+            <Link to="/#packages" className="btn-white shrink-0" data-magnetic="0.25">
+              Ver paquetes
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 

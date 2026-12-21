@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import { gsap, stopScroll, prefersReducedMotion } from '../../lib/motion';
 
 const navItems = [
-  { href: '/#home', label: 'Inicio' },
-  { href: '/#about', label: 'Sobre mí' },
   { href: '/#services', label: 'Servicios' },
+  { href: '/#negocios', label: 'Tu negocio' },
+  { href: '/#packages', label: 'Paquetes' },
   { href: '/#projects', label: 'Proyectos' },
-  { href: '/#style', label: 'Estilo' },
+  { href: '/#about', label: 'Nosotros' },
 ];
 
 export const Navbar: React.FC = () => {

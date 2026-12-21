@@ -1,4 +1,4 @@
-import React, { useRef, useState, FormEvent, ChangeEvent } from "react";
+import React, { useEffect, useRef, useState, FormEvent, ChangeEvent } from "react";
 import {
   Mail,
   MapPin,
@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { ContactFormData } from "../../types";
 import { Listbox } from "@headlessui/react";
-import { sampleCards } from "../common/FloatingCardsCarousel/data/sampleCards";
+import { extraPackages, packages } from "../../data/digital";
 import { useScrollAnimations } from "../../lib/useScrollAnimations";
 
 const optionClass = ({ active, selected }: { active: boolean; selected: boolean }) =>
@@ -25,6 +25,12 @@ const optionsPanel =
   "absolute z-20 mt-2 max-h-72 w-full overflow-auto rounded-2xl border border-line bg-night-800 py-2 shadow-2xl focus:outline-none";
 
 const listButton = "field flex items-center justify-between text-left";
+
+const serviceOptions = [
+  ...packages.map((p) => ({ id: p.id, title: `Paquete ${p.name}` })),
+  ...extraPackages.map((p) => ({ id: p.id, title: p.name })),
+  { id: "no-se", title: "Aún no lo sé" },
+];
 
 export const Contact: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
@@ -53,6 +59,19 @@ export const Contact: React.FC = () => {
     value: string;
     label: string;
   } | null>(null);
+
+  // Preseleccionar el paquete elegido en la sección de paquetes
+  useEffect(() => {
+    const onChoose = (e: Event) => {
+      const title = (e as CustomEvent<string>).detail;
+      const option = serviceOptions.find((o) => o.title === title);
+      if (!option) return;
+      setSelectedService(option);
+      setFormData((prev) => ({ ...prev, service: option.title }));
+    };
+    window.addEventListener("choose-package", onChoose);
+    return () => window.removeEventListener("choose-package", onChoose);
+  }, []);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -175,15 +194,14 @@ export const Contact: React.FC = () => {
       <div className="wrap relative">
         <h2 className="t-mega max-w-6xl" data-split>Impulsa tu negocio hoy mismo</h2>
         <p className="t-lead mt-8 max-w-2xl" data-fade>
-          ¿Listo para llevar tu empresa al siguiente nivel? Solicita una
-          consulta gratuita y descubre cómo puedo ayudarte a atraer más
-          clientes y aumentar tus ventas.
+          Cuéntanos cómo funciona hoy tu negocio. Te respondemos en menos de 24 horas
+          con un diagnóstico y una propuesta inicial, sin compromiso.
         </p>
 
         <div className="mt-20 grid gap-6 lg:grid-cols-12">
           {/* Formulario */}
           <div className="glass rounded-5xl p-6 sm:p-10 lg:col-span-7" data-fade>
-            <h3 className="t-h3">Solicita tu consulta gratuita</h3>
+            <h3 className="t-h3">Solicita tu diagnóstico gratuito</h3>
 
             <form onSubmit={handleSubmit} className="mt-8 grid gap-5 sm:grid-cols-2" noValidate>
               <div>
@@ -212,7 +230,7 @@ export const Contact: React.FC = () => {
                       <ChevronDown className={`h-5 w-5 text-mute transition-transform ${open ? "rotate-180" : ""}`} />
                     </Listbox.Button>
                     <Listbox.Options className={optionsPanel}>
-                      {[...sampleCards, { id: "otro", title: "Otro" }].map((service) => (
+                      {serviceOptions.map((service) => (
                         <Listbox.Option key={service.id} value={{ id: service.id, title: service.title }} className={optionClass}>
                           {({ selected }) => (
                             <>
@@ -259,23 +277,23 @@ export const Contact: React.FC = () => {
 
               <div className="sm:col-span-2">
                 <label htmlFor="subject" className="label">Objetivo principal</label>
-                <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} required placeholder="Ej: Aumentar ventas online" className="field" />
+                <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} required placeholder="Ej: Responder más rápido por WhatsApp" className="field" />
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="message" className="label">Cuéntame sobre tu negocio</label>
-                <textarea id="message" name="message" value={formData.message} onChange={handleChange} required rows={5} placeholder="Describe tu empresa y tus objetivos..." className="field resize-none" />
+                <textarea id="message" name="message" value={formData.message} onChange={handleChange} required rows={5} placeholder="¿A qué se dedica tu negocio y qué te quita más tiempo hoy?" className="field resize-none" />
               </div>
 
               <div className="sm:col-span-2">
                 <button type="submit" disabled={status === "sending"} className="btn-primary w-full py-5 disabled:opacity-60">
                   <Send className="h-5 w-5" aria-hidden="true" />
-                  {status === "sending" ? "Enviando…" : "Solicitar consulta gratuita"}
+                  {status === "sending" ? "Enviando…" : "Solicitar diagnóstico gratuito"}
                 </button>
                 <p className="mt-4 min-h-[1.5rem] text-center text-sm" role="status" aria-live="polite">
-                  {status === "success" && <span className="text-electric-300">Mensaje enviado. Te respondo en menos de 24 horas.</span>}
+                  {status === "success" && <span className="text-electric-300">Mensaje enviado. Te respondemos en menos de 24 horas.</span>}
                   {status === "error" && (
                     <span className="text-red-300">
-                      No se pudo enviar. Revisa que nombre, email, objetivo y mensaje estén completos, o escríbeme por WhatsApp.
+                      No se pudo enviar. Revisa que nombre, email, objetivo y mensaje estén completos, o escríbenos por WhatsApp.
                     </span>
                   )}
                 </p>
@@ -320,7 +338,7 @@ export const Contact: React.FC = () => {
                 })}
               </ul>
 
-              <h3 className="mt-8 text-lg font-medium">Conecta conmigo</h3>
+              <h3 className="mt-8 text-lg font-medium">Síguenos</h3>
               <div className="mt-4 flex gap-2">
                 {socialLinks.map((social) => (
                   <a
@@ -342,7 +360,7 @@ export const Contact: React.FC = () => {
               <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/20 blur-3xl" aria-hidden="true" />
               <h3 className="t-h3 relative">¿Tienes una pregunta urgente?</h3>
               <p className="relative mt-3 text-white/80">
-                Para consultas urgentes o cotizaciones rápidas, escríbeme por
+                Para consultas urgentes o cotizaciones rápidas, escríbenos por
                 WhatsApp.
               </p>
               <a
@@ -360,7 +378,7 @@ export const Contact: React.FC = () => {
         </div>
 
         <p className="mt-6 rounded-4xl border border-line px-6 py-5 text-center text-mute" data-fade>
-          <strong className="font-medium text-white">Garantía de respuesta:</strong> Te respondo en menos de 24
+          <strong className="font-medium text-white">Garantía de respuesta:</strong> Te respondemos en menos de 24
           horas con una propuesta inicial. Para consultas urgentes, WhatsApp
           es la vía más rápida.
         </p>

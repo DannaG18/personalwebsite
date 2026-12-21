@@ -9,21 +9,22 @@ export const Footer: React.FC = () => {
 
   const footerLinks = {
     navegacion: [
-      { name: 'Inicio', href: '/#home' },
-      { name: 'Sobre mí', href: '/#about' },
       { name: 'Servicios', href: '/#services' },
+      { name: 'Tu negocio', href: '/#negocios' },
+      { name: 'Paquetes', href: '/#packages' },
       { name: 'Proyectos', href: '/#projects' },
-      { name: 'Esencia', href: '/#style' },
+      { name: 'Nosotros', href: '/#about' },
+      { name: 'Preguntas frecuentes', href: '/#faq' },
       { name: 'Contacto', href: '/#contact' },
     ],
     servicios: [
-      { name: 'Marca Personal y Portafolio', href: '/services/personal-brand' },
-      { name: 'Diseño de Marca Web', href: '/services/web-brand' },
-      { name: 'Landing Page', href: '/services/landing' },
-      { name: 'Invitaciones para bodas', href: '/services/wedding' },
       { name: 'Restaurantes y cafeterías', href: '/services/restaurants' },
-      { name: 'Tienda Online', href: '/services/stores' },
-      { name: 'Clínicas estéticas y odontológicas', href: '/services/medical' },
+      { name: 'Tiendas online', href: '/services/stores' },
+      { name: 'Clínicas y consultorios', href: '/services/medical' },
+      { name: 'Profesionales y marca personal', href: '/services/personal-brand' },
+      { name: 'Landing pages', href: '/services/landing' },
+      { name: 'Diseño de marca', href: '/services/web-brand' },
+      { name: 'Eventos y bodas', href: '/services/wedding' },
     ],
   };
 
@@ -61,8 +62,8 @@ export const Footer: React.FC = () => {
               Danna <span className="font-serif italic text-electric-300">Alvarez</span>
             </p>
             <p className="mt-5 max-w-sm leading-relaxed text-mute">
-              Desarrolladora de software especializada en crear soluciones web robustas para PyMEs.
-              Transformo ideas en aplicaciones que impulsan el crecimiento de tu negocio.
+              Digitalizamos negocios: sitios web, WhatsApp con chatbots e inteligencia artificial,
+              y automatizaciones que trabajan por ti.
             </p>
           </div>
 
@@ -78,7 +79,7 @@ export const Footer: React.FC = () => {
           </nav>
 
           <nav className="lg:col-span-3" aria-label="Servicios">
-            <h4 className="text-sm text-mute">Servicios</h4>
+            <h4 className="text-sm text-mute">Soluciones</h4>
             <ul className="mt-5 space-y-2.5">
               {footerLinks.servicios.map((link) => (
                 <li key={link.name}>
@@ -89,7 +90,7 @@ export const Footer: React.FC = () => {
           </nav>
 
           <div className="lg:col-span-3">
-            <h4 className="text-sm text-mute">Contactame</h4>
+            <h4 className="text-sm text-mute">Contacto</h4>
             <div className="mt-5 flex gap-2">
               {socialLinks.map((social) => (
                 <a

@@ -32,7 +32,6 @@ export const PageTransition: React.FC = () => {
       if (samePage) {
         if (url.hash) {
           e.preventDefault();
-          e.stopPropagation();
           const el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
           if (el) scrollToTarget(el);
           history.replaceState(null, '', url.hash);
@@ -41,7 +40,6 @@ export const PageTransition: React.FC = () => {
       }
 
       e.preventDefault();
-      e.stopPropagation();
       if (busy.current) return;
       busy.current = true;
 
