@@ -1,8 +1,12 @@
-import React, { useState } from 'react';
-import { ExternalLink, Github, Heart } from 'lucide-react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Github, Heart } from 'lucide-react';
+import { useScrollAnimations } from '../../lib/useScrollAnimations';
+import { gsap, prefersReducedMotion } from '../../lib/motion';
 
 export const Projects: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState('todos');
+  const ref = useRef<HTMLElement>(null);
+  const stack = useRef<HTMLDivElement>(null);
 
   const categories = [
     { id: 'todos', label: 'Todos' },
@@ -108,166 +112,142 @@ export const Projects: React.FC = () => {
     },
   ];
 
-  const featuredProject = projects.find((project) => project.featured);
-  const showFeatured = activeCategory === 'todos' && featuredProject;
-  const gridProjects = projects.filter((project) =>
-    activeCategory === 'todos' ? !project.featured : project.category === activeCategory
-  );
+  // Destacado primero; con filtro, solo los de esa categoría
+  const visible = (activeCategory === 'todos'
+    ? [...projects].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+    : projects.filter((project) => project.category === activeCategory));
+
+  useScrollAnimations(ref);
+
+  // Tarjetas apiladas: la anterior se encoge y oscurece cuando llega la siguiente
+  useLayoutEffect(() => {
+    if (prefersReducedMotion() || !stack.current) return;
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 768px)', () => {
+      const cards = gsap.utils.toArray<HTMLElement>(stack.current!.querySelectorAll('[data-stack-card]'));
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        if (!next) return;
+        gsap.to(card.firstElementChild, {
+          scale: 0.9,
+          filter: 'brightness(0.4)',
+          ease: 'none',
+          scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
+        });
+      });
+    });
+    return () => mm.revert();
+  }, [activeCategory]);
 
   return (
-    <section id="projects" className="section bg-ink-950 text-white dark:bg-ink-900">
+    <section ref={ref} id="projects" className="section">
       <div className="wrap">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="t-h2 text-white">Casos de éxito empresarial</h2>
-            <p className="mt-6 text-lg leading-relaxed text-ink-200 sm:text-xl">
-              Empresas reales que han transformado su presencia digital y multiplicado sus ventas.
-              Conoce cómo puedo ayudar a tu negocio a lograr resultados similares.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos">
-            {categories.map((category) => {
-              const active = activeCategory === category.id;
-              return (
-                <button
-                  key={category.id}
-                  type="button"
-                  onClick={() => setActiveCategory(category.id)}
-                  aria-pressed={active}
-                  className={`rounded-full px-5 py-2.5 text-[0.95rem] font-semibold transition-colors ${
-                    active
-                      ? 'bg-white text-ink-900'
-                      : 'text-ink-200 ring-1 ring-ink-600 hover:bg-ink-800 hover:text-white'
-                  }`}
-                >
-                  {category.label}
-                </button>
-              );
-            })}
-          </div>
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <h2 className="t-h2 lg:col-span-7" data-split>Casos de éxito empresarial</h2>
+          <p className="t-lead lg:col-span-5" data-fade>
+            Empresas reales que han transformado su presencia digital y multiplicado sus ventas.
+            Conoce cómo puedo ayudar a tu negocio a lograr resultados similares.
+          </p>
         </div>
 
-        {showFeatured && (
-          <article className="mt-14 grid overflow-hidden rounded-4xl bg-white text-ink-900 lg:grid-cols-12">
-            <div className="relative aspect-[16/10] lg:col-span-7 lg:aspect-auto">
-              <img
-                src={featuredProject.image}
-                alt={featuredProject.title}
-                className="absolute inset-0 h-full w-full object-cover object-left-top"
-                loading="lazy"
-              />
-              <span className="absolute left-5 top-5 rounded-full bg-marigold-400 px-3.5 py-1.5 text-sm font-semibold text-ink-900">
-                Caso de éxito destacado
-              </span>
-            </div>
-            <div className="flex flex-col p-8 sm:p-10 lg:col-span-5 lg:p-12">
-              <h3 className="font-display text-3xl font-bold leading-tight tracking-tight text-ink-900 sm:text-4xl">
-                {featuredProject.title}
-              </h3>
-              <p className="mt-4 text-ink-600">{featuredProject.description}</p>
+        <div className="mt-12 flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos" data-fade>
+          {categories.map((category) => {
+            const active = activeCategory === category.id;
+            const count = category.id === 'todos' ? projects.length : projects.filter((p) => p.category === category.id).length;
+            return (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => setActiveCategory(category.id)}
+                aria-pressed={active}
+                className={`rounded-full px-5 py-2.5 text-[0.95rem] transition-colors duration-300 ${
+                  active ? 'bg-white text-night-900' : 'border border-line text-ice/80 hover:border-white/40 hover:text-white'
+                }`}
+              >
+                {category.label}
+                <sup className="ml-1 text-[0.7rem] opacity-60">{count}</sup>
+              </button>
+            );
+          })}
+        </div>
 
-              <dl className="mt-8 space-y-5 border-t border-ink-100 pt-6">
-                <div>
-                  <dt className="text-sm text-ink-500">Mi rol:</dt>
-                  <dd className="mt-0.5 font-semibold">{featuredProject.role}</dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-ink-500">Resultados obtenidos:</dt>
-                  <dd className="mt-0.5 font-semibold">{featuredProject.results}</dd>
-                </div>
-              </dl>
-
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {featuredProject.technologies.map((tech) => (
-                  <li key={tech} className="rounded-full bg-mist px-3 py-1 text-sm text-ink-700">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-auto flex flex-wrap gap-3 pt-10">
-                <a href={featuredProject.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  Ver caso de éxito
-                </a>
-                <a
-                  href={featuredProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn border border-ink-200 text-ink-900 hover:border-ink-900"
-                >
-                  <Github className="h-4 w-4" aria-hidden="true" />
-                  Detalles técnicos
-                </a>
-              </div>
-            </div>
-          </article>
-        )}
-
-        {gridProjects.length > 0 ? (
-          <div className="mt-8 grid gap-x-6 gap-y-14 pt-6 md:grid-cols-2 lg:grid-cols-3">
-            {gridProjects.map((project) => (
-              <article key={project.title} className="flex flex-col">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block overflow-hidden rounded-3xl bg-ink-800 ring-1 ring-ink-700"
-                  aria-label={`Ver ${project.title}`}
-                >
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                    loading="lazy"
-                  />
-                </a>
-                <h3 className="mt-6 text-2xl font-semibold tracking-tight text-white">{project.title}</h3>
-                <p className="mt-2 text-ink-200">{project.description}</p>
-                <p className="mt-4 text-sm text-ink-300">
-                  <span className="font-semibold text-white">Resultados: </span>
-                  {project.results}
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-1.5">
-                  {project.technologies.map((tech) => (
-                    <li key={tech} className="rounded-full px-2.5 py-0.5 text-xs text-ink-200 ring-1 ring-ink-600">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto flex gap-5 pt-5 text-sm font-semibold">
+        {visible.length > 0 ? (
+          <div ref={stack} className="mt-12" key={activeCategory}>
+            {visible.map((project, i) => (
+              <div
+                key={project.title}
+                data-stack-card
+                className="mb-6 md:sticky md:mb-[12vh]"
+                style={{ top: `calc(6.5rem + ${i * 1.25}rem)` }}
+              >
+                <article className="grid origin-top overflow-hidden rounded-5xl border border-line bg-night-850 lg:min-h-[34rem] lg:grid-cols-12">
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-cobalt-300 underline-offset-4 hover:underline"
+                    className="group relative block overflow-hidden lg:col-span-7"
+                    data-cursor="Ver"
+                    aria-label={`Ver ${project.title}`}
                   >
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                    Ver
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="aspect-[16/10] h-full w-full object-cover object-left-top transition-transform duration-[1.2s] ease-out group-hover:scale-105 lg:absolute lg:inset-0 lg:aspect-auto"
+                      loading="lazy"
+                    />
+                    {project.featured && (
+                      <span className="absolute left-5 top-5 rounded-full bg-white px-4 py-1.5 text-sm font-medium text-night-900">
+                        Caso de éxito destacado
+                      </span>
+                    )}
                   </a>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-cobalt-300 underline-offset-4 hover:underline"
-                  >
-                    <Github className="h-4 w-4" aria-hidden="true" />
-                    Código
-                  </a>
-                </div>
-              </article>
+
+                  <div className="flex flex-col p-7 sm:p-10 lg:col-span-5">
+                    <span className="font-serif text-3xl italic text-electric-300">{String(i + 1).padStart(2, '0')}</span>
+                    <h3 className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{project.title}</h3>
+                    <p className="mt-4 text-mute">{project.description}</p>
+
+                    <dl className="mt-8 space-y-4 border-t border-line pt-6 text-[0.95rem]">
+                      <div>
+                        <dt className="text-mute">Mi rol:</dt>
+                        <dd className="mt-0.5 text-white">{project.role}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-mute">{project.featured ? 'Resultados obtenidos:' : 'Resultados:'}</dt>
+                        <dd className="mt-0.5 text-white">{project.results}</dd>
+                      </div>
+                    </dl>
+
+                    <ul className="mt-6 flex flex-wrap gap-1.5">
+                      {project.technologies.map((tech) => (
+                        <li key={tech} className="chip text-xs">{tech}</li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-auto flex flex-wrap gap-3 pt-8">
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-white px-6 py-3" data-magnetic="0.25">
+                        {project.featured ? 'Ver caso de éxito' : 'Ver'}
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost px-6 py-3">
+                        <Github className="h-4 w-4" aria-hidden="true" />
+                        {project.featured ? 'Detalles técnicos' : 'Código'}
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </div>
             ))}
           </div>
         ) : (
-          <p className="mt-14 rounded-3xl p-10 text-center text-ink-200 ring-1 ring-ink-700">
+          <p className="mt-12 rounded-4xl border border-line p-12 text-center text-mute">
             Aún no hay proyectos publicados en esta categoría. Mira los de “Todos” mientras tanto.
           </p>
         )}
 
-        <div className="mt-20 flex justify-center">
-          <a href="#contact" className="btn-light px-7 py-4">
-            <Heart className="h-5 w-5 text-cobalt-600" aria-hidden="true" />
+        <div className="mt-16 flex justify-center" data-fade>
+          <a href="#contact" className="btn-ghost px-8 py-5 text-base" data-magnetic="0.3">
+            <Heart className="h-5 w-5" aria-hidden="true" />
             ¿Listo para transformar tu negocio?
           </a>
         </div>

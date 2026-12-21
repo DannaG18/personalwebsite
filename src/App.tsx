@@ -1,6 +1,8 @@
-import { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
-import { ThemeProvider } from './contexts/ThemeContext';
+import { Routes, Route } from 'react-router-dom';
+import { Loader } from './components/motion/Loader';
+import { Cursor } from './components/motion/Cursor';
+import { PageTransition } from './components/motion/PageTransition';
+import { Marquee } from './components/motion/Marquee';
 import { Navbar } from './components/common/Navbar.tsx';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
@@ -18,28 +20,12 @@ import { PersonalBrandServices } from './pages/services/PersonalBrandServices.ts
 import { WeddingServices } from './pages/services/WeddingServices.tsx';
 import { LandingPagesServices } from './pages/services/LandingPagesServices.tsx';
 
-// Al cambiar de ruta: ir a la sección del enlace (#contact, etc.) o al inicio de la página
-function ScrollManager() {
-  const { pathname, hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) {
-      const id = decodeURIComponent(hash.slice(1));
-      const timer = window.setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView();
-      }, 0);
-      return () => window.clearTimeout(timer);
-    }
-    window.scrollTo(0, 0);
-  }, [pathname, hash]);
-
-  return null;
-}
-
 function App() {
   return (
-    <ThemeProvider>
-      <ScrollManager />
+    <>
+      <Loader />
+      <Cursor />
+      <PageTransition />
       <div className="min-h-screen">
         <Navbar />
         <main>
@@ -50,6 +36,7 @@ function App() {
               element={
                 <>
                   <Hero />
+                  <Marquee items={sampleCards.map((card) => card.title)} className="border-y border-line py-8" />
                   <About />
                   <FloatingCardsCarousel cards={sampleCards} />
                   <Projects />
@@ -59,7 +46,7 @@ function App() {
               }
             />
             {/* Página principal de servicios */}
-            <Route path="/services" element={<div className="pt-16"><FloatingCardsCarousel cards={sampleCards} /></div>} />
+            <Route path="/services" element={<div className="pt-24"><FloatingCardsCarousel cards={sampleCards} /></div>} />
             {/* Páginas detalladas de servicios */}
             <Route path="/services/restaurants" element={<RestaurantsServices />} />
             <Route path="/services/stores" element={<OnlineStoresServices />} />
@@ -72,7 +59,7 @@ function App() {
         </main>
         <Footer />
       </div>
-    </ThemeProvider>
+    </>
   );
 }
 

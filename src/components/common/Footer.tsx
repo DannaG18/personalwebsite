@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Code, Linkedin, Github, Instagram } from 'lucide-react';
+import { ArrowUp, Heart, Code, Linkedin, Github, Instagram } from 'lucide-react';
+import { gsap, prefersReducedMotion, scrollToTarget } from '../../lib/motion';
 
 export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
+  const mark = useRef<HTMLDivElement>(null);
 
   const footerLinks = {
     navegacion: [
@@ -31,25 +33,41 @@ export const Footer: React.FC = () => {
     { name: 'Instagram', icon: <Instagram className="h-5 w-5" />, url: 'https://instagram.com/dannag_alvarezr' },
   ];
 
-  const linkClass = 'text-ink-300 transition-colors hover:text-white';
+  // El nombre gigante se rellena de color al llegar al final de la página
+  useLayoutEffect(() => {
+    if (!mark.current || prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '[data-fill]',
+        { backgroundSize: '0% 100%' },
+        {
+          backgroundSize: '100% 100%',
+          ease: 'none',
+          scrollTrigger: { trigger: mark.current, start: 'top bottom', end: 'bottom bottom', scrub: true },
+        }
+      );
+    }, mark);
+    return () => ctx.revert();
+  }, []);
+
+  const linkClass = 'text-ice/70 transition-colors duration-300 hover:text-white';
 
   return (
-    <footer className="bg-ink-950 text-white dark:border-t dark:border-ink-800">
-      <div className="wrap py-20">
+    <footer className="relative overflow-hidden border-t border-line bg-night-950">
+      <div className="wrap pt-24">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="flex items-center gap-2 font-display text-3xl font-bold tracking-tight">
-              <span className="h-3.5 w-3.5 rounded-full bg-cobalt-400" aria-hidden="true" />
-              Danna Alvarez
+            <p className="text-2xl font-medium tracking-tight text-white">
+              Danna <span className="font-serif italic text-electric-300">Alvarez</span>
             </p>
-            <p className="mt-5 max-w-md leading-relaxed text-ink-200">
+            <p className="mt-5 max-w-sm leading-relaxed text-mute">
               Desarrolladora de software especializada en crear soluciones web robustas para PyMEs.
               Transformo ideas en aplicaciones que impulsan el crecimiento de tu negocio.
             </p>
           </div>
 
           <nav className="lg:col-span-2" aria-label="Navegación">
-            <h4 className="text-base font-semibold text-white">Navegación</h4>
+            <h4 className="text-sm text-mute">Navegación</h4>
             <ul className="mt-5 space-y-2.5">
               {footerLinks.navegacion.map((link) => (
                 <li key={link.name}>
@@ -60,7 +78,7 @@ export const Footer: React.FC = () => {
           </nav>
 
           <nav className="lg:col-span-3" aria-label="Servicios">
-            <h4 className="text-base font-semibold text-white">Servicios</h4>
+            <h4 className="text-sm text-mute">Servicios</h4>
             <ul className="mt-5 space-y-2.5">
               {footerLinks.servicios.map((link) => (
                 <li key={link.name}>
@@ -71,7 +89,7 @@ export const Footer: React.FC = () => {
           </nav>
 
           <div className="lg:col-span-3">
-            <h4 className="text-base font-semibold text-white">Contactame</h4>
+            <h4 className="text-sm text-mute">Contactame</h4>
             <div className="mt-5 flex gap-2">
               {socialLinks.map((social) => (
                 <a
@@ -80,31 +98,48 @@ export const Footer: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className="flex h-10 w-10 items-center justify-center rounded-full text-ink-200 ring-1 ring-ink-700 transition-colors hover:bg-white hover:text-ink-900"
+                  data-magnetic="0.4"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ice transition-colors duration-300 hover:bg-white hover:text-night-900"
                 >
                   {social.icon}
                 </a>
               ))}
             </div>
-            <a href="mailto:dg.alvarezr@gmail.com" className={`mt-5 block ${linkClass}`}>
-              dg.alvarezr@gmail.com
-            </a>
-            <a href="tel:+573182010789" className={`mt-2 block ${linkClass}`}>
-              +57 318 201 0789
-            </a>
+            <a href="mailto:dg.alvarezr@gmail.com" className={`mt-5 block ${linkClass}`}>dg.alvarezr@gmail.com</a>
+            <a href="tel:+573182010789" className={`mt-2 block ${linkClass}`}>+57 318 201 0789</a>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-ink-800 pt-8 text-sm text-ink-300 md:flex-row">
+        <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-line pt-8 text-sm text-mute md:flex-row md:items-center">
           <p>© {currentYear} Danna Alvarez. Todos los derechos reservados.</p>
           <p className="flex items-center gap-2">
             <span>Hecho con</span>
-            <Heart className="h-4 w-4 text-cobalt-300" aria-label="amor" />
+            <Heart className="h-4 w-4 text-electric-300" aria-label="amor" />
             <span>y</span>
-            <Code className="h-4 w-4 text-marigold-400" aria-label="código" />
+            <Code className="h-4 w-4 text-electric-300" aria-label="código" />
             <span>por DG en Colombia</span>
           </p>
+          <button
+            type="button"
+            onClick={() => scrollToTarget(0)}
+            className="inline-flex items-center gap-2 text-ice transition-colors hover:text-white"
+            data-magnetic="0.3"
+          >
+            Volver arriba
+            <ArrowUp className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
+      </div>
+
+      <div ref={mark} className="mt-10 select-none overflow-hidden" aria-hidden="true">
+        <p className="whitespace-nowrap text-center text-[11.2vw] font-semibold uppercase leading-[0.8] tracking-tightest">
+          <span
+            data-fill
+            className="t-outline bg-gradient-to-r from-electric-400 to-ice bg-clip-text bg-no-repeat [background-size:100%_100%]"
+          >
+            Danna Alvarez
+          </span>
+        </p>
       </div>
     </footer>
   );

@@ -1,5 +1,7 @@
-import React from 'react';
-import { ArrowDown, Sparkles } from 'lucide-react';
+import React, { useRef } from 'react';
+import { ArrowDown, ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { SilkBackground } from '../motion/SilkBackground';
+import { useScrollAnimations } from '../../lib/useScrollAnimations';
 
 const stats = [
   { value: '15+', label: 'Proyectos creados' },
@@ -7,81 +9,97 @@ const stats = [
   { value: '24h', label: 'Tiempo de respuesta' },
 ];
 
-export const Hero: React.FC = () => {
-  return (
-    <section id="home" className="relative overflow-hidden pb-16 pt-32 sm:pt-40 lg:pb-24">
-      {/* Trama de puntos suave */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(theme(colors.ink.100)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)] dark:opacity-25 dark:[background-image:radial-gradient(theme(colors.ink.600)_1px,transparent_1px)]"
-        aria-hidden="true"
-      />
+/** Insignia circular con texto que gira */
+const RotatingBadge: React.FC = () => (
+  <a
+    href="#contact"
+    className="group relative flex h-32 w-32 items-center justify-center rounded-full bg-night-900/60 backdrop-blur-md sm:h-36 sm:w-36"
+    data-magnetic="0.4"
+    aria-label="Cotización gratuita"
+  >
+    <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full animate-spin-slow" aria-hidden="true">
+      <defs>
+        <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+      </defs>
+      <text className="fill-ice text-[9.5px] uppercase tracking-[0.25em]">
+        <textPath href="#badge-circle">Cotización gratuita ✦ Cotización gratuita ✦</textPath>
+      </text>
+    </svg>
+    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-electric-500 text-white transition-transform duration-500 group-hover:rotate-45">
+      <ArrowUpRight className="h-6 w-6" aria-hidden="true" />
+    </span>
+  </a>
+);
 
-      <div className="wrap relative grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-7">
-          <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-cobalt-700 ring-1 ring-ink-100 dark:bg-ink-900 dark:text-cobalt-300 dark:ring-ink-700">
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
+export const Hero: React.FC = () => {
+  const ref = useRef<HTMLElement>(null);
+  useScrollAnimations(ref);
+
+  return (
+    <section ref={ref} id="home" className="grain relative isolate min-h-[100svh] overflow-hidden pb-20 pt-32 sm:pt-40">
+      <SilkBackground className="-z-10" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-b from-transparent to-night-950" aria-hidden="true" />
+
+      <div className="wrap">
+        <div className="flex flex-wrap items-center justify-between gap-4" data-fade="intro">
+          <p className="glass inline-flex items-center gap-3 rounded-full px-4 py-2 text-sm text-ice">
+            <span className="h-2 w-2 rounded-full bg-electric-400 animate-pulse-dot" aria-hidden="true" />
             Desarrollo Web para PyMEs
           </p>
+          <a href="#about" className="hidden items-center gap-2 text-sm text-ice/70 transition-colors hover:text-white sm:inline-flex">
+            Conoce mi historia
+            <ArrowDown className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
 
-          <h1 className="t-display mt-7">
-            Hago crecer tu EMPRESA con sitios web que venden
-          </h1>
+        <h1 className="t-mega mt-10 sm:mt-14">
+          <span className="block lg:whitespace-nowrap" data-split="intro">Hago crecer tu</span>
+          <span className="block lg:whitespace-nowrap lg:pl-[7vw]" data-split="intro" data-delay="0.1">EMPRESA con sitios</span>
+          <span className="block lg:whitespace-nowrap lg:text-right" data-split="intro" data-delay="0.2">
+            web que venden
+          </span>
+        </h1>
 
-          <p className="t-lead mt-7 max-w-xl">
-            Soy Danna Alvarez. Ayudo a emprendedores y negocios a aumentar sus ventas con páginas web estratégicas, optimizadas para conversión y crecimiento online.
-          </p>
-
-          <p className="mt-6 max-w-xl border-l-4 border-marigold-400 pl-4 font-display text-lg font-semibold text-ink-900 dark:text-white">
-            Diseño enfocado en resultados reales, no solo en estética.
-          </p>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="#projects" className="btn-primary px-7 py-4">
-              Ver proyectos exitosos
-            </a>
-            <a href="#contact" className="btn-outline px-7 py-4">
-              Cotización gratuita
-            </a>
+        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5" data-fade="intro" data-delay="0.35">
+            <p className="text-lg leading-relaxed text-ice/80 sm:text-xl">
+              Soy Danna Alvarez. Ayudo a emprendedores y negocios a aumentar sus ventas con páginas web estratégicas, optimizadas para conversión y crecimiento online.
+            </p>
+            <p className="mt-6 font-serif text-2xl italic text-white sm:text-[1.7rem]">
+              Diseño enfocado en resultados reales, no solo en estética.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href="#projects" className="btn-primary" data-magnetic="0.25">
+                Ver proyectos exitosos
+                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href="#contact" className="btn-ghost" data-magnetic="0.25">
+                Cotización gratuita
+              </a>
+            </div>
           </div>
 
-          <dl className="mt-14 grid max-w-xl grid-cols-3 divide-x divide-ink-100 border-t border-ink-100 pt-6 dark:divide-ink-700 dark:border-ink-700">
+          <dl className="grid grid-cols-3 gap-4 self-end border-t border-line pt-6 lg:col-span-3 lg:grid-cols-1 lg:gap-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0" data-fade="intro" data-delay="0.5">
             {stats.map((stat) => (
-              <div key={stat.label} className="px-4 first:pl-0">
+              <div key={stat.label}>
                 <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-display text-3xl font-bold tracking-tight text-ink-900 dark:text-white sm:text-4xl">
+                <dd className="text-4xl font-medium tracking-tightest text-white sm:text-5xl" data-count={stat.value} data-count-intro>
                   {stat.value}
                 </dd>
-                <dd className="mt-1 text-sm leading-snug text-ink-500 dark:text-ink-300">{stat.label}</dd>
+                <dd className="mt-1 text-sm text-mute">{stat.label}</dd>
               </div>
             ))}
           </dl>
-        </div>
 
-        {/* Retrato en arco */}
-        <div className="relative mx-auto w-full max-w-[19rem] sm:max-w-[22rem] lg:col-span-5 lg:max-w-[26rem]">
-          <div className="arch absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-5 sm:translate-y-5 bg-cobalt-600 dark:bg-cobalt-500" aria-hidden="true" />
-          <div className="arch relative aspect-[4/5] bg-mist ring-1 ring-ink-100 dark:ring-ink-700">
-            <img
-              src="/me.jpg"
-              alt="Danna Alvarez"
-              className="h-full w-full object-cover object-top"
-            />
+          <div className="relative mx-auto w-full max-w-sm lg:col-span-4 lg:max-w-none">
+            <div className="overflow-hidden rounded-5xl" data-clip="intro">
+              <img src="/me.jpg" alt="Danna Alvarez" className="aspect-[4/5] w-full object-cover object-top" />
+            </div>
+            <div className="absolute -bottom-10 -left-10 hidden sm:block">
+              <RotatingBadge />
+            </div>
           </div>
-          <div
-            className="absolute -left-3 bottom-16 h-14 w-14 rounded-full bg-marigold-400 sm:-left-8 sm:h-20 sm:w-20"
-            aria-hidden="true"
-          />
         </div>
-      </div>
-
-      <div className="wrap relative mt-16 hidden justify-center lg:flex">
-        <a
-          href="#about"
-          className="inline-flex items-center gap-2 text-sm font-medium text-ink-500 transition-colors hover:text-cobalt-600 dark:text-ink-300 dark:hover:text-cobalt-300"
-        >
-          Conoce mi historia
-          <ArrowDown className="h-4 w-4" aria-hidden="true" />
-        </a>
       </div>
     </section>
   );

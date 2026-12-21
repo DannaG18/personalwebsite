@@ -1,98 +1,118 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Moon, Sun } from 'lucide-react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useTheme } from '../../contexts/ThemeContext';
+import { gsap, stopScroll, prefersReducedMotion } from '../../lib/motion';
+
+const navItems = [
+  { href: '/#home', label: 'Inicio' },
+  { href: '/#about', label: 'Sobre mí' },
+  { href: '/#services', label: 'Servicios' },
+  { href: '/#projects', label: 'Proyectos' },
+  { href: '/#style', label: 'Estilo' },
+];
 
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { isDark, toggleTheme } = useTheme();
+  const [hidden, setHidden] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
+  // Se oculta al bajar y reaparece al subir
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      setHidden(y > 300 && y > last + 2);
+      if (y < last - 2) setHidden(false);
+      last = y;
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navItems = [
-    { href: '/#home', label: 'Inicio' },
-    { href: '/#about', label: 'Sobre mí' },
-    { href: '/#services', label: 'Servicios' },
-    { href: '/#projects', label: 'Proyectos' },
-    { href: '/#style', label: 'Estilo' },
-  ];
-
-  const themeLabel = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+  useLayoutEffect(() => {
+    stopScroll(isOpen);
+    if (!isOpen || !menuRef.current || prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.from(menuRef.current, { clipPath: 'inset(0 0 100% 0)', duration: 0.8, ease: 'expo.inOut' });
+      gsap.from('[data-menu-item]', { yPercent: 110, duration: 0.9, ease: 'expo.out', stagger: 0.06, delay: 0.35 });
+    }, menuRef);
+    return () => ctx.revert();
+  }, [isOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      <nav
-        className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full pl-5 pr-2 transition-[background-color,box-shadow] duration-300 ${
-          scrolled || isOpen
-            ? 'bg-white/85 shadow-[0_8px_30px_-12px_rgba(11,20,51,0.25)] ring-1 ring-ink-100 backdrop-blur-xl dark:bg-ink-900/85 dark:ring-ink-700'
-            : 'bg-transparent'
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-60 transition-transform duration-500 ease-out ${
+          hidden && !isOpen ? '-translate-y-full' : 'translate-y-0'
         }`}
-        aria-label="Principal"
       >
-        <Link to="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-ink-900 dark:text-white">
-          <span className="h-3 w-3 rounded-full bg-cobalt-600 dark:bg-cobalt-400" aria-hidden="true" />
-          Danna Alvarez
-        </Link>
+        <nav
+          className={`mx-auto mt-3 flex h-16 max-w-[88rem] items-center justify-between rounded-full px-3 pl-6 transition-[background-color,border-color] duration-500 sm:mx-6 xl:mx-auto ${
+            scrolled && !isOpen ? 'glass-strong' : 'border border-transparent'
+          } mx-3`}
+          aria-label="Principal"
+        >
+          <Link to="/" className="text-lg font-semibold tracking-tight text-white" onClick={() => setIsOpen(false)}>
+            Danna <span className="font-serif text-xl font-normal italic text-electric-300">Alvarez</span>
+          </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className="rounded-full px-3.5 py-2 text-[0.95rem] font-medium text-ink-600 transition-colors hover:bg-mist hover:text-ink-900 dark:text-ink-200 dark:hover:bg-ink-800 dark:hover:text-white"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={toggleTheme}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-ink-700 transition-colors hover:bg-mist dark:text-ink-100 dark:hover:bg-ink-800"
-            aria-label={themeLabel}
-            title={themeLabel}
-          >
-            {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-          </button>
-          <a href="/#contact" className="btn-primary hidden px-5 py-2.5 text-[0.95rem] md:inline-flex">
-            Contacto
-          </a>
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-ink-700 hover:bg-mist dark:text-ink-100 dark:hover:bg-ink-800 md:hidden"
-            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-        </div>
-      </nav>
-
-      {isOpen && (
-        <div className="mx-auto mt-2 max-w-6xl rounded-3xl bg-white p-3 shadow-xl ring-1 ring-ink-100 dark:bg-ink-900 dark:ring-ink-700 md:hidden">
-          <ul>
-            {[...navItems, { href: '/#contact', label: 'Contacto' }].map((item) => (
+          <ul className="hidden items-center gap-1 lg:flex">
+            {navItems.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
+                  className="group relative block overflow-hidden rounded-full px-4 py-2 text-[0.95rem] text-ice/75 transition-colors hover:text-white"
+                >
+                  <span className="block transition-transform duration-500 ease-out group-hover:-translate-y-full">{item.label}</span>
+                  <span className="absolute inset-x-4 top-2 block translate-y-full text-white transition-transform duration-500 ease-out group-hover:translate-y-0" aria-hidden="true">
+                    {item.label}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-2">
+            <a href="/#contact" className="btn-white hidden px-6 py-3 sm:inline-flex" data-magnetic="0.35">
+              Contacto
+            </a>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="flex h-12 w-12 flex-col items-center justify-center gap-1.5 rounded-full border border-line text-white lg:hidden"
+              aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={isOpen}
+            >
+              <span className={`h-px w-5 bg-current transition-transform duration-300 ${isOpen ? 'translate-y-[3.5px] rotate-45' : ''}`} />
+              <span className={`h-px w-5 bg-current transition-transform duration-300 ${isOpen ? '-translate-y-[3.5px] -rotate-45' : ''}`} />
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {isOpen && (
+        <div ref={menuRef} className="fixed inset-0 z-50 flex flex-col justify-end bg-night-900 px-6 pb-10 pt-28 lg:hidden">
+          <ul className="space-y-1">
+            {[...navItems, { href: '/#contact', label: 'Contacto' }].map((item) => (
+              <li key={item.href} className="overflow-hidden">
+                <a
+                  href={item.href}
+                  data-menu-item
                   onClick={() => setIsOpen(false)}
-                  className="block rounded-2xl px-4 py-3 font-display text-lg font-semibold text-ink-900 hover:bg-mist dark:text-white dark:hover:bg-ink-800"
+                  className="block text-[clamp(2.5rem,12vw,4rem)] font-medium leading-[1.1] tracking-tightest text-white"
                 >
                   {item.label}
                 </a>
               </li>
             ))}
           </ul>
+          <div className="mt-10 flex justify-between border-t border-line pt-6 text-sm text-mute">
+            <a href="mailto:dg.alvarezr@gmail.com">dg.alvarezr@gmail.com</a>
+            <span>Colombia</span>
+          </div>
         </div>
       )}
-    </header>
+    </>
   );
 };
