@@ -1,281 +1,176 @@
-import React from 'react';
-import { Play, Pause, ChevronLeft, ChevronRight, Heart } from 'lucide-react';
-import Card from './Card';
-import { FloatingCardsCarouselProps } from './types';
-import { useCarouselAnimation } from './hooks/useCarouselAnimation';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Check, Heart, Star, TrendingUp } from 'lucide-react';
+import { CardData, FloatingCardsCarouselProps } from './types';
 
-const FloatingCardsCarousel: React.FC<FloatingCardsCarouselProps> = ({
-  cards,
-  autoRotate = true,
-  rotationSpeed = 15,
-  radius = 480,
-  cardWidth = 500,
-  cardHeight = 450,
-  className = ''
-}) => {
-  const {
-    currentRotation,
-    activeIndex,
-    goToCard,
-    nextCard,
-    prevCard
-  } = useCarouselAnimation({
-    autoRotate,
-    rotationSpeed,
-    totalCards: cards.length
-  });
+const process = [
+  {
+    step: '01',
+    title: 'Descubrimiento',
+    description: 'Entendemos tu visión, objetivos y necesidades específicas',
+  },
+  {
+    step: '02',
+    title: 'Planificación',
+    description: 'Diseñamos la arquitectura y definimos el roadmap del proyecto',
+  },
+  {
+    step: '03',
+    title: 'Desarrollo',
+    description: 'Construimos con código limpio, siguiendo las mejores prácticas',
+  },
+  {
+    step: '04',
+    title: 'Entrega',
+    description: 'Lanzamos tu proyecto con soporte y documentación completa',
+  },
+];
 
-  const getVisibleCards = () => {
-    const visibleCards = [];
-    const totalCards = cards.length;
-
-    for (let i = 0; i < 3; i++) {
-      const cardIndex = (activeIndex + i) % totalCards;
-      visibleCards.push({
-        ...cards[cardIndex],
-        originalIndex: cardIndex
-      });
-    }
-
-    return visibleCards;
-  };
-
-  const visibleCards = getVisibleCards();
-
-  const containerStyle = React.useMemo((): React.CSSProperties => ({
-    perspective: '1100px',
-    perspectiveOrigin: '50% 45%'
-  }), []);
-
-  const visibleCardsCount = 3;
-  const spacingFactor = 1.35;
-  const adjustedRadius = Math.max(220, (cardWidth * visibleCardsCount * spacingFactor) / (2 * Math.PI));
-
-  const carouselStyle = React.useMemo((): React.CSSProperties => ({
-    position: 'relative',
-    width: `${adjustedRadius * 2 + cardWidth * 2}px`,
-    height: `${adjustedRadius * 1 + cardHeight}px`,
-    transformStyle: 'preserve-3d',
-    margin: '0 auto',
-    maxWidth: '95vw'
-  }), [adjustedRadius, cardWidth, cardHeight]);
-
-  const handlePrevCard = React.useCallback(() => {
-    prevCard();
-  }, [prevCard]);
-
-  const handleNextCard = React.useCallback(() => {
-    nextCard();
-  }, [nextCard]);
-
-  const handleGoToCard = React.useCallback((index: number) => {
-    goToCard(index);
-  }, [goToCard]);
-
-  if (!cards || cards.length === 0) {
-    return (
-      <div className={`relative w-full overflow-hidden ${className}`}>
-        <div className="text-center text-white">No cards to display</div>
-      </div>
-    );
-  }
+const ServiceCard: React.FC<{ card: CardData }> = ({ card }) => {
+  const isPopular = card.title.includes('Marca Personal y Portafolios');
 
   return (
-    <section id="services" className="py-12 sm:py-16 md:py-24 bg-blue-100 dark:bg-gray-900 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 sm:mb-12 md:mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4 px-4">
-            ¿Qué tipo de web necesitas?
-          </h2>
-          <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto px-4">
-            Selecciona tu industria para ver las soluciones web específicas que pueden transformar tu negocio y multiplicar tus ventas.
-          </p>
+    <article className="panel relative flex w-[85vw] max-w-[23rem] flex-shrink-0 snap-start flex-col p-7 sm:w-[23rem]">
+      <div className="flex items-start justify-between gap-4">
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cobalt-600 text-white [&_svg]:h-7 [&_svg]:w-7 dark:bg-cobalt-500">
+          {card.icon}
+        </span>
+        {isPopular && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-marigold-400 px-3 py-1 text-sm font-semibold text-ink-900">
+            <Star className="h-3.5 w-3.5" aria-hidden="true" />
+            Popular
+          </span>
+        )}
+      </div>
+
+      <h3 className="mt-6 text-[1.6rem] font-bold leading-tight tracking-tight">{card.title}</h3>
+
+      <p className="mt-3 flex items-start gap-2 text-[0.95rem] font-semibold text-cobalt-700 dark:text-cobalt-300">
+        <TrendingUp className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
+        {card.shortBenefit}
+      </p>
+
+      <p className="mt-4 text-ink-600 dark:text-ink-200">{card.description}</p>
+
+      <div className="mt-6 flex-1">
+        <p className="text-sm font-semibold text-ink-900 dark:text-white">Incluye:</p>
+        <ul className="mt-3 space-y-2">
+          {card.features.map((feature) => (
+            <li key={feature} className="flex items-start gap-2.5 text-[0.95rem] text-ink-700 dark:text-ink-200">
+              <Check className="mt-1 h-4 w-4 flex-shrink-0 text-cobalt-600 dark:text-cobalt-300" aria-hidden="true" />
+              {feature}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-8 border-t border-ink-100 pt-6 dark:border-ink-700">
+        <p className="text-sm text-ink-500 dark:text-ink-300">Desde:</p>
+        <p className="font-display text-3xl font-bold tracking-tight">{card.priceRange}</p>
+        <Link to={card.linkTo} className="btn-primary mt-5 w-full">
+          {card.callToActionText}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+        <p className="mt-3 text-center text-xs text-ink-500 dark:text-ink-300">
+          Consulta gratuita • Garantía de satisfacción
+        </p>
+      </div>
+    </article>
+  );
+};
+
+const FloatingCardsCarousel: React.FC<FloatingCardsCarouselProps> = ({ cards, className = '' }) => {
+  const railRef = useRef<HTMLDivElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const updateButtons = useCallback(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    setCanPrev(rail.scrollLeft > 8);
+    setCanNext(rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 8);
+  }, []);
+
+  useEffect(() => {
+    updateButtons();
+    window.addEventListener('resize', updateButtons);
+    return () => window.removeEventListener('resize', updateButtons);
+  }, [updateButtons]);
+
+  const scrollByCard = (direction: 1 | -1) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const card = rail.querySelector('article');
+    const step = card ? card.getBoundingClientRect().width + 20 : rail.clientWidth * 0.8;
+    rail.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
+
+  if (!cards || cards.length === 0) return null;
+
+  return (
+    <section id="services" className={`section overflow-hidden ${className}`}>
+      <div className="wrap">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="t-h2">¿Qué tipo de web necesitas?</h2>
+            <p className="t-lead mt-6">
+              Selecciona tu industria para ver las soluciones web específicas que pueden transformar tu negocio y multiplicar tus ventas.
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => scrollByCard(-1)}
+              disabled={!canPrev}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-ink-200 text-ink-900 transition-colors hover:bg-ink-900 hover:text-white disabled:pointer-events-none disabled:opacity-30 dark:border-ink-600 dark:text-white dark:hover:bg-white dark:hover:text-ink-900"
+              aria-label="Servicios anteriores"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCard(1)}
+              disabled={!canNext}
+              className="flex h-12 w-12 items-center justify-center rounded-full border border-ink-200 text-ink-900 transition-colors hover:bg-ink-900 hover:text-white disabled:pointer-events-none disabled:opacity-30 dark:border-ink-600 dark:text-white dark:hover:bg-white dark:hover:text-ink-900"
+              aria-label="Más servicios"
+            >
+              <ArrowRight className="h-5 w-5" />
+            </button>
+          </div>
         </div>
+      </div>
 
-        <div className={`relative w-full ${className}`}>
-          {/* Background particles effect - Hidden on mobile */}
-          <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-cyan-400 rounded-full opacity-60 animate-pulse" />
-            <div className="absolute top-3/4 right-1/4 w-1 h-1 bg-blue-400 rounded-full opacity-40 animate-pulse delay-1000" />
-            <div className="absolute bottom-1/4 left-1/3 w-1.5 h-1.5 bg-purple-400 rounded-full opacity-50 animate-pulse delay-500" />
-            <div className="absolute top-1/4 right-1/3 w-1 h-1 bg-cyan-300 rounded-full opacity-30 animate-pulse delay-1500" />
-          </div>
+      {/* Carril horizontal: alineado con el contenedor a la izquierda, sangra a la derecha */}
+      <div
+        ref={railRef}
+        onScroll={updateButtons}
+        className="no-scrollbar mt-12 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4 sm:scroll-px-8 sm:px-8 xl:scroll-px-[calc((100vw-80rem)/2+2rem)] xl:px-[calc((100vw-80rem)/2+2rem)]"
+        role="region"
+        aria-label="Servicios"
+        tabIndex={0}
+      >
+        {cards.map((card) => (
+          <ServiceCard key={card.id} card={card} />
+        ))}
+      </div>
 
-          {/* Carrusel 3D de fondo - Hidden on mobile and tablet */}
-          <div style={containerStyle} className="hidden lg:block absolute inset-0 pointer-events-none">
-            <div style={carouselStyle}>
-              {cards.map((card, index) => (
-                <Card
-                  key={`bg-${card.id}`}
-                  card={card}
-                  index={index}
-                  totalCards={cards.length}
-                  currentRotation={currentRotation}
-                  radius={adjustedRadius}
-                  cardWidth={cardWidth * 0.8}
-                  cardHeight={cardHeight * 0.8}
-                  isActive={false}
-                  onClick={() => { }}
-                  displayMode="carousel"
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Contenedor con botones a los lados - Desktop */}
-          <div className="hidden lg:flex relative z-10 items-center justify-center gap-2 xl:gap-4 px-2">
-            {/* Botón izquierdo */}
-            <button
-              onClick={handlePrevCard}
-              className="p-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-cyan-400/50 transition-all duration-300 group flex-shrink-0 self-center"
-              aria-label="Previous cards"
-              type="button"
-            >
-              <ChevronLeft className="w-6 h-6 text-gray-700 dark:text-white group-hover:text-cyan-400 transition-colors duration-300" />
-            </button>
-
-            {/* Tarjetas frontales principales */}
-            <div className="flex-1 w-full max-w-6xl mx-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3 gap-4 lg:gap-6">
-                {visibleCards.map((card, displayIndex) => (
-                  <div
-                    key={`front-${card.id}-${activeIndex}-${displayIndex}`}
-                    className="flex justify-center"
-                  >
-                    <Card
-                      card={card}
-                      index={card.originalIndex}
-                      totalCards={cards.length}
-                      currentRotation={0}
-                      radius={0}
-                      cardWidth={360}
-                      cardHeight={420}
-                      isActive={displayIndex === 1}
-                      onClick={() => handleGoToCard(card.originalIndex)}
-                      displayMode="front"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Botón derecho */}
-            <button
-              onClick={handleNextCard}
-              className="p-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-cyan-400/50 transition-all duration-300 group flex-shrink-0 self-center"
-              aria-label="Next cards"
-              type="button"
-            >
-              <ChevronRight className="w-6 h-6 text-gray-700 dark:text-white group-hover:text-cyan-400 transition-colors duration-300" />
-            </button>
-          </div>
-
-          {/* Vista móvil y tablet - Una sola tarjeta con controles abajo */}
-          <div className="lg:hidden relative z-10">
-            <div className="w-full px-4">
-              <div className="w-full max-w-sm mx-auto">
-                <Card
-                  card={cards[activeIndex]}
-                  index={activeIndex}
-                  totalCards={cards.length}
-                  currentRotation={0}
-                  radius={0}
-                  cardWidth={340}
-                  cardHeight={500}
-                  isActive={true}
-                  onClick={() => handleGoToCard(activeIndex)}
-                  displayMode="front"
-                />
-              </div>
-            </div>
-
-            {/* Controls - Mobile/Tablet */}
-            <div className="flex justify-center items-center mt-6 sm:mt-8 space-x-4 px-4">
-              {/* Previous button */}
-              <button
-                onClick={handlePrevCard}
-                className="p-2.5 sm:p-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-cyan-400/50 transition-all duration-300 group"
-                aria-label="Previous cards"
-                type="button"
-              >
-                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-gray-700 dark:text-white group-hover:text-cyan-400 transition-colors duration-300" />
-              </button>
-
-              {/* Next button */}
-              <button
-                onClick={handleNextCard}
-                className="p-2.5 sm:p-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-cyan-400/50 transition-all duration-300 group"
-                aria-label="Next cards"
-                type="button"
-              >
-                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-gray-700 dark:text-white group-hover:text-cyan-400 transition-colors duration-300" />
-              </button>
-            </div>
-          </div>
-
-          {/* Indicators */}
-          <div className="flex justify-center mt-6 sm:mt-8 space-x-2 px-4 relative z-10">
-            {cards.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => handleGoToCard(index)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${index === activeIndex
-                  ? 'bg-cyan-400 shadow-lg shadow-cyan-400/50 scale-125'
-                  : 'bg-gray-400 dark:bg-white/30 hover:bg-gray-600 dark:hover:bg-white/50'
-                  }`}
-                aria-label={`Go to card ${index + 1}`}
-                type="button"
-              />
+      {/* Proceso */}
+      <div className="wrap mt-24">
+        <div className="rounded-4xl bg-ink-900 p-8 text-white sm:p-12 dark:bg-ink-800">
+          <h3 className="t-h3 text-white">Mi Proceso de Trabajo</h3>
+          <ol className="relative mt-10 grid gap-10 md:grid-cols-4 md:gap-6 md:before:absolute md:before:inset-x-0 md:before:top-6 md:before:h-px md:before:bg-ink-500 md:before:content-['']">
+            {process.map((phase) => (
+              <li key={phase.step} className="relative">
+                <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-cobalt-500 font-display text-lg font-bold text-white ring-8 ring-ink-900 dark:ring-ink-800">
+                  {phase.step}
+                </span>
+                <h4 className="mt-5 text-xl font-semibold text-white">{phase.title}</h4>
+                <p className="mt-2 text-ink-200">{phase.description}</p>
+              </li>
             ))}
-          </div>
-          {/* Process Section */}
-          <div className="bg-indigo-50 dark:bg-slate-800 shadow-xl backdrop-blur-sm rounded-2xl p-8 lg:p-8 border border-white/10 mt-10">
-            <div className="text-center space-y-12">
-              <h3 className="text-2xl lg:text-3xl font-bold text-black dark:text-white">
-                Mi Proceso de Trabajo
-              </h3>
-
-              <div className="grid md:grid-cols-4 gap-2">
-                {[
-                  {
-                    step: '01',
-                    title: 'Descubrimiento',
-                    description: 'Entendemos tu visión, objetivos y necesidades específicas'
-                  },
-                  {
-                    step: '02',
-                    title: 'Planificación',
-                    description: 'Diseñamos la arquitectura y definimos el roadmap del proyecto'
-                  },
-                  {
-                    step: '03',
-                    title: 'Desarrollo',
-                    description: 'Construimos con código limpio, siguiendo las mejores prácticas'
-                  },
-                  {
-                    step: '04',
-                    title: 'Entrega',
-                    description: 'Lanzamos tu proyecto con soporte y documentación completa'
-                  }
-                ].map((phase) => (
-                  <div key={phase.step} className="text-center space-y-4">
-                    <div className="w-16 h-16 bg-gradient-to-r from-[#7B55DF] to-[#14136A] rounded-full flex items-center justify-center mx-auto">
-                      <span className="text-xl font-bold text-white dark:text-white">{phase.step}</span>
-                    </div>
-                    <h4 className="text-xl font-semibold text-black dark:text-white">{phase.title}</h4>
-                    <p className="text-gray-800 dark:text-white text-md leading-relaxed">{phase.description}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="text-center mt-12">
-          <a
-            href="#contact"
-            className="transition duration-300 ease-out text-white hover:scale-105 inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 dark:bg-navy-800 text-gray-900 dark:text-white border-2 border-gray-300 dark:border-navy-600 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-all duration-200 text-lg font-medium"
-          >
-            <Heart className="w-5 h-5" />
+          </ol>
+          <a href="#contact" className="btn-light mt-12">
+            <Heart className="h-5 w-5 text-cobalt-600" aria-hidden="true" />
             ¿Listo para transformar tu negocio?
           </a>
         </div>

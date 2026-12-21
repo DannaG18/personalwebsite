@@ -1,147 +1,98 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Moon, Sun, Download } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, Moon, Sun } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useTheme } from '../../contexts/ThemeContext';
 
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { isDark, toggleTheme } = useTheme();
-  const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navItems = [
-    { href: '/#home', label: 'Inicio', isRoute: false },
-    { href: '/#about', label: 'Sobre mí', isRoute: false },
-    { href: '/#services', label: 'Servicios', isRoute: false },
-    { href: '/#projects', label: 'Proyectos', isRoute: false },
-    { href: '/#style', label: 'Estilo', isRoute: false },
-    // { href: '/#blog', label: 'Blog', isRoute: false },
-    { href: '/#contact', label: 'Contacto', isRoute: false }
+    { href: '/#home', label: 'Inicio' },
+    { href: '/#about', label: 'Sobre mí' },
+    { href: '/#services', label: 'Servicios' },
+    { href: '/#projects', label: 'Proyectos' },
+    { href: '/#style', label: 'Estilo' },
   ];
 
-  const handleDownloadCV = () => {
-    // In a real application, this would download the actual CV file
-    window.open('https://dgportfolio-one.vercel.app', '_blank');
-  };
+  const themeLabel = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      scrolled 
-        ? 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg shadow-lg' 
-        : 'bg-transparent'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <Link to="/" className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-              Danna Alvarez
-            </Link>
-          </div>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <nav
+        className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full pl-5 pr-2 transition-[background-color,box-shadow] duration-300 ${
+          scrolled || isOpen
+            ? 'bg-white/85 shadow-[0_8px_30px_-12px_rgba(11,20,51,0.25)] ring-1 ring-ink-100 backdrop-blur-xl dark:bg-ink-900/85 dark:ring-ink-700'
+            : 'bg-transparent'
+        }`}
+        aria-label="Principal"
+      >
+        <Link to="/" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-ink-900 dark:text-white">
+          <span className="h-3 w-3 rounded-full bg-cobalt-600 dark:bg-cobalt-400" aria-hidden="true" />
+          Danna Alvarez
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-4">
-              {navItems.map((item) => (
-                item.isRoute ? (
-                  <Link
-                    key={item.href}
-                    to={item.href}
-                    className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
-                  >
-                    {item.label}
-                  </Link>
-                ) : (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
-                  >
-                    {item.label}
-                  </a>
-                )
-              ))}
-            </div>
-          </div>
+        <ul className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className="rounded-full px-3.5 py-2 text-[0.95rem] font-medium text-ink-600 transition-colors hover:bg-mist hover:text-ink-900 dark:text-ink-200 dark:hover:bg-ink-800 dark:hover:text-white"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center space-x-4">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 dark:bg-navy-800 text-white dark:text-white hover:bg-gray-200 dark:hover:bg-navy-700 transition-colors duration-200"
-            >
-              {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-            </button>
-            {/* <button
-              onClick={handleDownloadCV}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl"
-            >
-              <Download className="w-4 h-4" />
-              <span>CV</span>
-            </button> */}
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden flex items-center space-x-2">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg bg-gray-100 dark:bg-navy-800 text-gray-600 dark:text-gray-400"
-            >
-              {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-            </button>
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg bg-gray-100 dark:bg-navy-800 text-gray-600 dark:text-gray-400"
-            >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={toggleTheme}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-ink-700 transition-colors hover:bg-mist dark:text-ink-100 dark:hover:bg-ink-800"
+            aria-label={themeLabel}
+            title={themeLabel}
+          >
+            {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </button>
+          <a href="/#contact" className="btn-primary hidden px-5 py-2.5 text-[0.95rem] md:inline-flex">
+            Contacto
+          </a>
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-ink-700 hover:bg-mist dark:text-ink-100 dark:hover:bg-ink-800 md:hidden"
+            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden bg-white/95 dark:bg-navy-900/95 backdrop-blur-lg border-t border-gray-200 dark:border-navy-700">
-          <div className="px-2 pt-2 pb-3 space-y-1">
-            {navItems.map((item) => (
-              item.isRoute ? (
-                <Link
-                  key={item.href}
-                  to={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
-                >
-                  {item.label}
-                </Link>
-              ) : (
+        <div className="mx-auto mt-2 max-w-6xl rounded-3xl bg-white p-3 shadow-xl ring-1 ring-ink-100 dark:bg-ink-900 dark:ring-ink-700 md:hidden">
+          <ul>
+            {[...navItems, { href: '/#contact', label: 'Contacto' }].map((item) => (
+              <li key={item.href}>
                 <a
-                  key={item.href}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 block px-3 py-2 rounded-md text-base font-medium transition-colors duration-200"
+                  className="block rounded-2xl px-4 py-3 font-display text-lg font-semibold text-ink-900 hover:bg-mist dark:text-white dark:hover:bg-ink-800"
                 >
                   {item.label}
                 </a>
-              )
+              </li>
             ))}
-            {/* <button
-              onClick={handleDownloadCV}
-              className="w-full mt-4 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-200"
-            >
-              <Download className="w-4 h-4" />
-              <span>Descargar CV</span>
-            </button> */}
-          </div>
+          </ul>
         </div>
       )}
-    </nav>
+    </header>
   );
 };

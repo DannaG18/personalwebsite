@@ -1,5 +1,4 @@
 import { ReactNode, ElementType } from 'react';
-import { DivideIcon } from 'lucide-react';
 
 interface ButtonProps {
   children: ReactNode;

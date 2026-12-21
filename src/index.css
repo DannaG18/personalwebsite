@@ -1,3 +1,6 @@
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+@import '@fontsource-variable/instrument-sans/standard.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,142 +8,146 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
-  
+
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply bg-paper font-sans text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-50;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink-900 dark:text-white;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-cobalt-500 ring-offset-2 ring-offset-paper dark:ring-cobalt-300 dark:ring-offset-ink-950;
+  }
+
+  ::selection {
+    @apply bg-marigold-300 text-ink-900;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-24 sm:py-32;
+  }
+
+  /* Escala tipográfica */
+  .t-display {
+    @apply font-display font-bold leading-[0.95] tracking-display;
+    font-size: clamp(2.75rem, 6.4vw, 5.75rem);
+    font-stretch: 88%;
+  }
+
+  .t-h2 {
+    @apply font-display font-bold leading-[1.02] tracking-display;
+    font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+    font-stretch: 90%;
+  }
+
+  .t-h3 {
+    @apply font-display text-2xl font-semibold leading-tight tracking-tight sm:text-[1.75rem];
+  }
+
+  .t-lead {
+    @apply text-lg leading-relaxed text-ink-600 dark:text-ink-200 sm:text-xl;
+  }
+
+  .t-muted {
+    @apply text-ink-500 dark:text-ink-300;
+  }
+
+  /* Botones */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full text-center sm:whitespace-nowrap px-6 py-3.5 text-base font-semibold transition-colors duration-200;
+  }
+
+  .btn-primary {
+    @apply btn bg-cobalt-600 text-white hover:bg-cobalt-700 dark:bg-cobalt-500 dark:hover:bg-cobalt-400;
+  }
+
+  .btn-ink {
+    @apply btn bg-ink-900 text-white hover:bg-ink-700 dark:bg-white dark:text-ink-900 dark:hover:bg-ink-100;
+  }
+
+  .btn-outline {
+    @apply btn border border-ink-200 bg-transparent text-ink-900 hover:border-ink-900 dark:border-ink-600 dark:text-white dark:hover:border-white;
+  }
+
+  .btn-light {
+    @apply btn bg-white text-ink-900 hover:bg-mist;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 font-semibold text-cobalt-600 underline-offset-4 hover:underline dark:text-cobalt-300;
+  }
+
+  /* Superficies */
+  .panel {
+    @apply rounded-4xl bg-white ring-1 ring-ink-100 dark:bg-ink-900 dark:ring-ink-700;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-ink-100 px-3 py-1 text-sm text-ink-600 dark:border-ink-700 dark:text-ink-200;
+  }
+
+  .icon-tile {
+    @apply flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-cobalt-50 text-cobalt-600 dark:bg-cobalt-900/40 dark:text-cobalt-300;
+  }
+
+  /* Formularios */
+  .field {
+    @apply w-full rounded-2xl border border-ink-100 bg-paper px-4 py-3.5 text-ink-900 placeholder:text-ink-300 transition-colors focus:border-cobalt-500 focus:bg-white focus:outline-none dark:border-ink-700 dark:bg-ink-950 dark:text-white dark:placeholder:text-ink-400 dark:focus:border-cobalt-300;
+  }
+
+  .label {
+    @apply mb-2 block text-sm font-semibold text-ink-700 dark:text-ink-100;
+  }
+
+  /* Marco en arco: motivo de la marca */
+  /* Semicírculo exacto arriba: el radio vertical depende de la proporción (4/5 → 40%) */
+  .arch {
+    --arch-v: 40%;
+    overflow: hidden;
+    border-radius: 50% 50% 1.75rem 1.75rem / var(--arch-v) var(--arch-v) 1.75rem 1.75rem;
   }
 }
 
 @layer utilities {
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
+  .no-scrollbar {
+    scrollbar-width: none;
   }
-  
-  .animation-delay-2000 {
-    animation-delay: 2s;
-  }
-  
-  .animation-delay-4000 {
-    animation-delay: 4s;
-  }
-  
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  
-  .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  
-  .backdrop-blur-lg {
-    backdrop-filter: blur(16px);
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    transform: translateY(-20px);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-gray-100 dark:bg-gray-800;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-gray-300 dark:bg-gray-600 rounded-full;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-400 dark:bg-gray-500;
-}
-
-/* Smooth transitions for theme switching */
-* {
-  transition-property: color, background-color, border-color;
-  transition-duration: 200ms;
-  transition-timing-function: ease-in-out;
-}
-
-/* Focus styles */
-input:focus,
-textarea:focus,
-select:focus,
-button:focus {
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-}
-
-/* Custom gradient animations */
-@keyframes gradient-x {
-  0%, 100% {
-    transform: translateX(0%);
-  }
-  50% {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes gradient-y {
-  0%, 100% {
-    transform: translateY(0%);
-  }
-  50% {
-    transform: translateY(100%);
-  }
-}
-
-/* Loading animations */
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-/* Hover effects */
-.hover-lift {
-  transition: transform 0.2s ease-in-out;
-}
-
-.hover-lift:hover {
-  transform: translateY(-4px);
-}
-
-/* Text selection */
-::selection {
-  @apply bg-blue-200 text-blue-900;
-}
-
-::-moz-selection {
-  @apply bg-blue-200 text-blue-900;
-}
-
-/* Dark mode selection */
-.dark ::selection {
-  @apply bg-blue-800 text-blue-100;
-}
-
-.dark ::-moz-selection {
-  @apply bg-blue-800 text-blue-100;
 }

@@ -1,12 +1,19 @@
 import React from 'react';
 import { Heart, Code, Sparkles, Coffee, Music, Camera } from 'lucide-react';
 
+const quoteStyles = [
+  'bg-cobalt-600 text-white',
+  'bg-ink-900 text-white dark:bg-ink-800',
+  'bg-marigold-400 text-ink-900',
+  'bg-mist text-ink-900 dark:bg-ink-700 dark:text-white',
+];
+
 export const StyleBrand: React.FC = () => {
   const brandItems = [
     {
       type: 'quote',
       content: 'Cada reto es una oportunidad para aprender y crear',
-      icon: <Code className="w-6 h-6" />,
+      icon: <Code className="h-6 w-6" />,
       gradient: 'from-blue-600 to-indigo-600'
     },
     {
@@ -19,7 +26,7 @@ export const StyleBrand: React.FC = () => {
     {
       type: 'quote',
       content: 'La creatividad del canto aplicada al código',
-      icon: <Heart className="w-6 h-6" />,
+      icon: <Heart className="h-6 w-6" />,
       gradient: 'from-purple-600 to-blue-600'
     },
     {
@@ -31,7 +38,7 @@ export const StyleBrand: React.FC = () => {
     {
       type: 'quote',
       content: 'El deporte me enseñó constancia y trabajo en equipo',
-      icon: <Sparkles className="w-6 h-6" />,
+      icon: <Sparkles className="h-6 w-6" />,
       gradient: 'from-indigo-600 to-purple-600'
     },
     {
@@ -43,7 +50,7 @@ export const StyleBrand: React.FC = () => {
     {
       type: 'quote',
       content: 'Resiliencia: la clave para no rendirse nunca',
-      icon: <Music className="w-6 h-6" />,
+      icon: <Music className="h-6 w-6" />,
       gradient: 'from-purple-700 to-indigo-700'
     },
     {
@@ -56,7 +63,7 @@ export const StyleBrand: React.FC = () => {
     {
       type: 'quote',
       content: 'Código limpio, arquitectura sólida',
-      icon: <Coffee className="w-6 h-6" />,
+      icon: <Coffee className="h-6 w-6" />,
       gradient: 'from-blue-800 to-indigo-800'
     },
     {
@@ -68,7 +75,7 @@ export const StyleBrand: React.FC = () => {
     {
       type: 'quote',
       content: 'Aprendizaje continuo, crecimiento constante',
-      icon: <Camera className="w-6 h-6" />,
+      icon: <Camera className="h-6 w-6" />,
       gradient: 'from-purple-800 to-blue-800'
     },
     {
@@ -79,123 +86,69 @@ export const StyleBrand: React.FC = () => {
     }
   ];
 
+  let quoteIndex = 0;
+
   return (
-    <section id="style" className="py-24 bg-indigo-100 dark:bg-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Mi filosofía personal y profesional
-          </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Donde la pasión por la tecnología se encuentra con la creatividad personal. 
+    <section id="style" className="section bg-white dark:bg-ink-950">
+      <div className="wrap">
+        <div className="max-w-3xl">
+          <h2 className="t-h2">Mi filosofía personal y profesional</h2>
+          <p className="t-lead mt-6">
+            Donde la pasión por la tecnología se encuentra con la creatividad personal.
             Mi enfoque combina habilidades técnicas con valores humanos para crear soluciones significativas.
           </p>
         </div>
 
-        {/* Instagram-style grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-12">
-          {brandItems.map((item, index) => (
-            <div
-              key={index}
-              className="relative aspect-square group cursor-pointer overflow-hidden rounded-2xl"
-            >
-              {item.type === 'image' ? (
-                <div className="relative w-full h-full">
-                  <img
-                    src={item.image}
-                    alt={item.content}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </div>
-              ) : (
-                <div className={`w-full h-full bg-gradient-to-br ${item.gradient} p-6 flex flex-col items-center justify-center text-white relative overflow-hidden`}>
-                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  <div className="relative z-10 text-center">
-                    <div className="mb-4 opacity-80">
-                      {item.icon}
-                    </div>
-                    <p className="text-sm md:text-base font-medium leading-tight">
-                      {item.content}
-                    </p>
-                  </div>
-                  
-                  {/* Decorative elements */}
-                  <div className="absolute -top-8 -right-8 w-16 h-16 bg-white/10 rounded-full"></div>
-                  <div className="absolute -bottom-4 -left-4 w-8 h-8 bg-white/10 rounded-full"></div>
-                </div>
-              )}
-              
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-600/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-4">
-                <div className="text-white text-center">
-                  <div className="w-8 h-8 bg-white/20 rounded-full mx-auto mb-2 flex items-center justify-center">
-                    <Heart className="w-4 h-4" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+          {brandItems.map((item, index) => {
+            if (item.type === 'image') {
+              return (
+                <li key={index} className="aspect-square overflow-hidden rounded-3xl bg-mist dark:bg-ink-800">
+                  <img src={item.image} alt={item.content} className="h-full w-full object-cover" loading="lazy" />
+                </li>
+              );
+            }
+            const style = quoteStyles[quoteIndex++ % quoteStyles.length];
+            return (
+              <li key={index} className={`flex aspect-square flex-col justify-between rounded-3xl p-5 sm:p-6 ${style}`}>
+                <span className="opacity-80" aria-hidden="true">{item.icon}</span>
+                <p className="font-display text-lg font-semibold leading-tight tracking-tight sm:text-xl lg:text-[1.35rem]">
+                  {item.content}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
 
-        {/* Brand Philosophy */}
-        <div className="shadow-blue-200 dark:shadow-2xl dark:shadow-blue-950 bg-white dark:bg-navy-900 rounded-2xl p-8 md:p-12 shadow-xl">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-                Mi enfoque como desarrolladora
-              </h3>
-              <div className="space-y-4 text-gray-600 dark:text-gray-300">
-                <p>
-                  No solo me interesa la programación, sino también comprender cómo la tecnología puede transformar 
-                  la vida de las personas y los negocios. Cada línea de código que escribo tiene un propósito.
-                </p>
-                <p>
-                  Mi resiliencia ha sido clave para convertirme en quien soy hoy: una persona que no se rinde 
-                  fácilmente y que siempre se esfuerza por generar un impacto real a través de su trabajo.
-                </p>
-                <p>
-                  Mi objetivo es seguir creciendo tanto profesional como personalmente, convertirme en la mejor 
-                  versión de mí misma y demostrar que con propósito, determinación y pasión, cualquier meta es alcanzable.
-                </p>
-              </div>
+        <div className="mt-24 grid items-center gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h3 className="t-h3">Mi enfoque como desarrolladora</h3>
+            <div className="mt-6 max-w-[62ch] space-y-4 text-ink-700 dark:text-ink-200">
+              <p>
+                No solo me interesa la programación, sino también comprender cómo la tecnología puede transformar
+                la vida de las personas y los negocios. Cada línea de código que escribo tiene un propósito.
+              </p>
+              <p>
+                Mi resiliencia ha sido clave para convertirme en quien soy hoy: una persona que no se rinde
+                fácilmente y que siempre se esfuerza por generar un impacto real a través de su trabajo.
+              </p>
+              <p>
+                Mi objetivo es seguir creciendo tanto profesional como personalmente, convertirme en la mejor
+                versión de mí misma y demostrar que con propósito, determinación y pasión, cualquier meta es alcanzable.
+              </p>
             </div>
-            
-            <div className="relative">
-              <div className="transition duration-300 ease-out hover:scale-105 bg-gradient-to-br from-blue-200 to-indigo-200 dark:from-blue-900/30 dark:to-indigo-900/30 rounded-2xl p-8 h-80 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-24 h-24 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full mx-auto mb-6 flex items-center justify-center">
-                    <Sparkles className="w-12 h-12 text-white" />
-                  </div>
-                  <h4 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                    Pasión + Tecnología
-                  </h4>
-                  <p className="text-gray-600 dark:text-gray-300">
-                    La combinación perfecta para crear soluciones innovadoras
-                  </p>
-                </div>
-              </div>
+          </div>
+
+          <div className="mx-auto w-full max-w-sm lg:col-span-4 lg:col-start-9">
+            <div className="arch flex aspect-[4/5] flex-col items-center justify-end bg-cobalt-600 p-8 pb-12 text-center text-white">
+              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-marigold-400 text-ink-900">
+                <Sparkles className="h-9 w-9" aria-hidden="true" />
+              </span>
+              <h4 className="mt-6 text-3xl font-bold tracking-tight text-white">Pasión + Tecnología</h4>
+              <p className="mt-3 text-cobalt-100">La combinación perfecta para crear soluciones innovadoras</p>
             </div>
           </div>
         </div>
-
-        {/* Call to action */}
-        {/* <div className="text-center mt-16">
-          <h4 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-            ¿Tienes un proyecto en mente?
-          </h4>
-          <p className="text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
-            Si buscas una desarrolladora comprometida que entienda tus necesidades técnicas 
-            y te ayude a materializar tus ideas, conversemos sobre tu proyecto.
-          </p>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-700 to-indigo-700 text-white rounded-lg hover:from-blue-800 hover:to-indigo-800 transition-all duration-200 shadow-lg hover:shadow-xl font-medium"
-          >
-            Hablemos de tu proyecto
-            <span>→</span>
-          </a>
-        </div> */}
       </div>
     </section>
   );

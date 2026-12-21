@@ -1,3 +1,2 @@
 export { default as FloatingCardsCarousel } from './FloatingCardsCarousel';
-export { default as Card } from './Card';
-export type { CardData, FloatingCardsCarouselProps, CardProps } from './types';
+export type { CardData, FloatingCardsCarouselProps } from './types';

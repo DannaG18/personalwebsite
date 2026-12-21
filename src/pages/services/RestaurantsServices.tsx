@@ -1,19 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { 
-  UtensilsCrossed, 
-  Smartphone, 
-  ShoppingCart, 
-  CheckCircle, 
-  TrendingUp, 
-  Clock, 
-  Users, 
-  Star,
-  ArrowRight,
-  MessageCircle,
-  Camera,
-  MapPin
-} from 'lucide-react';
+import { UtensilsCrossed, ShoppingCart, CheckCircle, TrendingUp, Clock, Users, Star, MessageCircle } from 'lucide-react';
+import { ServicePage } from '../../components/common/ServicePage';
 
 export const RestaurantsServices: React.FC = () => {
   const services = [
@@ -151,217 +138,21 @@ export const RestaurantsServices: React.FC = () => {
   ];
 
   return (
-    <section className="py-24 bg-white dark:bg-gray-900 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <div className="mb-8">
-          <nav className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
-            <Link to="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Inicio</Link>
-            <span>/</span>
-            <Link to="/#services" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Servicios</Link>
-            <span>/</span>
-            <span className="text-gray-900 dark:text-white">Restaurantes y Cafeterías</span>
-          </nav>
-        </div>
-
-        {/* Hero Section */}
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-100 to-indigo-100 dark:from-blue-900/30 dark:to-indigo-900/30 rounded-full mb-6">
-            <UtensilsCrossed className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-            <span className="text-blue-700 dark:text-blue-300 font-medium">Especialistas en Restaurantes</span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-6">
-            Haz que tu restaurante sea 
-            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"> irresistible online</span>
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8">
-            Transforma tu restaurante en un imán de clientes hambrientos. Desde landing pages que despiertan el apetito 
-            hasta sistemas de pedidos que venden mientras duermes.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="#servicios"
-              className="px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl font-medium"
-            >
-              Ver Soluciones
-            </a>
-            <Link
-              to="/#contact"
-              className="px-8 py-4 bg-white dark:bg-navy-800 text-gray-900 dark:text-white border-2 border-gray-300 dark:border-navy-600 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-all duration-200 font-medium"
-            >
-              Consulta Gratuita
-            </Link>
-          </div>
-        </div>
-
-        {/* Services Detailed Sections */}
-        <div id="servicios" className="space-y-24">
-          {services.map((service, index) => (
-            <div key={service.id} className="relative">
-              {/* Service Section */}
-              <div className={`grid lg:grid-cols-2 gap-12 items-center ${
-                index % 2 === 1 ? 'lg:grid-flow-col-dense' : ''
-              }`}>
-                {/* Content */}
-                <div className={index % 2 === 1 ? 'lg:col-start-2' : ''}>
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center text-white">
-                      {service.icon}
-                    </div>
-                    <div>
-                      <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
-                        {service.title}
-                      </h2>
-                      <p className="text-blue-600 dark:text-blue-400 font-semibold">
-                        {service.price}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-                    {service.longDescription}
-                  </p>
-
-                  {/* Benefits */}
-                  <div className="mb-8">
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-                      Beneficios para tu restaurante:
-                    </h3>
-                    <div className="space-y-4">
-                      {service.benefits.map((benefit, benefitIndex) => (
-                        <div key={benefitIndex} className="flex items-start gap-4">
-                          <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center text-green-600 dark:text-green-400 flex-shrink-0">
-                            {benefit.icon}
-                          </div>
-                          <div>
-                            <h4 className="font-semibold text-gray-900 dark:text-white mb-1">
-                              {benefit.title}
-                            </h4>
-                            <p className="text-gray-600 dark:text-gray-300 text-sm">
-                              {benefit.description}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Features */}
-                  <div className="mb-8">
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-                      Lo que incluye:
-                    </h3>
-                    <div className="grid sm:grid-cols-2 gap-2">
-                      {service.features.map((feature, featureIndex) => (
-                        <div key={featureIndex} className="flex items-start gap-2">
-                          <CheckCircle className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
-                          <span className="text-gray-600 dark:text-gray-300 text-sm">
-                            {feature}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* CTA Button */}
-                  <Link
-                    to="/#contact"
-                    className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl font-medium"
-                  >
-                    {service.ctaText}
-                    <ArrowRight className="w-5 h-5" />
-                  </Link>
-                </div>
-
-                {/* Image */}
-                <div className={index % 2 === 1 ? 'lg:col-start-1' : ''}>
-                  <div className="relative">
-                    <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    {/* Decorative elements */}
-                    <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-br from-blue-400 to-indigo-400 rounded-full opacity-20 blur-xl"></div>
-                    <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-full opacity-20 blur-xl"></div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Separator */}
-              {index < services.length - 1 && (
-                <div className="mt-24 flex justify-center">
-                  <div className="w-24 h-1 bg-gradient-to-r from-blue-300 to-indigo-300 dark:from-blue-600 dark:to-indigo-600 rounded-full"></div>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Why Choose Us */}
-        <div className="mt-24 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-3xl p-12">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-12">
-            ¿Por qué elegir nuestros servicios?
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {whyChooseUs.map((reason, index) => (
-              <div key={index} className="text-center">
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl mx-auto mb-4 flex items-center justify-center text-white">
-                  {reason.icon}
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                  {reason.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300">
-                  {reason.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Final CTA */}
-        <div className="text-center mt-20">
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-12 text-white relative overflow-hidden">
-            {/* Background decoration */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-32 translate-x-32"></div>
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-24 -translate-x-24"></div>
-            
-            <div className="relative z-10">
-              <h3 className="text-3xl font-bold mb-4">
-                ¿Listo para hacer crecer tu restaurante?
-              </h3>
-              <p className="text-blue-100 mb-8 max-w-2xl mx-auto text-lg">
-                No dejes que tus competidores se adelanten. Solicita una consulta gratuita y descubre 
-                cómo podemos ayudarte a atraer más clientes hambrientos y aumentar tus ventas.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  to="/#contact"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-white text-blue-700 rounded-lg hover:bg-gray-100 transition-colors duration-200 font-medium shadow-lg"
-                >
-                  <MessageCircle className="w-5 h-5" />
-                  Solicitar Consulta Gratuita
-                </Link>
-                <a
-                  href="https://wa.me/573182010789?text=Hola Danna, quiero información sobre servicios web para mi restaurante"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-200 font-medium shadow-lg"
-                >
-                  <MessageCircle className="w-5 h-5" />
-                  WhatsApp Directo
-                </a>
-              </div>
-              <p className="text-blue-200 text-sm mt-4">
-                ⚡ Respuesta garantizada en menos de 24 horas
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <ServicePage
+      breadcrumb='Restaurantes y Cafeterías'
+      badgeIcon={<UtensilsCrossed />}
+      badgeText='Especialistas en Restaurantes'
+      title='Haz que tu restaurante sea irresistible online'
+      intro='Transforma tu restaurante en un imán de clientes hambrientos. Desde landing pages que despiertan el apetito hasta sistemas de pedidos que venden mientras duermes.'
+      primaryCtaText='Ver Soluciones'
+      services={services}
+      featuredLabel='Recomendado'
+      benefitsHeading='Beneficios para tu restaurante:'
+      whyHeading='¿Por qué elegir nuestros servicios?'
+      whyChooseUs={whyChooseUs}
+      finalTitle='¿Listo para hacer crecer tu restaurante?'
+      finalText='No dejes que tus competidores se adelanten. Solicita una consulta gratuita y descubre cómo podemos ayudarte a atraer más clientes hambrientos y aumentar tus ventas.'
+      whatsappText='Hola Danna, quiero información sobre servicios web para mi restaurante'
+    />
   );
-};    
+};

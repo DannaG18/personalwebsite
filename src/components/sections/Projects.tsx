@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, Github, ChevronRight, Heart } from 'lucide-react';
+import { ExternalLink, Github, Heart } from 'lucide-react';
 
 export const Projects: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState('todos');
@@ -31,7 +31,7 @@ export const Projects: React.FC = () => {
       title: "Portfolio Personal",
       category: "web",
       description: "Sitio web personal que muestra mis habilidades y proyectos de desarrollo",
-      image: "/projects/personal-portfolio.png  ",
+      image: "/projects/personal-portfolio.png",
       technologies: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
       role: "Desarrolladora Full Stack",
       learnings: "Diseño responsive y optimización de rendimiento",
@@ -108,201 +108,166 @@ export const Projects: React.FC = () => {
     },
   ];
 
-  const filteredProjects = activeCategory === 'todos'
-    ? projects
-    : projects.filter(project => project.category === activeCategory);
-
-  const featuredProject = projects.find(project => project.featured);
-  const regularProjects = projects.filter(project => !project.featured);
+  const featuredProject = projects.find((project) => project.featured);
+  const showFeatured = activeCategory === 'todos' && featuredProject;
+  const gridProjects = projects.filter((project) =>
+    activeCategory === 'todos' ? !project.featured : project.category === activeCategory
+  );
 
   return (
-    <section id="projects" className="py-24 bg-gradient-to-r from-blue-400 to-indigo-400 dark:from-gray-800 dark:to-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white dark:text-white mb-4">
-            Casos de éxito empresarial
-          </h2>
-          <p className="text-xl text-gray-200 dark:text-gray-300 max-w-3xl mx-auto">
-            Empresas reales que han transformado su presencia digital y multiplicado sus ventas.
-            Conoce cómo puedo ayudar a tu negocio a lograr resultados similares.
-          </p>
+    <section id="projects" className="section bg-ink-950 text-white dark:bg-ink-900">
+      <div className="wrap">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="t-h2 text-white">Casos de éxito empresarial</h2>
+            <p className="mt-6 text-lg leading-relaxed text-ink-200 sm:text-xl">
+              Empresas reales que han transformado su presencia digital y multiplicado sus ventas.
+              Conoce cómo puedo ayudar a tu negocio a lograr resultados similares.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos">
+            {categories.map((category) => {
+              const active = activeCategory === category.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => setActiveCategory(category.id)}
+                  aria-pressed={active}
+                  className={`rounded-full px-5 py-2.5 text-[0.95rem] font-semibold transition-colors ${
+                    active
+                      ? 'bg-white text-ink-900'
+                      : 'text-ink-200 ring-1 ring-ink-600 hover:bg-ink-800 hover:text-white'
+                  }`}
+                >
+                  {category.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((category) => (
-            <button
-              key={category.id}
-              onClick={() => setActiveCategory(category.id)}
-              className={`px-6 py-3 rounded-full transition-all duration-200 ${activeCategory === category.id
-                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg'
-                  : 'bg-white dark:bg-navy-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-navy-600'
-                }`}
-            >
-              {category.label}
-            </button>
-          ))}
-        </div>
+        {showFeatured && (
+          <article className="mt-14 grid overflow-hidden rounded-4xl bg-white text-ink-900 lg:grid-cols-12">
+            <div className="relative aspect-[16/10] lg:col-span-7 lg:aspect-auto">
+              <img
+                src={featuredProject.image}
+                alt={featuredProject.title}
+                className="absolute inset-0 h-full w-full object-cover object-left-top"
+                loading="lazy"
+              />
+              <span className="absolute left-5 top-5 rounded-full bg-marigold-400 px-3.5 py-1.5 text-sm font-semibold text-ink-900">
+                Caso de éxito destacado
+              </span>
+            </div>
+            <div className="flex flex-col p-8 sm:p-10 lg:col-span-5 lg:p-12">
+              <h3 className="font-display text-3xl font-bold leading-tight tracking-tight text-ink-900 sm:text-4xl">
+                {featuredProject.title}
+              </h3>
+              <p className="mt-4 text-ink-600">{featuredProject.description}</p>
 
-        {/* Featured Project */}
-        {featuredProject && activeCategory === 'todos' && (
-          <div className="mb-16">
-            <div className="transition duration-700 ease-out hover:scale-105 bg-white dark:bg-navy-900 rounded-2xl overflow-hidden shadow-2xl shadow-blue-200 hover:shadow-blue-300 dark:shadow-blue-950 dark:hover:shadow-blue-900 hover:shadow-2xl transition-all duration-300">
-              <div className="grid lg:grid-cols-2 gap-0">
-                <div className="relative h-64 lg:h-auto">
-                  <img
-                    src={featuredProject.image}
-                    alt={featuredProject.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-medium rounded-full">
-                      Caso de éxito destacado
-                    </span>
-                  </div>
+              <dl className="mt-8 space-y-5 border-t border-ink-100 pt-6">
+                <div>
+                  <dt className="text-sm text-ink-500">Mi rol:</dt>
+                  <dd className="mt-0.5 font-semibold">{featuredProject.role}</dd>
                 </div>
-                <div className="p-8 lg:p-12 flex flex-col justify-center">
-                  <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white mb-4">
-                    {featuredProject.title}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
-                    {featuredProject.description}
-                  </p>
-
-                  <div className="space-y-4 mb-8">
-                    <div>
-                      <span className="text-sm font-medium text-gray-500 dark:text-gray-400">Mi rol:</span>
-                      <p className="text-gray-900 dark:text-white">{featuredProject.role}</p>
-                    </div>
-                    <div>
-                      <span className="text-sm font-medium text-gray-500 dark:text-gray-400">Resultados obtenidos:</span>
-                      <p className="text-gray-900 dark:text-white">{featuredProject.results}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2 mb-8">
-                    {featuredProject.technologies.map((tech, index) => (
-                      <span
-                        key={index}
-                        className="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm rounded-full"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex gap-4">
-                    <a
-                      href={featuredProject.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className=" flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      Ver caso de éxito
-                    </a>
-                    <a
-                      href={featuredProject.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-6 py-3 bg-white dark:bg-navy-800 border-2 border-gray-300  dark:border-navy-600 text-gray-900 dark:text-white rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-all duration-200"
-                    >
-                      <Github className="w-4 h-4" />
-                      Detalles técnicos
-                    </a>
-                  </div>
+                <div>
+                  <dt className="text-sm text-ink-500">Resultados obtenidos:</dt>
+                  <dd className="mt-0.5 font-semibold">{featuredProject.results}</dd>
                 </div>
+              </dl>
+
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {featuredProject.technologies.map((tech) => (
+                  <li key={tech} className="rounded-full bg-mist px-3 py-1 text-sm text-ink-700">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-auto flex flex-wrap gap-3 pt-10">
+                <a href={featuredProject.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  Ver caso de éxito
+                </a>
+                <a
+                  href={featuredProject.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn border border-ink-200 text-ink-900 hover:border-ink-900"
+                >
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                  Detalles técnicos
+                </a>
               </div>
             </div>
-          </div>
+          </article>
         )}
 
-        {/* Regular Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.filter(project => !project.featured).map((project) => (
-            <div
-              key={project.id}
-              className="transition duration-300 ease-out hover:scale-105 dark:hover:shadow-blue-900 dark:shadow-blue-950 bg-white dark:bg-navy-900 rounded-2xl overflow-hidden shadow-lg shadow-blue-200 hover:shadow-xl hover:shadow-blue-200 transition-all duration-300 group"
-            >
-              <div className="relative h-48 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-4 group-hover:translate-y-0">
-                  <div className="flex gap-2">
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1 px-3 py-1 bg-white/90 text-gray-900 rounded-lg text-sm font-medium hover:bg-white transition-colors duration-200"
-                    >
-                      <ExternalLink className="w-3 h-3" />
-                      Ver
-                    </a>
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1 px-3 py-1 bg-white/90 text-gray-900 rounded-lg text-sm font-medium hover:bg-white transition-colors duration-200"
-                    >
-                      <Github className="w-3 h-3" />
-                      Código
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                  {project.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-2">
-                  {project.description}
+        {gridProjects.length > 0 ? (
+          <div className="mt-8 grid gap-x-6 gap-y-14 pt-6 md:grid-cols-2 lg:grid-cols-3">
+            {gridProjects.map((project) => (
+              <article key={project.title} className="flex flex-col">
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block overflow-hidden rounded-3xl bg-ink-800 ring-1 ring-ink-700"
+                  aria-label={`Ver ${project.title}`}
+                >
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                </a>
+                <h3 className="mt-6 text-2xl font-semibold tracking-tight text-white">{project.title}</h3>
+                <p className="mt-2 text-ink-200">{project.description}</p>
+                <p className="mt-4 text-sm text-ink-300">
+                  <span className="font-semibold text-white">Resultados: </span>
+                  {project.results}
                 </p>
-
-                <div className="space-y-3 mb-4">
-                  <div>
-                    <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
-                      Resultados:
-                    </span>
-                    <p className="text-sm text-gray-900 dark:text-white line-clamp-2">{project.results}</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-1 mb-4">
-                  {project.technologies.slice(0, 3).map((tech, index) => (
-                    <span
-                      key={index}
-                      className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs rounded"
-                    >
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {project.technologies.map((tech) => (
+                    <li key={tech} className="rounded-full px-2.5 py-0.5 text-xs text-ink-200 ring-1 ring-ink-600">
                       {tech}
-                    </span>
+                    </li>
                   ))}
-                  {project.technologies.length > 3 && (
-                    <span className="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs rounded">
-                      +{project.technologies.length - 3}
-                    </span>
-                  )}
+                </ul>
+                <div className="mt-auto flex gap-5 pt-5 text-sm font-semibold">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-cobalt-300 underline-offset-4 hover:underline"
+                  >
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    Ver
+                  </a>
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-cobalt-300 underline-offset-4 hover:underline"
+                  >
+                    <Github className="h-4 w-4" aria-hidden="true" />
+                    Código
+                  </a>
                 </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-14 rounded-3xl p-10 text-center text-ink-200 ring-1 ring-ink-700">
+            Aún no hay proyectos publicados en esta categoría. Mira los de “Todos” mientras tanto.
+          </p>
+        )}
 
-                {/* <button className="flex items-center gap-2 text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 font-medium text-sm transition-colors duration-200 group">
-                  Ver caso completo
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                </button> */}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center mt-12">
-          <a
-            href="#contact"
-            className="transition duration-300 ease-out hover:scale-105 inline-flex items-center gap-2 px-8 py-4 bg-white dark:bg-navy-800 text-gray-900 dark:text-white border-2 border-gray-300 dark:border-navy-600 rounded-lg hover:border-blue-500 dark:hover:border-blue-400 transition-all duration-200 font-medium"
-          >
-            <Heart className="w-5 h-5" />
+        <div className="mt-20 flex justify-center">
+          <a href="#contact" className="btn-light px-7 py-4">
+            <Heart className="h-5 w-5 text-cobalt-600" aria-hidden="true" />
             ¿Listo para transformar tu negocio?
           </a>
         </div>
