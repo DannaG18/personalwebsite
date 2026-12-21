@@ -48,12 +48,6 @@
   ::selection {
     @apply bg-electric-500 text-white;
   }
-
-  /* Ocultar el cursor nativo solo cuando el cursor propio está activo */
-  html.has-cursor,
-  html.has-cursor * {
-    cursor: none !important;
-  }
 }
 
 @layer components {
