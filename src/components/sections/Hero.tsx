@@ -68,12 +68,12 @@ export const Hero: React.FC = () => {
             <p className="mt-6 font-serif text-2xl italic text-white sm:text-[1.7rem]">
               Todo adaptado a cómo funciona tu negocio.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href="#contact" className="btn-primary" data-magnetic="0.25">
+            <div className="cta-row mt-10">
+              <a href="#contact" className="btn-primary btn-lg" data-magnetic="0.25">
                 Pide tu diagnóstico gratuito
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a href="#packages" className="btn-ghost" data-magnetic="0.25">
+              <a href="#packages" className="btn-ghost btn-lg" data-magnetic="0.25">
                 Ver paquetes
               </a>
             </div>

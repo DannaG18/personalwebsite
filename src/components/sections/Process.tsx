@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { processSteps } from '../../data/digital';
 import { useScrollAnimations } from '../../lib/useScrollAnimations';
 import { gsap, prefersReducedMotion } from '../../lib/motion';
@@ -28,6 +29,12 @@ export const Process: React.FC = () => {
           <div className="lg:sticky lg:top-32">
             <h2 className="t-h2 !text-[clamp(2.4rem,4.4vw,4.4rem)]" data-split>Cómo trabajamos</h2>
             <p className="t-lead mt-6" data-fade>Cinco pasos, sin tecnicismos y con fechas claras.</p>
+            <div className="cta-row mt-10" data-fade>
+              <a href="#contact" className="btn-primary btn-lg" data-magnetic="0.25">
+                Empieza con el diagnóstico
+                <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
         <ol

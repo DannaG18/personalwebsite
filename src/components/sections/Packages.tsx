@@ -53,7 +53,7 @@ export const Packages: React.FC = () => {
                 <a
                   href="#contact"
                   onClick={() => choosePackage(`Paquete ${pkg.name}`)}
-                  className={`${pkg.featured ? 'btn-primary' : 'btn-white'} mt-10 w-full`}
+                  className={`${pkg.featured ? 'btn-primary' : 'btn-ghost'} btn-lg mt-10 w-full`}
                   data-magnetic="0.2"
                 >
                   Quiero este paquete

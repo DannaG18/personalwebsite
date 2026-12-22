@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react';
-import { Check } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { areas } from '../../data/digital';
 import { GlowCard } from '../ui/GlowCard';
 import { useScrollAnimations } from '../../lib/useScrollAnimations';
@@ -42,9 +42,13 @@ export const Areas: React.FC = () => {
         <div className="pointer-events-none absolute -right-40 top-1/4 h-[40rem] w-[40rem] rounded-full bg-electric-600/20 blur-[140px]" aria-hidden="true" />
         <div className="wrap flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="t-h2 max-w-3xl" data-split>Lo que hacemos</h2>
-          <p className="t-lead max-w-md" data-fade>
-            Cuatro áreas que puedes contratar por separado o combinar en un paquete.
-          </p>
+          <div className="max-w-md" data-fade>
+            <p className="t-lead">Cuatro áreas que puedes contratar por separado o combinar en un paquete.</p>
+            <a href="#packages" className="btn-ghost mt-6" data-magnetic="0.25">
+              Ver paquetes
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div

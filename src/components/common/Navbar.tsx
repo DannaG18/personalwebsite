@@ -75,8 +75,8 @@ export const Navbar: React.FC = () => {
           </ul>
 
           <div className="flex items-center gap-2">
-            <a href="/#contact" className="btn-white hidden px-6 py-3 sm:inline-flex" data-magnetic="0.35">
-              Contacto
+            <a href="/#contact" className="btn-primary hidden min-h-[3rem] px-6 py-2.5 text-[0.95rem] sm:inline-flex" data-magnetic="0.35">
+              Diagnóstico gratuito
             </a>
             <button
               onClick={() => setIsOpen(!isOpen)}

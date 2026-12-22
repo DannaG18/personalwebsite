@@ -4,6 +4,7 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { areas, extraPackages, industries, industryPages, packages } from '../data/digital';
 import { SilkBackground } from '../components/motion/SilkBackground';
 import { GlowCard } from '../components/ui/GlowCard';
+import { CtaBand } from '../components/ui/CtaBand';
 import { useScrollAnimations } from '../lib/useScrollAnimations';
 import { choosePackage } from '../lib/choosePackage';
 
@@ -56,9 +57,9 @@ export const IndustryPage: React.FC = () => {
 
           <div className="mt-10 max-w-2xl" data-fade="intro" data-delay="0.3">
             <p className="text-lg leading-relaxed text-ice/80 sm:text-xl">{page.intro}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link to="/#contact" className="btn-primary" data-magnetic="0.25">Pide tu diagnóstico gratuito</Link>
-              <a href="#recomendado" className="btn-ghost" data-magnetic="0.25">Ver paquete recomendado</a>
+            <div className="cta-row mt-10">
+              <Link to="/#contact" className="btn-primary btn-lg" data-magnetic="0.25">Pide tu diagnóstico gratuito</Link>
+              <a href="#recomendado" className="btn-ghost btn-lg" data-magnetic="0.25">Ver paquete recomendado</a>
             </div>
           </div>
         </div>
@@ -125,12 +126,12 @@ export const IndustryPage: React.FC = () => {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-10 flex flex-col gap-3 sm:flex-row lg:mt-auto lg:pt-10">
-                  <Link to="/#contact" onClick={() => choosePackage(packageTitle)} className="btn-primary" data-magnetic="0.25">
+                <div className="cta-row mt-10 lg:mt-auto lg:pt-10">
+                  <Link to="/#contact" onClick={() => choosePackage(packageTitle)} className="btn-primary btn-lg" data-magnetic="0.25">
                     Quiero este paquete
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
-                  <Link to="/#packages" className="btn-ghost" data-magnetic="0.25">Ver todos los paquetes</Link>
+                  <Link to="/#packages" className="btn-ghost btn-lg" data-magnetic="0.25">Ver todos los paquetes</Link>
                 </div>
               </div>
             </div>
@@ -142,18 +143,10 @@ export const IndustryPage: React.FC = () => {
       {/* Cierre */}
       <section className="pb-28 sm:pb-36">
         <div className="wrap">
-          <div className="flex flex-col items-start justify-between gap-8 border-t border-line pt-14 lg:flex-row lg:items-end" data-fade>
-            <div>
-              <h2 className="t-h2 max-w-3xl">¿Tu caso es diferente?</h2>
-              <p className="mt-5 max-w-xl text-lg text-mute">
-                Cuéntanos cómo trabajas hoy y diseñamos la solución para tu negocio, sin plantillas.
-              </p>
-            </div>
-            <Link to="/#contact" className="btn-white shrink-0" data-magnetic="0.25">
-              Pide tu diagnóstico gratuito
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+          <CtaBand
+            title="¿Tu caso es diferente?"
+            text="Cuéntanos cómo trabajas hoy y diseñamos la solución para tu negocio, sin plantillas."
+          />
         </div>
       </section>
     </div>

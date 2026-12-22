@@ -167,9 +167,9 @@ export const ServicePage: React.FC<ServicePageProps> = ({
           <div className="mt-12 grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7" data-fade="intro" data-delay="0.3">
               <p className="text-lg leading-relaxed text-ice/80 sm:text-xl">{intro}</p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href="#servicios" className="btn-primary" data-magnetic="0.25">{primaryCtaText}</a>
-                <Link to="/#contact" className="btn-ghost" data-magnetic="0.25">Consulta Gratuita</Link>
+              <div className="cta-row mt-10">
+                <a href="#servicios" className="btn-primary btn-lg" data-magnetic="0.25">{primaryCtaText}</a>
+                <Link to="/#contact" className="btn-ghost btn-lg" data-magnetic="0.25">Consulta Gratuita</Link>
               </div>
             </div>
 
@@ -226,7 +226,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                     <h3 className="mt-9 text-sm font-medium text-electric-300">Lo que incluye:</h3>
                     <FeatureList features={service.features} />
 
-                    <Link to="/#contact" className="btn-white mt-10" data-magnetic="0.25">
+                    <Link to="/#contact" className="btn-primary btn-lg mt-10" data-magnetic="0.25">
                       {service.ctaText}
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
@@ -264,8 +264,8 @@ export const ServicePage: React.FC<ServicePageProps> = ({
             <div className="pointer-events-none absolute -bottom-32 left-1/4 h-80 w-80 rounded-full bg-night-900/50 blur-[100px]" aria-hidden="true" />
             <h2 className="t-h2 relative max-w-4xl" data-split>{finalTitle}</h2>
             <p className="relative mt-6 max-w-2xl text-lg text-white/80">{finalText}</p>
-            <div className="relative mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link to="/#contact" className="btn-white" data-magnetic="0.25">
+            <div className="cta-row relative mt-10">
+              <Link to="/#contact" className="btn-white btn-lg" data-magnetic="0.25">
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 Solicitar Consulta Gratuita
               </Link>
@@ -273,7 +273,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
                 href={`https://wa.me/573182010789?text=${encodeURIComponent(whatsappText)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn border border-white/40 text-white hover:bg-white/10"
+                className="btn btn-lg border border-white/50 text-white hover:bg-white/10"
                 data-magnetic="0.25"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />

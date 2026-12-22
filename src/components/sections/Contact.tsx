@@ -291,7 +291,7 @@ export const Contact: React.FC = () => {
               </div>
 
               <div className="sm:col-span-2">
-                <button type="submit" disabled={status === "sending"} className="btn-primary w-full py-5 disabled:opacity-60">
+                <button type="submit" disabled={status === "sending"} className="btn-primary btn-lg w-full disabled:opacity-60">
                   <Send className="h-5 w-5" aria-hidden="true" />
                   {status === "sending" ? "Enviando…" : "Solicitar diagnóstico gratuito"}
                 </button>
@@ -373,7 +373,7 @@ export const Contact: React.FC = () => {
                 href="https://wa.me/573182010789?text=Hola Danna, necesito ayuda con desarrollo web para mi negocio"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-white relative mt-8 self-start"
+                className="btn-white btn-lg relative mt-8 self-start"
                 data-magnetic="0.3"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />

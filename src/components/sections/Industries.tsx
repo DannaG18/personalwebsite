@@ -85,10 +85,15 @@ export const Industries: React.FC = () => {
                     </li>
                   ))}
                 </ul>
-                <Link to={current.link} className="btn-ghost mt-8" data-panel-item data-magnetic="0.25">
-                  {current.id === 'bodas' ? 'Ver opciones para bodas' : `Ver solución para ${current.label.toLowerCase()}`}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <div className="mt-10 flex flex-col gap-3" data-panel-item>
+                  <a href="#contact" className="btn-primary w-full" data-magnetic="0.15">
+                    Pide tu diagnóstico gratuito
+                  </a>
+                  <Link to={current.link} className="btn-ghost w-full" data-magnetic="0.15">
+                    {current.id === 'bodas' ? 'Ver opciones para bodas' : `Ver solución para ${current.label.toLowerCase()}`}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
           ) : (
@@ -101,7 +106,7 @@ export const Industries: React.FC = () => {
                   Cuéntanos cómo trabajas hoy y diseñamos una solución para tu caso, sin plantillas.
                 </p>
               </div>
-              <a href="#contact" className="btn-primary shrink-0" data-panel-item data-magnetic="0.25">
+              <a href="#contact" className="btn-primary btn-lg shrink-0" data-panel-item data-magnetic="0.25">
                 Pide tu diagnóstico gratuito
               </a>
             </div>

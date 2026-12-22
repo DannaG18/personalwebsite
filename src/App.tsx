@@ -3,6 +3,7 @@ import { IndustryPage } from './pages/IndustryPage';
 import { Loader } from './components/motion/Loader';
 import { Cursor } from './components/motion/Cursor';
 import { PageTransition } from './components/motion/PageTransition';
+import { FloatingCta } from './components/ui/FloatingCta';
 import { Marquee } from './components/motion/Marquee';
 import { Problems } from './components/sections/Problems';
 import { Areas } from './components/sections/Areas';
@@ -26,6 +27,7 @@ function App() {
       <Loader />
       <Cursor />
       <PageTransition />
+      <FloatingCta />
       <div className="min-h-screen">
         <Navbar />
         <main>

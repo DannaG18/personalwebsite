@@ -96,7 +96,7 @@ export const About: React.FC = () => {
               ))}
             </ul>
 
-            <a href="#contact" className="btn-white mt-10" data-magnetic="0.3" data-fade>
+            <a href="#contact" className="btn-primary btn-lg mt-10" data-magnetic="0.3" data-fade>
               Trabajemos juntos
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>

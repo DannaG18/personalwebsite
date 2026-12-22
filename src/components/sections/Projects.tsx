@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Github, Heart } from 'lucide-react';
+import { ArrowUpRight, Github } from 'lucide-react';
+import { CtaBand } from '../ui/CtaBand';
 import { useScrollAnimations } from '../../lib/useScrollAnimations';
 import { gsap, prefersReducedMotion } from '../../lib/motion';
 
@@ -251,11 +252,11 @@ export const Projects: React.FC = () => {
           </p>
         )}
 
-        <div className="mt-16 flex justify-center" data-fade>
-          <a href="#contact" className="btn-ghost px-8 py-5 text-base" data-magnetic="0.3">
-            <Heart className="h-5 w-5" aria-hidden="true" />
-            Pide tu diagnóstico gratuito
-          </a>
+        <div className="mt-20">
+          <CtaBand
+            title="¿Quieres algo así para tu negocio?"
+            text="Cuéntanos cómo trabajas hoy y te proponemos una solución a tu medida, sin compromiso."
+          />
         </div>
       </div>
     </section>

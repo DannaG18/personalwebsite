@@ -83,21 +83,33 @@
     @apply text-lg leading-relaxed text-mute sm:text-xl;
   }
 
-  /* Botones */
+  /* Botones: dos niveles
+     - btn-primary: la acción principal (diagnóstico, elegir paquete). Azul y con brillo.
+     - btn-ghost:   acciones secundarias (ver paquetes, navegar). Contorno visible.
+     - btn-white:   acción principal sobre fondos azules. */
   .btn {
-    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-7 py-4 text-[0.95rem] font-medium transition-colors duration-300;
+    @apply relative inline-flex min-h-[3.5rem] items-center justify-center gap-3 overflow-hidden whitespace-nowrap rounded-full px-7 py-4 text-base font-medium sm:px-8 transition-[background-color,border-color,box-shadow,transform] duration-300 active:scale-[0.98];
+  }
+
+  .btn-lg {
+    @apply min-h-[4rem] px-6 sm:px-9 sm:text-[1.0625rem];
   }
 
   .btn-primary {
-    @apply btn bg-electric-500 text-white shadow-[0_0_40px_-8px_rgba(74,116,255,0.7)] hover:bg-electric-400;
+    @apply btn bg-electric-500 text-white shadow-[0_10px_40px_-10px_rgba(74,116,255,0.9)] hover:bg-electric-400 hover:shadow-[0_14px_50px_-8px_rgba(74,116,255,1)];
   }
 
   .btn-ghost {
-    @apply btn border border-line bg-white/[0.03] text-white backdrop-blur-md hover:border-white/40 hover:bg-white/[0.07];
+    @apply btn border border-white/25 bg-white/[0.06] text-white backdrop-blur-md hover:border-white/60 hover:bg-white/[0.12];
   }
 
   .btn-white {
-    @apply btn bg-white text-night-900 hover:bg-ice;
+    @apply btn bg-white text-night-900 shadow-[0_10px_40px_-12px_rgba(255,255,255,0.5)] hover:bg-ice;
+  }
+
+  /* Grupo de botones: apilados en móvil (ancho completo), en fila desde sm */
+  .cta-row {
+    @apply flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center [&>*]:w-full sm:[&>*]:w-auto;
   }
 
   /* Superficies de vidrio */
