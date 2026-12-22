@@ -30,18 +30,18 @@ const education = [
     description: 'En curso',
   },
   {
-    icon: <Award className="h-5 w-5" />,
-    title: 'Técnico Laboral en Programación de Software',
-    institution: 'Campuslands',
-    year: '2024',
-    description: 'Formación en desarrollo Web Full Stack, bases de datos y metodologías ágiles',
-  },
-  {
     icon: <BookOpen className="h-5 w-5" />,
     title: 'Certificaciones Tecnológicas',
     institution: 'IBM, Microsoft, Cisco, Udemy',
     year: '2025',
     description: 'Certificaciones en IA, Ciberseguridad, Análisis de Datos, Inglés y más',
+  },
+  {
+    icon: <Award className="h-5 w-5" />,
+    title: 'Técnico Laboral en Programación de Software',
+    institution: 'Campuslands',
+    year: '2024',
+    description: 'Formación en desarrollo Web Full Stack, bases de datos y metodologías ágiles',
   },
 ];
 
