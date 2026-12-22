@@ -64,7 +64,7 @@ export const Packages: React.FC = () => {
           ))}
         </div>
 
-        <ul className="mt-4 grid gap-px overflow-hidden rounded-4xl border border-line bg-line md:grid-cols-3" data-fade>
+        <ul className="mt-4 grid gap-px overflow-hidden rounded-4xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4" data-fade>
           {extraPackages.map((pkg) => (
             <li key={pkg.id} className="bg-night-900">
               <a

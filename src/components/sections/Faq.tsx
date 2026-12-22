@@ -11,7 +11,7 @@ export const Faq: React.FC = () => {
   return (
     <section ref={ref} id="faq" className="section">
       <div className="wrap grid gap-12 lg:grid-cols-12">
-        <h2 className="t-h2 lg:col-span-4" data-split>Preguntas frecuentes</h2>
+        <h2 className="t-h2 !text-[clamp(2.4rem,4.4vw,4.4rem)] lg:col-span-4" data-split>Preguntas frecuentes</h2>
         <ul className="border-t border-line lg:col-span-7 lg:col-start-6">
           {faqs.map((item, i) => {
             const isOpen = open === i;

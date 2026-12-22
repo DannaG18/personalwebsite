@@ -23,6 +23,13 @@ const values = [
 
 const education = [
   {
+    icon: <BookOpen className="h-5 w-5" />,
+    title: 'Ingeniería de Sistemas y Computación',
+    institution: 'Universidad de los Andes',
+    year: '2026',
+    description: 'En curso',
+  },
+  {
     icon: <Award className="h-5 w-5" />,
     title: 'Técnico Laboral en Programación de Software',
     institution: 'Campuslands',
@@ -67,7 +74,7 @@ export const About: React.FC = () => {
             <h3 className="text-sm font-medium text-electric-300" data-fade>Fundado por Danna Alvarez</h3>
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-ice/80" data-stagger>
               <p>
-                Soy desarrolladora de software y trabajo con emprendimientos que están listos para dar el siguiente paso: tener una presencia digital que no solo se vea bien, sino que conecte, funcione y genere resultados.
+                Soy desarrolladora de software y, desde 2026, estudio Ingeniería de Sistemas y Computación en la Universidad de los Andes. Trabajo con emprendimientos que están listos para dar el siguiente paso: tener una presencia digital que no solo se vea bien, sino que conecte, funcione y genere resultados.
               </p>
               <p>
                 Me involucro en cada proyecto para entenderlo de verdad. Me gusta cuidar cada detalle, combinar lógica con creatividad y encontrar soluciones que se adapten a lo que cada negocio necesita.

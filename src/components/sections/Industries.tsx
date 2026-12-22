@@ -39,7 +39,7 @@ export const Industries: React.FC = () => {
           </p>
         </div>
 
-        <div className="no-scrollbar -mx-5 mt-12 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Tipo de negocio" data-fade>
+        <div className="no-scrollbar -mx-5 mt-12 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Tipo de negocio o evento" data-fade>
           {tabs.map((tab) => {
             const selected = tab.id === active;
             return (
@@ -86,7 +86,7 @@ export const Industries: React.FC = () => {
                   ))}
                 </ul>
                 <Link to={current.link} className="btn-ghost mt-8" data-panel-item data-magnetic="0.25">
-                  Ver soluciones para {current.label.toLowerCase()}
+                  {current.id === 'bodas' ? 'Ver opciones para bodas' : `Ver solución para ${current.label.toLowerCase()}`}
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>

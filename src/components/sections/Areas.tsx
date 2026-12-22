@@ -55,15 +55,15 @@ export const Areas: React.FC = () => {
             <GlowCard
               as="article"
               key={area.id}
-              className="w-[85vw] max-w-[30rem] shrink-0 snap-start p-8 sm:w-[30rem] sm:p-10 lg:h-[min(34rem,68vh)]"
+              className="w-[85vw] max-w-[30rem] shrink-0 snap-start p-8 sm:w-[26rem] sm:p-10 lg:min-h-[min(30rem,62vh)]"
             >
               <div className="flex h-full flex-col">
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-electric-500 text-white shadow-[0_0_30px_-6px_rgba(74,116,255,0.8)]">
                   {area.icon}
                 </span>
-                <h3 className="mt-10 text-[2rem] font-medium leading-tight tracking-tight sm:text-[2.4rem]">{area.title}</h3>
+                <h3 className="mt-10 text-[2rem] font-medium leading-tight tracking-tight sm:text-[2.2rem]">{area.title}</h3>
                 <p className="mt-3 font-serif text-xl italic text-electric-300 sm:text-2xl">{area.promise}</p>
-                <ul className="mt-auto space-y-2.5 border-t border-line pt-6">
+                <ul className="mt-auto space-y-2.5 border-t border-line pt-6 lg:mt-12">
                   {area.includes.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-ice/85">
                       <Check className="mt-1 h-4 w-4 shrink-0 text-electric-400" aria-hidden="true" />

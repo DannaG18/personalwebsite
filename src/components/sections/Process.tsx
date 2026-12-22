@@ -26,7 +26,7 @@ export const Process: React.FC = () => {
       <div className="wrap grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <h2 className="t-h2" data-split>Cómo trabajamos</h2>
+            <h2 className="t-h2 !text-[clamp(2.4rem,4.4vw,4.4rem)]" data-split>Cómo trabajamos</h2>
             <p className="t-lead mt-6" data-fade>Cinco pasos, sin tecnicismos y con fechas claras.</p>
           </div>
         </div>

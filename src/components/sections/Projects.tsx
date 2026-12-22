@@ -181,10 +181,10 @@ export const Projects: React.FC = () => {
               <div
                 key={project.title}
                 data-stack-card
-                className="mb-6 md:sticky md:mb-[12vh]"
-                style={{ top: `calc(6.5rem + ${i * 1.25}rem)` }}
+                className="mb-6 [@media(min-width:768px)_and_(min-height:700px)]:sticky md:mb-[10vh]"
+                style={{ top: `calc(5.5rem + ${i * 0.75}rem)` }}
               >
-                <article className="grid origin-top overflow-hidden rounded-5xl border border-line bg-night-850 lg:min-h-[34rem] lg:grid-cols-12">
+                <article className="grid origin-top overflow-hidden rounded-5xl border border-line bg-night-850 lg:h-[min(34rem,calc(100vh-8rem))] lg:grid-cols-12">
                   <a
                     href={project.liveUrl}
                     target="_blank"
@@ -208,12 +208,12 @@ export const Projects: React.FC = () => {
                     </span>
                   </a>
 
-                  <div className="flex flex-col p-7 sm:p-10 lg:col-span-5">
-                    <span className="font-serif text-3xl italic text-electric-300">{String(i + 1).padStart(2, '0')}</span>
-                    <h3 className="mt-4 text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{project.title}</h3>
-                    <p className="mt-4 text-mute">{project.description}</p>
+                  <div className="flex flex-col overflow-y-auto p-7 sm:p-9 lg:col-span-5 lg:p-8 xl:p-10">
+                    <span className="font-serif text-2xl italic text-electric-300">{String(i + 1).padStart(2, '0')}</span>
+                    <h3 className="mt-3 text-2xl font-medium leading-tight tracking-tight xl:text-3xl">{project.title}</h3>
+                    <p className="mt-3 text-[0.95rem] text-mute">{project.description}</p>
 
-                    <dl className="mt-8 space-y-4 border-t border-line pt-6 text-[0.95rem]">
+                    <dl className="mt-5 grid gap-3 border-t border-line pt-5 text-[0.9rem] xl:grid-cols-2">
                       <div>
                         <dt className="text-mute">Mi rol:</dt>
                         <dd className="mt-0.5 text-white">{project.role}</dd>
@@ -224,18 +224,18 @@ export const Projects: React.FC = () => {
                       </div>
                     </dl>
 
-                    <ul className="mt-6 flex flex-wrap gap-1.5">
+                    <ul className="mt-5 flex flex-wrap gap-1.5">
                       {project.technologies.map((tech) => (
                         <li key={tech} className="chip text-xs">{tech}</li>
                       ))}
                     </ul>
 
-                    <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-white px-6 py-3" data-magnetic="0.25">
+                    <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-white px-5 py-2.5" data-magnetic="0.25">
                         Ver proyecto
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </a>
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost px-6 py-3">
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost px-5 py-2.5">
                         <Github className="h-4 w-4" aria-hidden="true" />
                         {project.featured ? 'Detalles técnicos' : 'Código'}
                       </a>
