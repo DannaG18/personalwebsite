@@ -150,7 +150,7 @@ export const WeddingServices: React.FC = () => {
 
   return (
     <ServicePage
-      pageTitle='Páginas Web para Bodas - Invitaciones Digitales | Danna Álvarez'
+      pageTitle='Bodas y eventos | Danna Alvarez'
       breadcrumb='Páginas Web para Bodas'
       badgeIcon={<Heart />}
       badgeText='Especialistas en Bodas Digitales'
