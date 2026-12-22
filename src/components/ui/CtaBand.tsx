@@ -25,7 +25,7 @@ export const CtaBand: React.FC<CtaBandProps> = ({
         <p className="mt-5 max-w-xl text-lg text-white/85">{text}</p>
       </div>
       <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">
-        <Link to="/#contact" className="btn-primary btn-lg w-full sm:w-auto" data-magnetic="0.2">
+        <Link to="/#contact" className="btn-white btn-lg w-full sm:w-auto" data-magnetic="0.2">
           Pide tu diagnóstico gratuito
           <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
         </Link>

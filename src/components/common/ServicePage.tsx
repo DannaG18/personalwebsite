@@ -265,7 +265,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({
             <h2 className="t-h2 relative max-w-4xl" data-split>{finalTitle}</h2>
             <p className="relative mt-6 max-w-2xl text-lg text-white/80">{finalText}</p>
             <div className="cta-row relative mt-10">
-              <Link to="/#contact" className="btn-primary btn-lg" data-magnetic="0.25">
+              <Link to="/#contact" className="btn-white btn-lg" data-magnetic="0.25">
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 Solicitar Consulta Gratuita
               </Link>
