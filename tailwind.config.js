@@ -3,10 +3,6 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      screens: {
-        // Escritorio con altura suficiente para fijar secciones con scroll horizontal
-        pin: { raw: '(min-width: 1024px) and (min-height: 820px)' },
-      },
       colors: {
         // Azul noche: fondos y superficies
         night: {

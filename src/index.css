@@ -84,9 +84,9 @@
   }
 
   /* Botones: dos niveles
-     - btn-primary: la acción principal (diagnóstico, elegir paquete). Azul eléctrico brillante con halo.
-     - btn-ghost:   acciones secundarias (ver paquetes, navegar). Azul translúcido con borde azul.
-     - btn-white:   acción secundaria sobre fondos azules. */
+     - btn-primary: la acción principal (diagnóstico, elegir paquete). Azul y con brillo.
+     - btn-ghost:   acciones secundarias (ver paquetes, navegar). Contorno visible.
+     - btn-white:   acción principal sobre fondos azules. */
   .btn {
     @apply relative inline-flex min-h-[3.5rem] items-center justify-center gap-3 overflow-hidden whitespace-nowrap rounded-full px-7 py-4 text-base font-medium sm:px-8 transition-[background-color,border-color,box-shadow,transform] duration-300 active:scale-[0.98];
   }
@@ -96,11 +96,11 @@
   }
 
   .btn-primary {
-    @apply btn bg-gradient-to-r from-electric-400 to-electric-600 font-semibold text-white shadow-[0_0_0_1px_rgba(157,182,255,0.35),0_12px_44px_-8px_rgba(74,116,255,1)] hover:from-electric-300 hover:to-electric-500 hover:shadow-[0_0_0_1px_rgba(157,182,255,0.6),0_16px_56px_-6px_rgba(74,116,255,1)];
+    @apply btn bg-electric-500 text-white shadow-[0_10px_40px_-10px_rgba(74,116,255,0.9)] hover:bg-electric-400 hover:shadow-[0_14px_50px_-8px_rgba(74,116,255,1)];
   }
 
   .btn-ghost {
-    @apply btn border border-electric-400/70 bg-electric-500/20 text-white backdrop-blur-md hover:border-electric-300 hover:bg-electric-500/35;
+    @apply btn border border-white/25 bg-white/[0.06] text-white backdrop-blur-md hover:border-white/60 hover:bg-white/[0.12];
   }
 
   .btn-white {
