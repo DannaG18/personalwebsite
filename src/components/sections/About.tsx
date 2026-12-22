@@ -3,6 +3,14 @@ import { ArrowUpRight, Award, BookOpen, Heart, Lightbulb, Target } from 'lucide-
 import { GlowCard } from '../ui/GlowCard';
 import { useScrollAnimations } from '../../lib/useScrollAnimations';
 
+// Fotos del día a día de trabajo
+const workPhotos = [
+  { src: '/photo-gallery/grid6.jpeg', alt: 'Portátil con código en desarrollo' },
+  { src: '/photo-gallery/grid9.jpeg', alt: 'Demostración de un proyecto en un evento de tecnología' },
+  { src: '/photo-gallery/grid2.jpeg', alt: 'Código en una pantalla grande' },
+  { src: '/photo-gallery/grid1.jpeg', alt: 'Espacio de trabajo con portátil y teclado' },
+];
+
 const values = [
   {
     icon: <Heart className="h-5 w-5" />,
@@ -101,7 +109,15 @@ export const About: React.FC = () => {
           </div>
         </div>
 
-        <ul className="mt-28 grid gap-4 md:grid-cols-3" data-stagger>
+        <ul className="mt-24 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" aria-label="Nuestro día a día" data-stagger>
+          {workPhotos.map((photo) => (
+            <li key={photo.src} className="overflow-hidden rounded-4xl bg-night-800">
+              <img src={photo.src} alt={photo.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+            </li>
+          ))}
+        </ul>
+
+        <ul className="mt-4 grid gap-4 md:grid-cols-3" data-stagger>
           {values.map((value) => (
             <GlowCard as="li" key={value.title} className="p-8 sm:p-10">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-electric-500/15 text-electric-300 ring-1 ring-electric-400/30" aria-hidden="true">
