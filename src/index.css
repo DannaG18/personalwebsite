@@ -84,9 +84,9 @@
   }
 
   /* Botones: dos niveles
-     - btn-primary: la acción principal (diagnóstico, elegir paquete). Azul y con brillo.
+     - btn-primary: la acción principal (diagnóstico, elegir paquete). Naranja cálido, contrasta con el azul.
      - btn-ghost:   acciones secundarias (ver paquetes, navegar). Contorno visible.
-     - btn-white:   acción principal sobre fondos azules. */
+     - btn-white:   acción secundaria sobre fondos azules. */
   .btn {
     @apply relative inline-flex min-h-[3.5rem] items-center justify-center gap-3 overflow-hidden whitespace-nowrap rounded-full px-7 py-4 text-base font-medium sm:px-8 transition-[background-color,border-color,box-shadow,transform] duration-300 active:scale-[0.98];
   }
@@ -96,7 +96,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-electric-500 text-white shadow-[0_10px_40px_-10px_rgba(74,116,255,0.9)] hover:bg-electric-400 hover:shadow-[0_14px_50px_-8px_rgba(74,116,255,1)];
+    @apply btn bg-gradient-to-r from-spark-400 to-spark-500 font-semibold text-night-950 shadow-[0_10px_40px_-8px_rgba(255,138,31,0.75)] hover:from-spark-300 hover:to-spark-400 hover:shadow-[0_14px_50px_-6px_rgba(255,138,31,0.95)];
   }
 
   .btn-ghost {

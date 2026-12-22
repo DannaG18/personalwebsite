@@ -4,7 +4,7 @@ import { MessageCircle } from 'lucide-react';
 import { WHATSAPP_URL } from '../../lib/contact';
 
 /**
- * Botón fijo de WhatsApp (y de diagnóstico en celular, donde el menú no lo muestra).
+ * Botón fijo de diagnóstico + WhatsApp.
  * Aparece después de la portada y se oculta cuando el formulario o el footer están a la vista.
  */
 export const FloatingCta: React.FC = () => {
@@ -45,7 +45,7 @@ export const FloatingCta: React.FC = () => {
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-hidden={!show}
     >
-      <Link to="/#contact" className="btn-primary flex-1 shadow-[0_12px_50px_-8px_rgba(74,116,255,0.95)] sm:hidden" tabIndex={show ? 0 : -1}>
+      <Link to="/#contact" className="btn-primary flex-1 sm:flex-none" tabIndex={show ? 0 : -1}>
         Diagnóstico gratuito
       </Link>
       <a

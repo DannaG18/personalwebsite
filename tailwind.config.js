@@ -3,7 +3,18 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      screens: {
+        // Escritorio con altura suficiente para fijar secciones con scroll horizontal
+        pin: { raw: '(min-width: 1024px) and (min-height: 820px)' },
+      },
       colors: {
+        // Acento cálido solo para los botones de acción principal
+        spark: {
+          300: '#FFC873',
+          400: '#FFA940',
+          500: '#FF8A1F',
+          600: '#F26D0C',
+        },
         // Azul noche: fondos y superficies
         night: {
           950: '#03060F',
