@@ -45,7 +45,7 @@ export const Areas: React.FC = () => {
 
   return (
     <section ref={section} id="services" className="relative">
-      <div ref={pin} className="relative overflow-hidden py-28 sm:py-32 pin:flex pin:h-screen pin:flex-col pin:justify-center pin:pb-8 pin:pt-28">
+      <div ref={pin} className="relative overflow-hidden py-28 sm:py-32 pin:flex pin:h-screen pin:flex-col pin:justify-start pin:pb-8 pin:pt-32">
         <div className="pointer-events-none absolute -right-40 top-1/4 h-[40rem] w-[40rem] rounded-full bg-electric-600/20 blur-[140px]" aria-hidden="true" />
         <div className="wrap flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <h2 className="t-h2 max-w-3xl pin:!text-[clamp(2.6rem,min(6vw,9vh),6rem)]" data-split>Lo que hacemos</h2>
@@ -57,10 +57,10 @@ export const Areas: React.FC = () => {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <span className="ml-auto hidden gap-2 lg:flex pin:hidden">
-                <button type="button" onClick={() => slide(-1)} className="flex h-14 w-14 items-center justify-center rounded-full border border-white/25 text-white hover:bg-white/10" aria-label="Áreas anteriores">
+                <button type="button" onClick={() => slide(-1)} className="flex h-14 w-14 items-center justify-center rounded-full border border-electric-400/70 bg-electric-500/20 text-white hover:bg-electric-500/35" aria-label="Áreas anteriores">
                   <ArrowLeft className="h-5 w-5" />
                 </button>
-                <button type="button" onClick={() => slide(1)} className="flex h-14 w-14 items-center justify-center rounded-full border border-white/25 text-white hover:bg-white/10" aria-label="Más áreas">
+                <button type="button" onClick={() => slide(1)} className="flex h-14 w-14 items-center justify-center rounded-full border border-electric-400/70 bg-electric-500/20 text-white hover:bg-electric-500/35" aria-label="Más áreas">
                   <ArrowRight className="h-5 w-5" />
                 </button>
               </span>
@@ -76,7 +76,7 @@ export const Areas: React.FC = () => {
             <GlowCard
               as="article"
               key={area.id}
-              className="w-[85vw] max-w-[30rem] shrink-0 snap-start p-8 sm:w-[26rem] sm:p-10 pin:min-h-[min(28rem,56vh)]"
+              className="w-[85vw] max-w-[30rem] shrink-0 snap-start p-8 sm:w-[26rem] sm:p-10 pin:min-h-[min(27rem,52vh)]"
             >
               <div className="flex h-full flex-col">
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-electric-500 text-white shadow-[0_0_30px_-6px_rgba(74,116,255,0.8)]">

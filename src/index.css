@@ -85,7 +85,7 @@
 
   /* Botones: dos niveles
      - btn-primary: la acción principal (diagnóstico, elegir paquete). Azul eléctrico brillante con halo.
-     - btn-ghost:   acciones secundarias (ver paquetes, navegar). Contorno visible.
+     - btn-ghost:   acciones secundarias (ver paquetes, navegar). Azul translúcido con borde azul.
      - btn-white:   acción secundaria sobre fondos azules. */
   .btn {
     @apply relative inline-flex min-h-[3.5rem] items-center justify-center gap-3 overflow-hidden whitespace-nowrap rounded-full px-7 py-4 text-base font-medium sm:px-8 transition-[background-color,border-color,box-shadow,transform] duration-300 active:scale-[0.98];
@@ -100,7 +100,7 @@
   }
 
   .btn-ghost {
-    @apply btn border border-white/25 bg-white/[0.06] text-white backdrop-blur-md hover:border-white/60 hover:bg-white/[0.12];
+    @apply btn border border-electric-400/70 bg-electric-500/20 text-white backdrop-blur-md hover:border-electric-300 hover:bg-electric-500/35;
   }
 
   .btn-white {

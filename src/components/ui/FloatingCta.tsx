@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import { WHATSAPP_URL } from '../../lib/contact';
 
 /**
- * Botón fijo de diagnóstico + WhatsApp.
+ * Burbuja fija de WhatsApp.
  * Aparece después de la portada y se oculta cuando el formulario o el footer están a la vista.
  */
 export const FloatingCta: React.FC = () => {
@@ -39,15 +39,12 @@ export const FloatingCta: React.FC = () => {
 
   return (
     <div
-      className={`fixed inset-x-3 bottom-3 z-40 flex gap-2 transition-[transform,opacity] duration-500 ease-out sm:inset-x-auto sm:bottom-6 sm:right-6 ${
+      className={`fixed bottom-4 right-4 z-40 flex transition-[transform,opacity] duration-500 ease-out sm:bottom-6 sm:right-6 ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-[150%] opacity-0'
       }`}
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-hidden={!show}
     >
-      <Link to="/#contact" className="btn-primary flex-1 sm:flex-none" tabIndex={show ? 0 : -1}>
-        Diagnóstico gratuito
-      </Link>
       <a
         href={WHATSAPP_URL + encodeURIComponent('Hola, quiero información para digitalizar mi negocio')}
         target="_blank"
