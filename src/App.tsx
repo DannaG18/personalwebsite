@@ -16,7 +16,6 @@ import { Navbar } from './components/common/Navbar.tsx';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
 import { Projects } from './components/sections/Projects';
-import { StyleBrand } from './components/sections/StyleBrand';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/common/Footer.tsx';
 import { WeddingServices } from './pages/services/WeddingServices.tsx';
@@ -46,7 +45,6 @@ function App() {
                   <Process />
                   <Projects />
                   <About />
-                  <StyleBrand />
                   <Faq />
                   <Contact />
                 </>
