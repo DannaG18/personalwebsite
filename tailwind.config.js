@@ -3,6 +3,12 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      screens: {
+        // Escritorio con alto suficiente para fijar 'Lo que hacemos'
+        pin: { raw: '(min-width: 1024px) and (min-height: 720px)' },
+        // Escritorio bajo: las áreas se muestran en una fila, sin fijar
+        short: { raw: '(min-width: 1024px) and (max-height: 719.98px)' },
+      },
       colors: {
         // Azul noche: fondos y superficies
         night: {
