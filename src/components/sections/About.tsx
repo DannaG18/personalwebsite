@@ -4,12 +4,6 @@ import { GlowCard } from '../ui/GlowCard';
 import { useScrollAnimations } from '../../lib/useScrollAnimations';
 
 // Fotos del día a día de trabajo
-const workPhotos = [
-  { src: '/photo-gallery/grid6.jpeg', alt: 'Portátil con código en desarrollo' },
-  { src: '/photo-gallery/grid9.jpeg', alt: 'Demostración de un proyecto en un evento de tecnología' },
-  { src: '/photo-gallery/grid2.jpeg', alt: 'Código en una pantalla grande' },
-  { src: '/photo-gallery/grid1.jpeg', alt: 'Espacio de trabajo con portátil y teclado' },
-];
 
 const values = [
   {
@@ -108,14 +102,6 @@ export const About: React.FC = () => {
             </a>
           </div>
         </div>
-
-        <ul className="mt-24 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" aria-label="Nuestro día a día" data-stagger>
-          {workPhotos.map((photo) => (
-            <li key={photo.src} className="overflow-hidden rounded-4xl bg-night-800">
-              <img src={photo.src} alt={photo.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
-            </li>
-          ))}
-        </ul>
 
         <ul className="mt-4 grid gap-4 md:grid-cols-3" data-stagger>
           {values.map((value) => (
