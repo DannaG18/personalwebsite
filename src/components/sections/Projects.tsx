@@ -1,128 +1,91 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Github } from 'lucide-react';
+import React, { useLayoutEffect, useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { CtaBand } from '../ui/CtaBand';
 import { useScrollAnimations } from '../../lib/useScrollAnimations';
 import { gsap, prefersReducedMotion } from '../../lib/motion';
 
+type ProjectType = 'Cliente' | 'Emprendimiento' | 'Proyecto propio';
+
+interface Project {
+  title: string;
+  type: ProjectType;
+  /** A qué tipo de negocio se parece */
+  sector: string;
+  image: string;
+  /** El problema que tenía (o tendría) el negocio */
+  challenge: string;
+  /** Lo que se construyó, en palabras de cliente */
+  built: string[];
+  /** Resultado real (clientes) o lo que demuestra (proyectos propios) */
+  impact: string;
+  /** Solo sitios que se pueden visitar; los repositorios de código no se muestran */
+  liveUrl?: string;
+}
+
+const projects: Project[] = [
+  {
+    title: 'Gabriela Ortiz',
+    type: 'Cliente',
+    sector: 'Consultora de imagen y moda',
+    image: '/projects/gabriela-portfolio.png',
+    challenge: 'Necesitaba mostrar sus servicios de forma profesional y recibir consultas sin complicaciones.',
+    built: ['Página web con su marca y sus servicios', 'Contacto directo por WhatsApp y correo', 'Diseño pensado para celular'],
+    impact: 'Presencia digital profesional y aumento de consultas de servicio.',
+    liveUrl: 'https://gabriela-go.netlify.app/',
+  },
+  {
+    title: 'Restaurante de hamburguesas',
+    type: 'Proyecto propio',
+    sector: 'Restaurantes y comida rápida',
+    image: '/projects/1.png',
+    challenge: 'Un restaurante necesita que su menú se vea antojador y se entienda rápido desde el celular.',
+    built: ['Página con el menú y fotos de los productos', 'Diseño pensado para celular', 'Imagen de marca atractiva'],
+    impact: 'Una vitrina digital que hace ver al negocio más profesional y lo vuelve fácil de recomendar.',
+    liveUrl: 'https://dannag18.github.io/Burger-Mission/',
+  },
+  {
+    title: 'Plataforma de gestión de servicios',
+    type: 'Proyecto propio',
+    sector: 'Empresas de servicios',
+    image: '/projects/6.png',
+    challenge: 'Tener clientes, productos, sucursales y servicios en un solo sistema, con acceso seguro para cada usuario.',
+    built: ['Panel de administración', 'Inicio de sesión seguro por usuario', 'Registro de clientes, productos y sucursales'],
+    impact: 'Es la base de lo que hacemos en "Organiza tu negocio": toda la operación en un solo lugar.',
+  },
+  {
+    title: 'Control de ventas para un comercio',
+    type: 'Proyecto propio',
+    sector: 'Comercio de materiales eléctricos',
+    image: '/projects/4.png',
+    challenge: 'Registrar las ventas sin errores y con permisos distintos según el rol de cada empleado.',
+    built: ['Registro y seguimiento de ventas', 'Roles y permisos por usuario', 'Pantallas sencillas para el día a día'],
+    impact: 'Una herramienta pensada para reducir los errores al registrar ventas.',
+  },
+  {
+    title: 'Landing pages de producto',
+    type: 'Proyecto propio',
+    sector: 'Lanzamientos y promociones',
+    image: '/projects/3.png',
+    challenge: 'Presentar un producto en una sola página que convenza y lleve a la persona a actuar.',
+    built: ['Varias landing pages con estilos distintos', 'Diseño pensado para celular', 'Llamados a la acción claros'],
+    impact: 'Muestra cómo una sola página bien pensada puede presentar tu oferta y llevar al contacto.',
+    liveUrl: 'https://dannag18.github.io/landingpagess/landingpages-main/index.html',
+  },
+  {
+    title: 'Portafolio profesional',
+    type: 'Proyecto propio',
+    sector: 'Marca personal',
+    image: '/projects/personal-portfolio.png',
+    challenge: 'Presentar la trayectoria de una profesional de forma clara y fácil de recordar.',
+    built: ['Portafolio con proyectos y experiencia', 'Diseño pensado para celular', 'Contacto directo'],
+    impact: 'El mismo enfoque que aplicamos en el paquete Profesional para independientes.',
+    liveUrl: 'https://dgportfolio-one.vercel.app',
+  },
+];
+
 export const Projects: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState('todos');
   const ref = useRef<HTMLElement>(null);
   const stack = useRef<HTMLDivElement>(null);
-
-  const categories = [
-    { id: 'todos', label: 'Todos' },
-    { id: 'web', label: 'Web Apps' },
-    { id: 'ecommerce', label: 'E-commerce' },
-    { id: 'portfolio', label: 'Portfolios' }
-  ];
-
-  const projects = [
-    {
-      id: 1,
-      title: "Gabriela Ortiz - Consultora de Imagen",
-      category: "portfolio",
-      description: "Desarrollo y branding de un portafolio de servicios de diseñadora de modas e influencer Colombiana",
-      image: "/projects/gabriela-portfolio.png",
-      technologies: ["TypeScript", "Git", "React", "Conexión con Mail", "Conexión con WhatsApp", "Branding de Marca",],
-      role: "Desarrolladora Full-Stack",
-      learnings: "Habilidades de liderazgo y enseñanza de mejores prácticas",
-      results: "Presencia digital profesional y aumento de consultas de servicio",
-      liveUrl: "https://gabriela-go.netlify.app/",
-      githubUrl: "https://github.com/DannaG18/go_website",
-      featured: true,
-      tipo: "Cliente",
-    }, 
-    {
-      id: 2,
-      title: "Portfolio Personal",
-      category: "web",
-      description: "Sitio web personal que muestra mis habilidades y proyectos de desarrollo",
-      image: "/projects/personal-portfolio.png",
-      technologies: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
-      role: "Desarrolladora Full Stack",
-      learnings: "Diseño responsive y optimización de rendimiento",
-      results: "Sitio web profesional que destaca mis habilidades técnicas",
-      liveUrl: "https://dgportfolio-one.vercel.app",
-      githubUrl: "https://github.com/DannaG18/dgportfolio",
-      featured: false,
-    },
-    {
-      id: 3,
-      title: "Web Site Hamburguesas",
-      category: "web",
-      description: "Sitio web para mostrar productos de comida rápida, principalmente hamburguesas",
-      image: "/projects/1.png",
-      technologies: ["JavaScript", "HTML", "CSS", "Git"],
-      role: "Líder Estudiantil de Tecnología",
-      learnings: "Habilidades de liderazgo y enseñanza de mejores prácticas",
-      results: "Página atractiva y responsiva que mejoró la imagen del negocio",
-      liveUrl: "https://dannag18.github.io/Burger-Mission/",
-      githubUrl: "https://github.com/DannaG18/Burger-Mission"
-    },
-    {
-      id: 4,
-      title: "Landing Pages - Proyectos Personales",
-      category: "web",
-      description: "Diversas landing pages desarrolladas durante mi formación como desarrolladora web",
-      image: "/projects/3.png",
-      technologies: ["HTML","CSS", "Responsive Design", "Git"],
-      role: "Estudiante Desarrolladora",
-      learnings: "Fundamentos sólidos en programación orientada a objetos y desarrollo web",
-      results: "Base técnica sólida para proyectos empresariales",
-      liveUrl: "https://dannag18.github.io/landingpagess/landingpages-main/index.html",
-      githubUrl: "https://github.com/DannaG18/landingpagess"
-    },
-    // {
-    //   id: 3,
-    //   title: "Plataforma de Cursos Breakline",
-    //   category: "web",
-    //   description: "Desarrollo front-end de plataforma educativa con Angular, enfocada en experiencia de usuario fluida",
-    //   image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800",
-    //   technologies: ["Angular", "TypeScript", "Git", "API Integration"],
-    //   role: "Desarrolladora Front-end",
-    //   learnings: "Integración de componentes con servicios backend y sistema de autenticación seguro",
-    //   results: "Interfaz adaptable que mejoró la usabilidad y experiencia del usuario",
-    //   liveUrl: "https://breakline-demo.com",
-    //   githubUrl: "https://github.com/danna/breakline",
-    //   featured: false
-    // },
-    {
-      id: 4,
-      title: "PrestService - Plataforma Full Stack",
-      category: "web",
-      description: "Plataforma de administración segura desarrollada con Java, Spring Boot, React y MySQL",
-      image: "/projects/6.png",
-      technologies: ["Java", "Spring Boot", "React", "MySQL", "Firebase"],
-      role: "Desarrolladora Full Stack",
-      learnings: "Implementación de CRUD, autenticación JWT y principios SOLID",
-      results: "Sistema robusto con componentes reutilizables y código limpio",
-      liveUrl: "https://github.com/DannaG18/Service-Companies",
-      githubUrl: "https://github.com/DannaG18/Service-Companies"
-    },
-    {
-      id: 5,
-      title: "Sistema de Ventas de Electricidad",
-      category: "web",
-      description: "Aplicación de escritorio Java con arquitectura hexagonal para seguimiento de ventas",
-      image: "/projects/4.png",
-      technologies: ["Java", "Swing", "Arquitectura Hexagonal", "MySQL"],
-      role: "Desarrolladora Backend",
-      learnings: "Diseño de interfaces intuitivas y gestión de roles de usuario",
-      results: "Interfaz optimizada que minimizó errores operacionales",
-      liveUrl: "https://github.com/DannaG18/Electrical-Sales-Management",
-      githubUrl: "https://github.com/DannaG18/Electrical-Sales-Management"
-    },
-  ];
-
-  // Tipo de proyecto: Cliente, Emprendimiento o Proyecto propio
-  const projectType = (project: (typeof projects)[number]) =>
-    ('tipo' in project && project.tipo) || 'Proyecto propio';
-
-  // Destacado primero; con filtro, solo los de esa categoría
-  const visible = (activeCategory === 'todos'
-    ? [...projects].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
-    : projects.filter((project) => project.category === activeCategory));
-
   useScrollAnimations(ref);
 
   // Tarjetas apiladas: la anterior se encoge y oscurece cuando llega la siguiente
@@ -143,7 +106,7 @@ export const Projects: React.FC = () => {
       });
     });
     return () => mm.revert();
-  }, [activeCategory]);
+  }, []);
 
   return (
     <section ref={ref} id="projects" className="section">
@@ -151,48 +114,28 @@ export const Projects: React.FC = () => {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <h2 className="t-h2 lg:col-span-7" data-split>Nuestro trabajo</h2>
           <p className="t-lead lg:col-span-5" data-fade>
-            Proyectos para clientes y desarrollos propios que muestran cómo trabajamos. Cada uno indica de qué tipo es.
+            Lo que importa no es la tecnología, sino lo que cada proyecto resuelve. En cada uno te contamos el reto, lo que
+            hicimos y el resultado.
           </p>
         </div>
 
-        <div className="mt-12 flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos" data-fade>
-          {categories.map((category) => {
-            const active = activeCategory === category.id;
-            const count = category.id === 'todos' ? projects.length : projects.filter((p) => p.category === category.id).length;
+        <div ref={stack} className="mt-14">
+          {projects.map((project, i) => {
+            const isClient = project.type === 'Cliente';
+            const Media = project.liveUrl ? 'a' : 'div';
             return (
-              <button
-                key={category.id}
-                type="button"
-                onClick={() => setActiveCategory(category.id)}
-                aria-pressed={active}
-                className={`rounded-full px-5 py-2.5 text-[0.95rem] transition-colors duration-300 ${
-                  active ? 'bg-white text-night-900' : 'border border-line text-ice/80 hover:border-white/40 hover:text-white'
-                }`}
-              >
-                {category.label}
-                <sup className="ml-1 text-[0.7rem] opacity-60">{count}</sup>
-              </button>
-            );
-          })}
-        </div>
-
-        {visible.length > 0 ? (
-          <div ref={stack} className="mt-12" key={activeCategory}>
-            {visible.map((project, i) => (
               <div
                 key={project.title}
                 data-stack-card
                 className="mb-6 [@media(min-width:768px)_and_(min-height:700px)]:sticky md:mb-[10vh]"
                 style={{ top: `calc(5.5rem + ${i * 0.75}rem)` }}
               >
-                <article className="grid origin-top overflow-hidden rounded-5xl border border-line bg-night-850 lg:h-[min(34rem,calc(100vh-8rem))] lg:grid-cols-12">
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative block overflow-hidden lg:col-span-7"
-                    data-cursor="Ver"
-                    aria-label={`Ver ${project.title}`}
+                <article className="grid origin-top overflow-hidden rounded-5xl border border-line bg-night-850 lg:h-[min(38rem,calc(100vh-7rem))] lg:grid-cols-12">
+                  <Media
+                    {...(project.liveUrl
+                      ? { href: project.liveUrl, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Ver ${project.title}` }
+                      : {})}
+                    className="group relative block overflow-hidden bg-night-800 lg:col-span-7"
                   >
                     <img
                       src={project.image}
@@ -202,55 +145,57 @@ export const Projects: React.FC = () => {
                     />
                     <span
                       className={`absolute left-5 top-5 rounded-full px-4 py-1.5 text-sm font-medium ${
-                        projectType(project) === 'Cliente' ? 'bg-white text-night-900' : 'bg-night-900/80 text-white backdrop-blur'
+                        isClient ? 'bg-white text-night-900' : 'bg-night-900/80 text-white backdrop-blur'
                       }`}
                     >
-                      {projectType(project)}
+                      {project.type}
                     </span>
-                  </a>
+                  </Media>
 
-                  <div className="flex flex-col overflow-y-auto p-7 sm:p-9 lg:col-span-5 lg:p-8 xl:p-10">
-                    <span className="font-serif text-2xl italic text-electric-300">{String(i + 1).padStart(2, '0')}</span>
+                  <div className="flex flex-col overflow-y-auto p-7 sm:p-9 lg:col-span-5 lg:px-8 lg:py-7 xl:px-10 xl:py-8">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-serif text-2xl italic text-electric-300">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="text-sm text-mute">{project.sector}</span>
+                    </div>
                     <h3 className="mt-3 text-2xl font-medium leading-tight tracking-tight xl:text-3xl">{project.title}</h3>
-                    <p className="mt-3 text-[0.95rem] text-mute">{project.description}</p>
 
-                    <dl className="mt-5 grid gap-3 border-t border-line pt-5 text-[0.9rem] xl:grid-cols-2">
-                      <div>
-                        <dt className="text-mute">Mi rol:</dt>
-                        <dd className="mt-0.5 text-white">{project.role}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-mute">Resultado:</dt>
-                        <dd className="mt-0.5 text-white">{project.results}</dd>
-                      </div>
-                    </dl>
+                    <p className="mt-4 text-sm font-medium text-ice/60">El reto</p>
+                    <p className="mt-1 text-[0.95rem] text-ice/85">{project.challenge}</p>
 
-                    <ul className="mt-5 flex flex-wrap gap-1.5">
-                      {project.technologies.map((tech) => (
-                        <li key={tech} className="chip text-xs">{tech}</li>
+                    <p className="mt-4 text-sm font-medium text-ice/60">Lo que hicimos</p>
+                    <ul className="mt-2 flex flex-wrap gap-1.5">
+                      {project.built.map((item) => (
+                        <li key={item} className="rounded-full border border-line px-3 py-1 text-[0.85rem] text-ice/85">
+                          {item}
+                        </li>
                       ))}
                     </ul>
 
-                    <div className="mt-auto flex flex-wrap gap-3 pt-6">
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-white px-5 py-2.5" data-magnetic="0.25">
-                        Ver proyecto
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost px-5 py-2.5">
-                        <Github className="h-4 w-4" aria-hidden="true" />
-                        {project.featured ? 'Detalles técnicos' : 'Código'}
-                      </a>
+                    <div className="mt-4 rounded-3xl border border-electric-400/40 bg-electric-500/10 p-4 xl:p-5">
+                      <p className="text-sm font-medium text-electric-300">{isClient ? 'Resultado' : 'Qué demuestra'}</p>
+                      <p className="mt-1 font-serif text-lg leading-snug text-white xl:text-xl">{project.impact}</p>
                     </div>
+
+                    {project.liveUrl && (
+                      <div className="mt-auto pt-5">
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-white px-6"
+                          data-magnetic="0.25"
+                        >
+                          Ver proyecto
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </article>
               </div>
-            ))}
-          </div>
-        ) : (
-          <p className="mt-12 rounded-4xl border border-line p-12 text-center text-mute">
-            Aún no hay proyectos publicados en esta categoría. Mira los de “Todos” mientras tanto.
-          </p>
-        )}
+            );
+          })}
+        </div>
 
         <div className="mt-20">
           <CtaBand
