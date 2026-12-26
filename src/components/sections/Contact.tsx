@@ -376,7 +376,7 @@ export const Contact: React.FC = () => {
                 WhatsApp.
               </p>
               <a
-                href="https://wa.me/573182010789?text=Hola Danna, necesito ayuda con desarrollo web para mi negocio"
+                href="https://wa.me/573182010789?text=Hola Danna, quiero digitalizar mi negocio"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-white btn-lg relative mt-8 self-start"

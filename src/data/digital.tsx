@@ -83,20 +83,6 @@ export const industries = [
     link: '/negocios/tiendas',
   },
   {
-    id: 'salud',
-    icon: <Stethoscope className="h-5 w-5" />,
-    label: 'Clínicas y consultorios',
-    before: 'Tu recepción pasa el día confirmando citas y aun así hay inasistencias.',
-    after: 'Los pacientes agendan solos y reciben recordatorios por WhatsApp.',
-    apps: [
-      'Página con servicios y especialistas',
-      'Chatbot que responde dudas frecuentes y agenda',
-      'Recordatorios de cita automáticos',
-      'Pacientes y citas organizados en un panel',
-    ],
-    link: '/negocios/salud',
-  },
-  {
     id: 'profesionales',
     icon: <Briefcase className="h-5 w-5" />,
     label: 'Profesionales independientes',
@@ -109,6 +95,20 @@ export const industries = [
       'Seguimiento de clientes',
     ],
     link: '/negocios/profesionales',
+  },
+  {
+    id: 'salud',
+    icon: <Stethoscope className="h-5 w-5" />,
+    label: 'Clínicas y consultorios',
+    before: 'Tu recepción pasa el día confirmando citas y aun así hay inasistencias.',
+    after: 'Los pacientes agendan solos y reciben recordatorios por WhatsApp.',
+    apps: [
+      'Página con servicios y especialistas',
+      'Chatbot que responde dudas frecuentes y agenda',
+      'Recordatorios de cita automáticos',
+      'Pacientes y citas organizados en un panel',
+    ],
+    link: '/negocios/salud',
   },
   {
     id: 'bodas',
@@ -131,7 +131,7 @@ export const packages = [
     id: 'arranque',
     name: 'Arranque',
     forWho: 'Para negocios sin presencia digital',
-    price: '$1.200.000',
+    price: '$1.199.000',
     includes: [
       'Página web de una sección',
       'WhatsApp Business configurado: catálogo, respuestas rápidas y etiquetas',
@@ -142,7 +142,7 @@ export const packages = [
     id: 'crecimiento',
     name: 'Crecimiento',
     forWho: 'Para negocios que ya venden, pero no alcanzan a atender',
-    price: '$2.900.000',
+    price: '$2.899.000',
     featured: true,
     includes: [
       'Sitio web completo',
@@ -156,7 +156,7 @@ export const packages = [
     id: 'completa',
     name: 'Digitalización completa',
     forWho: 'Para negocios que quieren operar en automático',
-    price: '$5.900.000',
+    price: '$5.899.000',
     includes: [
       'Todo lo del paquete Crecimiento',
       'API oficial de WhatsApp con chatbot de inteligencia artificial',
@@ -182,7 +182,7 @@ export const extraPackages = [
     name: 'Acompañamiento mensual',
     forWho: 'Para cualquier cliente',
     detail: 'Soporte, ajustes y mantenimiento',
-    price: 'Desde $250.000 / mes',
+    price: 'Desde $100.000 / mes',
   },
   {
     id: 'bodas',
