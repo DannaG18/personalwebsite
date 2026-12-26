@@ -92,7 +92,7 @@ export const Projects: React.FC = () => {
   useLayoutEffect(() => {
     if (prefersReducedMotion() || !stack.current) return;
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 768px)', () => {
+    mm.add('(min-width: 1024px) and (min-height: 700px)', () => {
       const cards = gsap.utils.toArray<HTMLElement>(stack.current!.querySelectorAll('[data-stack-card]'));
       cards.forEach((card, i) => {
         const next = cards[i + 1];
@@ -127,7 +127,7 @@ export const Projects: React.FC = () => {
               <div
                 key={project.title}
                 data-stack-card
-                className="mb-6 [@media(min-width:768px)_and_(min-height:700px)]:sticky md:mb-[10vh]"
+                className="mb-6 sm:mb-8 [@media(min-width:1024px)_and_(min-height:700px)]:sticky lg:mb-[10vh]"
                 style={{ top: `calc(5.5rem + ${i * 0.75}rem)` }}
               >
                 <article className="grid origin-top overflow-hidden rounded-5xl border border-line bg-night-850 lg:h-[min(38rem,calc(100vh-7rem))] lg:grid-cols-12">

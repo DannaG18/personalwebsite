@@ -103,7 +103,7 @@ export const About: React.FC = () => {
           </div>
         </div>
 
-        <ul className="mt-4 grid gap-4 md:grid-cols-3" data-stagger>
+        <ul className="mt-4 grid gap-4 lg:grid-cols-3" data-stagger>
           {values.map((value) => (
             <GlowCard as="li" key={value.title} className="p-8 sm:p-10">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-electric-500/15 text-electric-300 ring-1 ring-electric-400/30" aria-hidden="true">

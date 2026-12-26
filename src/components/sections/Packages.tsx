@@ -11,8 +11,8 @@ export const Packages: React.FC = () => {
   useScrollAnimations(ref);
 
   return (
-    <section ref={ref} id="packages" className="section">
-      <div className="pointer-events-none absolute left-1/2 top-40 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full bg-electric-600/15 blur-[150px]" aria-hidden="true" />
+    <section ref={ref} id="packages" className="section overflow-x-clip">
+      <div className="pointer-events-none absolute left-1/2 top-40 h-[30rem] w-[min(50rem,100%)] -translate-x-1/2 rounded-full bg-electric-600/15 blur-[150px]" aria-hidden="true" />
       <div className="wrap relative">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <h2 className="t-h2 lg:col-span-7" data-split>Paquetes</h2>
@@ -29,7 +29,7 @@ export const Packages: React.FC = () => {
               className={`p-8 sm:p-10 ${pkg.featured ? 'border-electric-400/60 bg-electric-500/[0.09] shadow-[0_0_80px_-30px_rgba(74,116,255,0.9)]' : ''}`}
             >
               <div className="flex h-full flex-col">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <h3 className="text-2xl font-medium tracking-tight sm:text-[1.9rem]">{pkg.name}</h3>
                   {pkg.featured && <span className="rounded-full bg-white px-3 py-1 text-sm font-medium text-night-900">Recomendado</span>}
                 </div>

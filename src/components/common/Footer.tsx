@@ -54,7 +54,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-night-950">
       <div className="wrap pt-24">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="text-2xl font-medium tracking-tight text-white">
               Danna <span className="font-serif italic text-electric-300">Alvarez</span>

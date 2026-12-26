@@ -12,6 +12,23 @@
     color-scheme: dark;
   }
 
+  /* Pantallas grandes: el sitio crece de forma proporcional en vez de quedar pequeño en el centro */
+  @media (min-width: 1800px) {
+    html {
+      font-size: 17px;
+    }
+  }
+  @media (min-width: 2200px) {
+    html {
+      font-size: 19px;
+    }
+  }
+  @media (min-width: 2800px) {
+    html {
+      font-size: 22px;
+    }
+  }
+
   html.lenis,
   html.lenis body {
     height: auto;
@@ -25,6 +42,8 @@
 
   body {
     @apply bg-night-950 font-sans text-ice antialiased;
+    /* Red de seguridad: nada decorativo puede ensanchar la página en celulares */
+    overflow-x: clip;
     font-size: 1.0625rem;
     line-height: 1.6;
   }
@@ -88,7 +107,7 @@
      - btn-ghost:   acciones secundarias (ver paquetes, navegar). Contorno visible.
      - btn-white:   acción principal sobre fondos azules. */
   .btn {
-    @apply relative inline-flex min-h-[3.5rem] items-center justify-center gap-3 overflow-hidden whitespace-nowrap rounded-full px-7 py-4 text-base font-medium sm:px-8 transition-[background-color,border-color,box-shadow,transform] duration-300 active:scale-[0.98];
+    @apply relative inline-flex min-h-[3.5rem] items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-4 text-center text-base font-medium sm:whitespace-nowrap sm:px-8 transition-[background-color,border-color,box-shadow,transform] duration-300 active:scale-[0.98];
   }
 
   .btn-lg {

@@ -86,10 +86,10 @@ export const Industries: React.FC = () => {
                   ))}
                 </ul>
                 <div className="mt-10 flex flex-col gap-3" data-panel-item>
-                  <a href="#contact" className="btn-primary w-full" data-magnetic="0.15">
+                  <a href="#contact" className="btn-primary w-full !whitespace-normal" data-magnetic="0.15">
                     Pide tu diagnóstico gratuito
                   </a>
-                  <Link to={current.link} className="btn-ghost w-full" data-magnetic="0.15">
+                  <Link to={current.link} className="btn-ghost w-full !whitespace-normal" data-magnetic="0.15">
                     {current.id === 'bodas' ? 'Ver opciones para bodas' : `Ver solución para ${current.label.toLowerCase()}`}
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
