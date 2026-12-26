@@ -16,6 +16,7 @@ import { Listbox } from "@headlessui/react";
 import { extraPackages, packages } from "../../data/digital";
 import { useScrollAnimations } from "../../lib/useScrollAnimations";
 import { takeChosenPackage } from "../../lib/choosePackage";
+import { SuccessOverlay } from "../ui/SuccessOverlay";
 
 const optionClass = ({ active, selected }: { active: boolean; selected: boolean }) =>
   `flex cursor-pointer items-center justify-between px-4 py-2.5 ${
@@ -85,6 +86,9 @@ export const Contact: React.FC = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const [showSuccess, setShowSuccess] = useState(false);
+  const [sentName, setSentName] = useState("");
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
@@ -108,6 +112,8 @@ export const Contact: React.FC = () => {
       const result = await res.json();
 
       if (res.ok) {
+        setSentName(formData.name.trim().split(/[\s-]+/)[0] || "");
+        setShowSuccess(true);
         setStatus("success");
         setFormData({
           name: "",
@@ -389,6 +395,7 @@ export const Contact: React.FC = () => {
           es la vía más rápida.
         </p>
       </div>
+      <SuccessOverlay open={showSuccess} firstName={sentName} onClose={() => setShowSuccess(false)} />
     </section>
   );
 };
