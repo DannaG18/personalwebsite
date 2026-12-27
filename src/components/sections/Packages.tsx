@@ -1,10 +1,85 @@
-import React, { useRef } from 'react';
-import { ArrowUpRight, Check } from 'lucide-react';
-import { extraPackages, packageNote, packages } from '../../data/digital';
+import React, { useRef, useState } from 'react';
+import { ArrowUpRight, BarChart3, Check, Megaphone } from 'lucide-react';
+import { extraPackages, formatCop, landingPackage, packageNote, packages } from '../../data/digital';
 import { GlowCard } from '../ui/GlowCard';
 import { useScrollAnimations } from '../../lib/useScrollAnimations';
 import { choosePackage } from '../../lib/choosePackage';
 
+const LandingCard: React.FC = () => {
+  const [withAddon, setWithAddon] = useState(false);
+  const { addon } = landingPackage;
+  const total = landingPackage.price + (withAddon ? addon.price : 0);
+  const chosen = withAddon ? `${landingPackage.name} + ${addon.name.toLowerCase()}` : landingPackage.name;
+
+  return (
+    <GlowCard as="article" className="mt-4 p-6 sm:p-10" data-fade>
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-7">
+          <span className="inline-flex items-center gap-2 text-electric-300">
+            <Megaphone className="h-5 w-5" aria-hidden="true" />
+            <span className="text-sm">Nuevo</span>
+          </span>
+          <h3 className="mt-4 text-2xl font-medium tracking-tight sm:text-[1.9rem]">{landingPackage.name}</h3>
+          <p className="mt-2 text-mute">{landingPackage.forWho}</p>
+          <ul className="mt-8 grid gap-3 border-t border-line pt-6 sm:grid-cols-2 sm:gap-x-8">
+            {landingPackage.includes.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-ice/85">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-electric-400" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-col lg:col-span-5">
+          <p className="text-sm text-mute">{withAddon ? 'Total desde' : 'Desde'}</p>
+          <p className="whitespace-nowrap text-[2.3rem] font-medium leading-none tracking-tightest text-white sm:text-[2.6rem]" aria-live="polite">
+            <span key={total} className="inline-block animate-[priceIn_.5s_cubic-bezier(.2,.8,.2,1)]">{formatCop(total)}</span>
+            <span className="ml-2 text-base font-normal tracking-normal text-mute">COP</span>
+          </p>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={withAddon}
+            onClick={() => setWithAddon((v) => !v)}
+            className={`mt-6 flex w-full rounded-3xl border p-5 text-left transition-colors duration-300 ${
+              withAddon ? 'border-electric-400/60 bg-electric-500/[0.09]' : 'border-line hover:border-white/25'
+            }`}
+          >
+            <span className="block min-w-0 flex-1">
+              <span className="flex items-center gap-3">
+                <BarChart3 className="h-5 w-5 shrink-0 text-electric-300" aria-hidden="true" />
+                <span className="flex-1 font-medium leading-snug text-white">Agregar {addon.name.toLowerCase()}</span>
+                <span
+                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-300 ${withAddon ? 'bg-electric-500' : 'bg-white/15'}`}
+                  aria-hidden="true"
+                >
+                  <span
+                    className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] ${withAddon ? 'translate-x-5' : ''}`}
+                  />
+                </span>
+              </span>
+              <span className="mt-2 block text-ice/85">+ {formatCop(addon.price)} COP</span>
+              <span className="mt-1.5 block text-sm leading-relaxed text-mute">{addon.detail}</span>
+            </span>
+          </button>
+
+          <div className="min-h-6 flex-1" aria-hidden="true" />
+          <a
+            href="#contact"
+            onClick={() => choosePackage(chosen)}
+            className="btn-primary btn-lg w-full"
+            data-magnetic="0.2"
+          >
+            Quiero esta landing
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </GlowCard>
+  );
+};
 
 export const Packages: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
@@ -63,6 +138,8 @@ export const Packages: React.FC = () => {
             </GlowCard>
           ))}
         </div>
+
+        <LandingCard />
 
         <ul className="mt-4 grid gap-px overflow-hidden rounded-4xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4" data-fade>
           {extraPackages.map((pkg) => (

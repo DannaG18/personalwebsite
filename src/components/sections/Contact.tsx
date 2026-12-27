@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { ContactFormData } from "../../types";
 import { Listbox } from "@headlessui/react";
-import { extraPackages, packages } from "../../data/digital";
+import { extraPackages, landingPackage, packages } from "../../data/digital";
 import { useScrollAnimations } from "../../lib/useScrollAnimations";
 import { takeChosenPackage } from "../../lib/choosePackage";
 import { SuccessOverlay } from "../ui/SuccessOverlay";
@@ -30,6 +30,8 @@ const listButton = "field flex items-center justify-between text-left";
 
 const serviceOptions = [
   ...packages.map((p) => ({ id: p.id, title: `Paquete ${p.name}` })),
+  { id: landingPackage.id, title: landingPackage.name },
+  { id: `${landingPackage.id}-medicion`, title: `${landingPackage.name} + ${landingPackage.addon.name.toLowerCase()}` },
   ...extraPackages.map((p) => ({ id: p.id, title: p.name })),
   { id: "no-se", title: "Aún no lo sé" },
 ];

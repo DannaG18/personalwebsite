@@ -28,7 +28,7 @@ export const areas = [
     icon: <Globe className="h-6 w-6" />,
     title: 'Que te encuentren',
     promise: 'Presencia que genera confianza.',
-    includes: ['Sitio web o landing page', 'Tienda online', 'Identidad de marca', 'Perfil de Google'],
+    includes: ['Sitio web y tienda online', 'Landing pages para campañas', 'Identidad de marca', 'Perfil de Google'],
   },
   {
     id: 'whatsapp',
@@ -167,6 +167,28 @@ export const packages = [
   },
 ];
 
+/* Landing de campaña: entrada para quien lanza un producto o una promoción.
+   La medición de anuncios es un adicional opcional. */
+export const landingPackage = {
+  id: 'landing',
+  name: 'Landing de campaña',
+  forWho: 'Para lanzar un producto, un servicio o una promoción',
+  price: 799000,
+  includes: [
+    'Página promocional enfocada en una sola oferta',
+    'Botón y formulario que llevan cada contacto a tu WhatsApp',
+    'Diseño pensado para celular y carga rápida',
+    'Lista para recibir el tráfico de tus anuncios',
+  ],
+  addon: {
+    name: 'Medición de anuncios',
+    price: 299000,
+    detail: 'Instalamos el píxel de Meta y Google Analytics, medimos los clics a WhatsApp y los formularios, y te entregamos un reporte para saber qué anuncio trae clientes.',
+  },
+};
+
+export const formatCop = (value: number) => `$${value.toLocaleString('es-CO')}`;
+
 export const extraPackages = [
   {
     id: 'profesional',
@@ -242,6 +264,7 @@ export const faqs = [
 
 export const marqueeItems = [
   'Sitios web',
+  'Landing pages',
   'WhatsApp Business',
   'Chatbots con IA',
   'Automatizaciones',

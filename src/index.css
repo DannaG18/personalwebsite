@@ -186,6 +186,15 @@
   }
 }
 
+@keyframes priceIn {
+  from { opacity: 0; transform: translateY(0.35em); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='animate-[priceIn'] { animation: none !important; }
+}
+
 @keyframes spin-slow {
   to {
     transform: rotate(360deg);
