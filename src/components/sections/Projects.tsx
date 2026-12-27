@@ -105,6 +105,29 @@ export const Projects: React.FC = () => {
         });
       });
     });
+    // Celular y tablet vertical: cada proyecto entra con su propia transición
+    mm.add('(max-width: 1023.98px), (max-height: 699.98px)', () => {
+      const cards = gsap.utils.toArray<HTMLElement>(stack.current!.querySelectorAll('[data-stack-card]'));
+      cards.forEach((card) => {
+        const article = card.firstElementChild as HTMLElement;
+        const media = article.firstElementChild as HTMLElement;
+        const img = media.querySelector('img');
+        const content = article.lastElementChild as HTMLElement;
+        const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 85%', once: true } });
+        tl.from(article, { y: 70, scale: 0.94, autoAlpha: 0, duration: 1, ease: 'expo.out' })
+          .fromTo(media, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut' }, 0.1)
+          .from(content.children, { y: 24, autoAlpha: 0, duration: 0.8, ease: 'expo.out', stagger: 0.06 }, 0.45);
+        if (img) {
+          tl.from(img, { scale: 1.25, duration: 1.6, ease: 'expo.out' }, 0.1);
+          // Leve desplazamiento de la imagen mientras pasa por la pantalla
+          gsap.fromTo(img, { yPercent: -6 }, {
+            yPercent: 6,
+            ease: 'none',
+            scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: true },
+          });
+        }
+      });
+    });
     return () => mm.revert();
   }, []);
 

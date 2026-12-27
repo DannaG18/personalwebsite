@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, HelpCircle } from 'lucide-react';
 import { industries } from '../../data/digital';
 import { useScrollAnimations } from '../../lib/useScrollAnimations';
-import { gsap, prefersReducedMotion } from '../../lib/motion';
+import { gsap, prefersReducedMotion, scrollToTarget } from '../../lib/motion';
 
 const OTHER = 'otro';
 
@@ -39,7 +39,7 @@ export const Industries: React.FC = () => {
           </p>
         </div>
 
-        <div className="no-scrollbar -mx-5 mt-12 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Tipo de negocio o evento" data-fade>
+        <div className="mt-12 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="tablist" aria-label="Tipo de negocio o evento" data-fade>
           {tabs.map((tab) => {
             const selected = tab.id === active;
             return (
@@ -49,8 +49,15 @@ export const Industries: React.FC = () => {
                 role="tab"
                 aria-selected={selected}
                 aria-controls="industry-panel"
-                onClick={() => setActive(tab.id)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-3 text-[0.95rem] transition-colors duration-300 ${
+                onClick={() => {
+                  setActive(tab.id);
+                  // En celular, llevar al contenido elegido si quedó fuera de la pantalla
+                  if (window.innerWidth < 640 && panel.current) {
+                    const r = panel.current.getBoundingClientRect();
+                    if (r.top > window.innerHeight * 0.6) scrollToTarget(panel.current);
+                  }
+                }}
+                className={`flex min-h-[3.25rem] items-center gap-2.5 rounded-2xl px-4 py-3 text-left text-[0.9rem] leading-tight transition-colors duration-300 sm:inline-flex sm:rounded-full sm:px-5 sm:text-[0.95rem] [&_svg]:shrink-0 ${
                   selected ? 'bg-white text-night-900' : 'border border-line text-ice/80 hover:border-white/40 hover:text-white'
                 }`}
               >

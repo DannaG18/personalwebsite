@@ -8,6 +8,10 @@ export default {
         pin: { raw: '(min-width: 1024px)' },
         // Escritorio de poca altura: misma animación, contenido más compacto
         short: { raw: '(min-width: 1024px) and (max-height: 719.98px)' },
+        // Celular y tablet vertical: misma animación de 'Lo que hacemos', más compacta
+        mpin: { raw: '(max-width: 1023.98px) and (min-height: 560px)' },
+        // Celulares muy bajos (p. ej. iPhone SE): aún más compacto
+        mtiny: { raw: '(max-width: 1023.98px) and (min-height: 560px) and (max-height: 640px)' },
       },
       colors: {
         // Azul noche: fondos y superficies

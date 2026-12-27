@@ -4,6 +4,8 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+// En celular, la barra del navegador cambia el alto al hacer scroll: no recalcular por eso
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export { gsap, ScrollTrigger, SplitText };
 
@@ -27,6 +29,8 @@ export function startSmoothScroll() {
 export function scrollToTarget(target: string | number | HTMLElement, immediate = false) {
   const offset = -88;
   if (lenis) {
+    // Si el scroll estaba pausado (por ejemplo, con el menú móvil abierto), reanudarlo primero
+    if (lenis.isStopped) lenis.start();
     if (immediate) lenis.resize();
     lenis.scrollTo(target, { offset: typeof target === 'number' ? 0 : offset, immediate, duration: 1.4 });
     return;

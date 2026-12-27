@@ -27,7 +27,7 @@ export const FloatingCta: React.FC = () => {
     });
     // Esperar a que la página nueva se pinte
     const t = window.setTimeout(() => {
-      document.querySelectorAll('#contact, footer').forEach((el) => io.observe(el));
+      document.querySelectorAll('#contact, footer, #services').forEach((el) => io.observe(el));
     }, 300);
     return () => {
       window.clearTimeout(t);
